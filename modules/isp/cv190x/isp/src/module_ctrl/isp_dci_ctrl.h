@@ -1,0 +1,55 @@
+/*
+ * Copyright (C) Cvitek Co., Ltd. 2019-2021. All rights reserved.
+ *
+ * File Name: isp_dci_ctrl.h
+ * Description:
+ *
+ */
+
+#ifndef _ISP_DCI_CTRL_H_
+#define _ISP_DCI_CTRL_H_
+
+#include "cvi_comm_isp.h"
+#include "isp_feature_ctrl.h"
+#include "isp_algo_dci.h"
+#include "isp_sts_ref.h"
+
+#ifdef __cplusplus
+#if __cplusplus
+extern "C" {
+#endif
+#endif /* End of #ifdef __cplusplus */
+
+struct isp_dci_ctrl_runtime {
+	struct dci_param_in dci_param_in;
+	struct dci_param_out dci_param_out;
+
+	ISP_DCI_STATISTICS_S dciStatsInfoBuf;
+
+	CVI_U8 cur_lut[DCI_GAMMA_NODE_NUM];
+	CVI_U16 pre_lut[DCI_GAMMA_NODE_NUM];
+	CVI_U8 out_lut[DCI_GAMMA_NODE_NUM];
+
+	CVI_BOOL reset_iir;
+
+	CVI_BOOL preprocess_updated;
+	CVI_BOOL process_updated;
+	CVI_BOOL postprocess_updated;
+	CVI_BOOL is_module_bypass;
+};
+
+struct isp_dci_ctrl_runtime *_get_dci_ctrl_runtime(VI_PIPE ViPipe);
+CVI_S32 isp_dci_ctrl_get_dci_attr(VI_PIPE ViPipe, const ISP_DCI_ATTR_S **pstDCIAttr);
+CVI_S32 isp_dci_ctrl_set_dci_attr(VI_PIPE ViPipe, const ISP_DCI_ATTR_S *pstDCIAttr);
+CVI_S32 isp_dci_ctrl_get_dci_auto_gamma_attr(VI_PIPE ViPipe, const ISP_DCI_AUTO_GAMMA_ATTR_S **pstAutoGammaAttr);
+CVI_S32 isp_dci_ctrl_set_dci_auto_gamma_attr(VI_PIPE ViPipe, const ISP_DCI_AUTO_GAMMA_ATTR_S *pstAutoGammaAttr);
+
+extern const struct isp_module_ctrl dci_mod;
+
+#ifdef __cplusplus
+#if __cplusplus
+}
+#endif
+#endif /* End of #ifdef __cplusplus */
+
+#endif // _ISP_DCI_CTRL_H_

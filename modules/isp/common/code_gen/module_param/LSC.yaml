@@ -1,0 +1,157 @@
+- module_name: LSC
+  module_describe: LSC，即Lens shading correction，镜头阴影校正。\n\n在 cv190x 系列中，LSC会分成两个部分：一个是MLSC，即MLSC（Mesh
+    Lens shading correction），主要用来校正Color Shading。在处理器中 LSC 算法使用网格方法对图像先做标定，然后矫正，算法会将Bayer上的域画面划分成
+    37×37 个子区块。Bayer域四个通道由三组不同的RGB增益数组来做计算。由于只做颜色上的校正，所以一般G通道的增益保持一倍的设定，即512。当标定MLSC组数为多组时，则会根据当前的色温选出邻近的两色温之MLSC标定表进行内插，产生对应当前色温的MLSC增益。标定的组数则由
+    LscGainLutSize 参数定义之。\n\n另一个是RLSC（Radius Lens shading correction），主要用来校正Luma Shading。在LSC算法中，会以画面的亮度中心为圆心，各像素点和圆心之间的距离为半径，做不同程度亮度补偿。一般离亮度中心越远，补偿强度越大。\n\n这里主要介绍MLSC的相关API和数据结构，RLSC
+    将在下一章节介绍。
+  apis:
+  - api: MeshShadingAttr
+    api_note: 无
+    attribute: ISP_MESH_SHADING_ATTR_S
+    attribute_describe: Mesh Shading算法参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: MeshCorrectMode
+      type: MESH_MODE
+      range: MESH_CHROMA_MODE\nMESH_CHROMA_LUMA_MODE
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: None
+    - member: LumaStrength
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4095,3686,3195,2703,2212,1720,1229,615,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: None
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+  - api: MeshShadingGainLutAttr
+    api_note: 无
+    attribute: ISP_MESH_SHADING_GAIN_LUT_ATTR_S
+    attribute_describe: LSC 网格形式补偿增益表
+    attribute_note: 无
+    member:
+    - member: Size
+      type: CVI_U8
+      range: 1,7
+      length: '1'
+      auto_attr: none
+      default:
+      - '3'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 色温自适应LSC补偿增益表数量
+    - member: LscGainLut
+      type: ISP_MESH_SHADING_GAIN_LUT_S
+      range: none
+      length: 7,ISP_MLSC_COLOR_TEMPERATURE_SIZE
+      auto_attr: none
+      default:
+      - '{\n0\n}'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: LSC 网格线形式补偿增益表
+  - api: none
+    api_note: 无
+    attribute: ISP_MESH_SHADING_GAIN_LUT_S
+    attribute_describe: LSC 网格线形式补偿增益表细项
+    attribute_note: 无
+    member:
+    - member: ColorTemperature
+      type: CVI_U16
+      range: 0,30000
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 色温自适应LSC补偿增益表所对应之色温，单位为 K
+    - member: RGain
+      type: CVI_U16
+      range: 0,4095
+      length: 1369,CVI_ISP_LSC_GRID_POINTS
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 红色通道增益
+    - member: GGain
+      type: CVI_U16
+      range: 0,4095
+      length: 1369,CVI_ISP_LSC_GRID_POINTS
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 绿色通道增益
+    - member: BGain
+      type: CVI_U16
+      range: 0,4095
+      length: 1369,CVI_ISP_LSC_GRID_POINTS
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 蓝色通道增益

@@ -1,0 +1,249 @@
+- module_name: CADJ
+  module_describe: Color Adjust 模块：YUV 域色彩调整，使用 CCTRL 输出的 HSV 控制参数，包含 Y 边缘增强、Y 亮度、Hue
+    旋转、Sat2Sat、Luma2Sat 与色饱和保护。
+  apis:
+  - api: CAdjAttr
+    api_note: 无
+    attribute: ISP_CADJ_ATTR_S
+    attribute_describe: CADJ 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_enable
+      describe: CADJ 模块总开关（0=bypass，1=enable）。
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: YeeEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_yee_enable
+      describe: Y 边缘增强使能。自适应锐化：Y_out = Y_in + edge_signal * gain；正/负边缘分别控制 overshoot/undershoot。需要外部输入
+        in_edge 帧，该边缘图来自 PreSharpen（PRE_EE_FRONT）；PreSharpen 关闭时 YEE 无输入、画面不生效（参数与寄存器仍正常读写）。排查时先确认
+        PreSharpen Enable=1 且 ThinStr>0。
+    - member: YeePosGain
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u10_yee_pos_gain
+      describe: 正边缘（overshoot）增益，Q7 格式（128=1.0x，10-bit 允许最大约 8x）。
+    - member: YeeNegGain
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u10_yee_neg_gain
+      describe: 负边缘（undershoot）增益，Q7 格式（128=1.0x）。
+    - member: YeePosInvert
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_yee_pos_invert
+      describe: 正边缘信号反转（1=翻转 overshoot 方向）。
+    - member: YeeNegInvert
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_yee_neg_invert
+      describe: 负边缘信号反转（1=翻转 undershoot 方向）。
+    - member: YbrtEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_ybrt_enable
+      describe: Y 亮度调整使能。公式：Y_out = clip(Y_in * gain / 128 + brightness_offset, 0,
+        max)；brightness_offset 来自 CCTRL 的 Hue2Int 输出。注意：本开关带很强的色度副作用，不是纯亮度旋钮——板端 YbrtGain=255
+        时 colorchart.ysat -31%、平均色相 -11°、reschart.sharp +36%。默认 YbrtGain=128 且 Hue2Int
+        全 0 时为中性。
+    - member: YbrtGain
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_ybrt_gain
+      describe: Y 增益，Q7 格式（128=1.0x，>128=提亮）。
+    - member: HueRotateEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_hue_rotate_enable
+      describe: Hue 旋转使能。通过 2D 旋转矩阵在 UV 平面旋转色相；支持 90° 象限粗调 + 来自 CCTRL hue 偏移的连续细调。
+    - member: HueQuadrant
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u2_hue_quadrant
+      describe: 象限旋转选择：0=0°，1=90°，2=180°，3=270°。
+    - member: Sat2SatEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_sat2sat_enable
+      describe: 饱和度映射 Sat2Sat 使能。两级处理：Stage1 UV *= sat2sat_gain / 128（全局增益）；Stage2
+        UV *= sat2sat_lut[sat_cal] / 128（按校准饱和度 LUT 修正）；与 Hue2Sat 修正结果在 Stage1 之后叠加。
+    - member: Sat2SatGain
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_sat2sat_gain
+      describe: 全局饱和度增益，Q7 格式（128=1.0x，<128=降饱和）。
+    - member: Sat2SatLut
+      type: CVI_U8
+      range: 0,255
+      length: 17,CADJ_SAT_LUT_NUM
+      auto_attr: none
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_sat2sat_lut
+      describe: Sat2Sat 修正 LUT（17 entries，Q7 格式，128=1.0x）。17 个控制点，16:1 分段，按 sat_cal
+        索引线性插值。
+    - member: Luma2SatEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_luma2sat_enable
+      describe: 亮度-饱和度映射 Luma2Sat 使能。串联在 Sat2Sat 之后；用于暗部降饱和（噪声抑制）/亮部提饱和（鲜艳高光）。
+    - member: Luma2SatLut
+      type: CVI_U8
+      range: 0,255
+      length: 17,CADJ_SAT_LUT_NUM
+      auto_attr: none
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_luma2sat_lut
+      describe: Luma2Sat LUT（17 entries，Q7 格式，128=1.0x）。17 个控制点，按 Y 值 16:1 分段索引；UV
+        *= luma2sat_lut[Y’] / 128。
+    - member: ColorProtectEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_color_protect_enable
+      describe: 色饱和保护使能。防止 YUV→RGB 转换后 RGB 溢出/下溢；计算 K = min(K_underflow, K_overflow)，将最差通道拉回边界；使用
+        divpla_lut 做无除法缩放。
+    - member: ColorProtectBlend
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: none
+      default:
+      - '8'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u5_color_protect_blend
+      describe: 保护强度：原始 chroma 与保护后 chroma 的混合比，Q4 格式；0=不保护，16=完全保护，8=50% 混合。

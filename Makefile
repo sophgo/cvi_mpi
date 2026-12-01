@@ -1,17 +1,5 @@
 SHELL = /bin/bash
 
-LIB_RLS_DIR :=
-ifeq ($(DUAL_OS),y)
-LIB_RLS_DIR = lib/$(SDK_VER)_dual
-else
-LIB_RLS_DIR = lib/$(SDK_VER)_single
-endif
-ifeq ($(wildcard $(LIB_RLS_DIR)),)
-$(error $(LIB_RLS_DIR) not exist!)
-else
-$(shell cp -rlf $(LIB_RLS_DIR)/* lib/)
-endif
-
 chip_arch = $(shell echo $(CHIP_ARCH) | tr A-Z a-z)
 MEDIA_INCLUDE_DIR = $(BUILD_PATH)/media/include
 
@@ -37,7 +25,7 @@ ifeq ($(DESTDIR),)
 endif
 
 
-.PHONY: 3rdparty SensorSupportList module sample_app install uninstall clean
+.PHONY: 3rdparty SensorSupportList module sample_app self_test install uninstall clean
 
 
 3rdparty:
@@ -63,6 +51,9 @@ sample_app: module SensorSupportList
 	@make -C sample_app/
 endif
 
+self_test: module
+	@make -C self_test/
+
 install:
 	@mkdir -p $(DESTDIR)/usr/bin
 	@mkdir -p $(DESTDIR)/usr/lib/3rd
@@ -77,5 +68,7 @@ clean:
 	@make -C 3rdparty/ clean
 	@make -C modules/ clean
 	@make -C sample_app/ clean
+	@make -C self_test/ clean
 	@make -f $(OS_MAKE_FILE) unprepare;
 	@make -C ../build/media/SensorSupportList/ clean
+

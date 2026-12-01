@@ -1,0 +1,69 @@
+- module_name: CA2
+  module_describe: 调整UV domain饱和度, 根据输入像素的饱和度, 重新调整饱和度等级
+  apis:
+  - api: CA2Attr
+    api_note: 无
+    attribute: ISP_CA2_ATTR_S
+    attribute_describe: CA2 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: Ca2In
+      type: CVI_U8
+      range: 0,192
+      length: 6,CA_LITE_NODE
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12\n18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18\n32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32\n192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 由六 个数值组成的数组，决定输入饱和度等级
+    - member: Ca2Out
+      type: CVI_U16
+      range: 0,2047
+      length: 6,CA_LITE_NODE
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 由六个数值组成的数组，定义输 出的UV增益。根据输入饱和度查找UV的增益，值越大，饱和度越高；反之，则越小

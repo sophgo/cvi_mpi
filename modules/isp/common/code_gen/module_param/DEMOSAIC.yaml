@@ -1,0 +1,178 @@
+- module_name: DEMOSAIC
+  module_describe: 把图像由 Bayer Pattern 内插出完整的 RGB 而提升细节与清晰度。
+  apis:
+  - api: DemosaicAttr
+    api_note: 无
+    attribute: ISP_DEMOSAIC_ATTR_S
+    attribute_describe: Demosaic去马赛克属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_enable
+      describe: 模块使能开关
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: CfaEdgeDth
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '20'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_edge_dth
+      describe: 边缘方向判决阈值,区分平坦区域与边缘区域,调整建议：值越小,越倾向于方向性插值。值越大,越倾向于非方向性插值平坦区域过强伪色时增大此值
+    - member: CfaEdgeDth2
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '80'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_edge_dth2
+      describe: 边缘强度二级阈值,区分平坦与弱边缘区域,调整建议：控制平坦区域的混合策略, 细纹理丢失时可适当增大
+    - member: CfaFreqTh
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: none
+      default:
+      - '320'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_freq_th
+      describe: '频率检测阈值,判定高频区域,高频区域边缘模糊时增大,高频噪声增多时减小 '
+    - member: CfaFreqBlend
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: none
+      default:
+      - '16'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_freq_blend
+      describe: 频率混合权重,控制高频区域边缘检测增强强度,值越大,高频边缘检测越敏感,边缘过锐化时可减小
+    - member: CfaDenoiseEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_denoise_enable
+      describe: 降噪功能使能\n0：关闭降噪\n1：开启降噪
+    - member: CfaKfmax
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_kfmax
+      describe: 降噪最大混合系数\n作用：平坦区域降噪强度\n计算：R_out = (Kf * R_denoised + (256-Kf) * R_raw)
+        / 256\n调整建议：\n值越大降噪越强\n平坦区域噪声残留时增大
+    - member: CfaKfmin
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '16'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_kfmin
+      describe: 降噪最小混合系数\n作用：边缘区域降噪强度\n调整建议：\n值越小边缘保持越好\n边缘区域噪声过多时可增大
+    - member: CfaEth0
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '6'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_eth0
+      describe: 平坦区域判定阈值\n作用：绝对平坦区域判定\n调整建议：\n值越小,平坦区域范围越小\n细节丢失时减小此值
+    - member: CfaEth1
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '15'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_eth1
+      describe: 平坦区域判定阈值\n作用：绝对非平坦区域判定\n调整建议：\n与eth0配合控制过渡区\n边缘区域降噪不明显时增大eth1-eth0差值
+    - member: CfaEth2
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '10'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_eth2
+      describe: 降噪方向选择阈值\n作用：判定是否使用方向性降噪\n调整建议：\n较小纹理模糊时增大
+    - member: CfaDth
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '10'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_cfa_dth
+      describe: 方向降噪阈值\n作用：选择垂直/水平方向降噪\n调整建议：\n方向性伪影时增大\n边缘降噪残留时减小

@@ -1,0 +1,171 @@
+- module_name: BLC
+  module_describe: BLC 为当外界没有任何光线照入时，Sensor 仍然输出的亮度值。ISP 需要扣除，以使亮度、颜色正常。
+  apis:
+  - api: BlackLevelAttr
+    api_note: 无
+    attribute: ISP_BLACK_LEVEL_ATTR_S
+    attribute_describe: 黑电平属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: OffsetR
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: R 像素暗电流值
+    - member: OffsetGr
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Gr 像素暗电流值
+    - member: OffsetGb
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Gb 像素暗电流值
+    - member: OffsetB
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: B 像素暗电流值
+    - member: OffsetR2
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 第二级 R 像素暗电流值
+    - member: OffsetGr2
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 第二级 Gr 像素暗电流值
+    - member: OffsetGb2
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 第二级 Gb 像素暗电流值
+    - member: OffsetB2
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 第二级 B 像素暗电流值
+  - api: LocalBlackLevelAttr
+    api_note: 无
+    attribute: ISP_LOCAL_BLACK_LEVEL_ATTR_S
+    attribute_describe: 局部黑电平属性参数
+    attribute_note: 无
+    member:
+    - member: LblcEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_lbc_enable
+      describe: LBC功能使能 (0=关闭, 1=开启)
+    - member: CompLevel
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_comp_level
+      describe: 补偿强度 (U1.7 定点格式, 0~255)。128 代表 1 倍补偿强度，255 代表 (255/128) 倍补偿强度。

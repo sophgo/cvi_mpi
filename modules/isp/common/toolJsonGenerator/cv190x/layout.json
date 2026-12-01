@@ -1,0 +1,2440 @@
+{
+    "FUNCTIONS": {
+        "ORDER": [
+            {
+                "ALL": [
+                    "Top",
+                    "ModuleSwitch",
+                    "Pub Attr",
+                    "LSC",
+                    "Statistics Config",
+                    "Exposure attr",
+                    "WDR Exposure Attr",
+                    "Smart Exposure Attr",
+                    "AE Route",
+                    "IRIS",
+                    "Exposure Info",
+                    "Focus Attr",
+                    "WB Attr",
+                    "WB Info",
+                    "DPC",
+                    "Crosstalk",
+                    "BNR",
+                    "BLC",
+                    "RLSC",
+                    "DRC",
+                    "Demosaic",
+                    "CCM",
+                    "RGB Gamma",
+                    "CCTRL",
+                    "CSC",
+                    "LDCI",
+                    "DCI",
+                    "PreSharpen",
+                    "CADJ",
+                    "3DNR",
+                    "CNR",
+                    "Y Sharpen",
+                    "CA",
+                    "CA Lite",
+                    "Y Contrast",
+                    "Mono",
+                    "VPSS Adjustment"
+                ]
+            }
+        ],
+        "TOP_SWITCH": [
+            {
+                "TOP_TITLE": "Mlsc",
+                "MODULE": "LSC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Dpc",
+                "MODULE": "DPC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "CrossTalk",
+                "MODULE": "Crosstalk",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Bnr",
+                "MODULE": "BNR",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Blc",
+                "MODULE": "BLC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Rlsc",
+                "MODULE": "RLSC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Drc",
+                "MODULE": "DRC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Demosaic",
+                "MODULE": "Demosaic",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Ccm",
+                "MODULE": "CCM",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Gamma",
+                "MODULE": "RGB GAMMA",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Cctrl",
+                "MODULE": "CCTRL",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Csc",
+                "MODULE": "CSC",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Ldci",
+                "MODULE": "LDCI",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Dci",
+                "MODULE": "DCI",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "PreSharpen",
+                "MODULE": "PreSharpen",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Cadj",
+                "MODULE": "CADJ",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Tnr",
+                "MODULE": "3DNR",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Cnr",
+                "MODULE": "CNR",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Sharpen",
+                "MODULE": "Y Sharpen",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Ca",
+                "MODULE": "CA",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Ca2",
+                "MODULE": "CA Lite",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "YContrast",
+                "MODULE": "Y Contrast",
+                "MODULE_TITLE": "Enable"
+            },
+            {
+                "TOP_TITLE": "Mono",
+                "MODULE": "Mono",
+                "MODULE_TITLE": "Enable"
+            }
+        ],
+        "FUNCTION": [
+            {
+                "ID": "Top",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_TOP_ATTR_S",
+                        "ISP_CTRL_PARAM_S",
+                        "ISPD2_LOG_LEVEL_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Top",
+                            "MEMBER": [
+                                "ISP_TOP_ATTR_S.ViPipe",
+                                "ISP_TOP_ATTR_S.ViChn",
+                                "ISP_TOP_ATTR_S.VpssGrp",
+                                "ISP_TOP_ATTR_S.VpssChn",
+                                "HEADER:Ctrl Param",
+                                "ISP_CTRL_PARAM_S.u32DebugMode",
+                                "ISP_CTRL_PARAM_S.u32AEStatIntvl",
+                                "ISP_CTRL_PARAM_S.u32AWBStatIntvl",
+                                "ISP_CTRL_PARAM_S.u32AFStatIntvl",
+                                "ISP_CTRL_PARAM_S.u32PwmNumber"
+                            ]
+                        },
+                        {
+                            "TITLE": "ISPD2",
+                            "MEMBER": [
+                                "ISPD2_LOG_LEVEL_S.Ispd2LogLevel"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "ModuleSwitch",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_ModuleEn_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "RAW PIPE",
+                            "MEMBER": [
+                                "ISP_ModuleEn_ATTR_S.Mlsc",
+                                "ISP_ModuleEn_ATTR_S.Dpc",
+                                "ISP_ModuleEn_ATTR_S.CrossTalk",
+                                "ISP_ModuleEn_ATTR_S.Bnr",
+                                "ISP_ModuleEn_ATTR_S.Blc",
+                                "ISP_ModuleEn_ATTR_S.Rlsc",
+                                "ISP_ModuleEn_ATTR_S.Drc",
+                                "ISP_ModuleEn_ATTR_S.Demosaic"
+                            ]
+                        },
+                        {
+                            "TITLE": "RGB PIPE",
+                            "MEMBER": [
+                                "ISP_ModuleEn_ATTR_S.Ccm",
+                                "ISP_ModuleEn_ATTR_S.Gamma",
+                                "ISP_ModuleEn_ATTR_S.Cctrl",
+                                "ISP_ModuleEn_ATTR_S.Csc"
+                            ]
+                        },
+                        {
+                            "TITLE": "YUV PIPE",
+                            "MEMBER": [
+                                "ISP_ModuleEn_ATTR_S.Ldci",
+                                "ISP_ModuleEn_ATTR_S.Dci",
+                                "ISP_ModuleEn_ATTR_S.PreSharpen",
+                                "ISP_ModuleEn_ATTR_S.Cadj",
+                                "ISP_ModuleEn_ATTR_S.Tnr",
+                                "ISP_ModuleEn_ATTR_S.Cnr",
+                                "ISP_ModuleEn_ATTR_S.Sharpen",
+                                "ISP_ModuleEn_ATTR_S.Ca",
+                                "ISP_ModuleEn_ATTR_S.Ca2",
+                                "ISP_ModuleEn_ATTR_S.YContrast",
+                                "ISP_ModuleEn_ATTR_S.Mono"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Pub Attr",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_PUB_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Pub attr",
+                            "MEMBER": [
+                                "ISP_PUB_ATTR_S.f32FrameRate"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Crosstalk",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CROSSTALK_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Crosstalk",
+                            "MEMBER": [
+                                "ISP_CROSSTALK_ATTR_S.Enable",
+                                "ISP_CROSSTALK_ATTR_S.enOpType",
+                                "ISP_CROSSTALK_ATTR_S.UpdateInterval",
+                                "ISP_CROSSTALK_ATTR_S.GrGbDiffThreSec",
+                                "ISP_CROSSTALK_ATTR_S.FlatThre",
+                                "ISP_CROSSTALK_ATTR_S.stManual.Strength",
+                                "ISP_CROSSTALK_ATTR_S.stAuto.Strength"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "LSC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_MESH_SHADING_ATTR_S",
+                        "ISP_MESH_SHADING_GAIN_LUT_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "LSC",
+                            "MEMBER": [
+                                "ISP_MESH_SHADING_ATTR_S.Enable",
+                                "ISP_MESH_SHADING_ATTR_S.enOpType",
+                                "ISP_MESH_SHADING_ATTR_S.UpdateInterval",
+                                "ISP_MESH_SHADING_ATTR_S.MeshCorrectMode",
+                                "ISP_MESH_SHADING_ATTR_S.stManual.LumaStrength",
+                                "ISP_MESH_SHADING_ATTR_S.stAuto.LumaStrength"
+                            ]
+                        },
+                        {
+                            "TITLE": "Shading Lut Attr",
+                            "MEMBER": [
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.Size",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[0].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[0].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[0].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[0].BGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[1].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[1].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[1].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[1].BGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[2].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[2].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[2].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[2].BGain"
+                            ]
+                        },
+                        {
+                            "TITLE": "Shading Lut Attr",
+                            "MEMBER": [
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[3].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[3].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[3].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[3].BGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[4].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[4].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[4].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[4].BGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[5].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[5].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[5].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[5].BGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[6].ColorTemperature",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[6].RGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[6].GGain",
+                                "ISP_MESH_SHADING_GAIN_LUT_ATTR_S.LscGainLut[6].BGain"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "RLSC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_RADIAL_SHADING_ATTR_S",
+                        "ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "RLSC",
+                            "MEMBER": [
+                                "ISP_RADIAL_SHADING_ATTR_S.Enable",
+                                "ISP_RADIAL_SHADING_ATTR_S.enOpType",
+                                "ISP_RADIAL_SHADING_ATTR_S.UpdateInterval",
+                                "ISP_RADIAL_SHADING_ATTR_S.CenterX",
+                                "ISP_RADIAL_SHADING_ATTR_S.CenterY",
+                                "ISP_RADIAL_SHADING_ATTR_S.stManual.RadiusStr",
+                                "ISP_RADIAL_SHADING_ATTR_S.stManual.NDStr",
+                                "ISP_RADIAL_SHADING_ATTR_S.stManual.NDThr",
+                                "ISP_RADIAL_SHADING_ATTR_S.stAuto.RadiusStr",
+                                "ISP_RADIAL_SHADING_ATTR_S.stAuto.NDStr",
+                                "ISP_RADIAL_SHADING_ATTR_S.stAuto.NDThr",
+                                "ISP_RADIAL_SHADING_ATTR_S.RadiusScaleRGB"
+                            ]
+                        },
+                        {
+                            "TITLE": "Radius Shading Lut Attr",
+                            "MEMBER": [
+                                "ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S.RGain",
+                                "ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S.GGain",
+                                "ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S.BGain"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "WB Attr",
+                "READY": true,
+                "PREFIX": false,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_WB_ATTR_S",
+                        "ISP_AWB_Calibration_Gain_S",
+                        "ISP_AWB_ATTR_EX_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Common",
+                            "MEMBER": [
+                                "ISP_WB_ATTR_S.bByPass",
+                                "ISP_WB_ATTR_S.enOpType",
+                                "ISP_WB_ATTR_S.stAuto.bEnable",
+                                "ISP_WB_ATTR_S.enAlgType",
+                                "ISP_WB_ATTR_S.stAuto.u16Speed",
+                                "ISP_WB_ATTR_S.u8AWBRunInterval",
+                                "ISP_WB_ATTR_S.stAuto.enAlgType",
+                                "ISP_WB_ATTR_S.stAuto.u16ZoneSel",
+                                "ISP_WB_ATTR_S.enWdrStsMode",
+                                "ISP_WB_ATTR_S.u8DebugMode",
+                                "HEADER:Mannual Attr",
+                                "ISP_WB_ATTR_S.stManual.u16Rgain",
+                                "ISP_WB_ATTR_S.stManual.u16Grgain",
+                                "ISP_WB_ATTR_S.stManual.u16Gbgain",
+                                "ISP_WB_ATTR_S.stManual.u16Bgain",
+                                "HEADER:Calibraion Data",
+                                "ISP_AWB_Calibration_Gain_S.u16ColorTemperature",
+                                "ISP_AWB_Calibration_Gain_S.u16AvgRgain",
+                                "ISP_AWB_Calibration_Gain_S.u16AvgBgain",
+                                "ISP_WB_ATTR_S.stAuto.u16RefColorTemp",
+                                "ISP_WB_ATTR_S.stAuto.au16StaticWB",
+                                "ISP_WB_ATTR_S.stAuto.as32CurvePara"
+                            ]
+                        },
+                        {
+                            "TITLE": "Target&Curve",
+                            "MEMBER": [
+                                "ISP_AWB_ATTR_EX_S.u8Tolerance",
+                                "ISP_WB_ATTR_S.stAuto.bGainNormEn",
+                                "ISP_WB_ATTR_S.stAuto.bShiftLimitEn",
+                                "ISP_WB_ATTR_S.stAuto.bNaturalCastEn",
+                                "ISP_AWB_ATTR_EX_S.adjBgainMode",
+                                "ISP_AWB_ATTR_EX_S.u16TargetCT",
+                                "ISP_AWB_ATTR_EX_S.u8TargetStrengthR",
+                                "ISP_AWB_ATTR_EX_S.u8TargetStrengthB",
+                                "HEADER:Curve",
+                                "ISP_WB_ATTR_S.stAuto.u16HighColorTemp",
+                                "ISP_WB_ATTR_S.stAuto.u16LowColorTemp",
+                                "ISP_WB_ATTR_S.stAuto.u16ShiftLimit",
+                                "ISP_AWB_ATTR_EX_S.u16CurveLLimit",
+                                "ISP_AWB_ATTR_EX_S.u16CurveRLimit",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.bEnable",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.enOpType",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.u16HighRgLimit",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.u16HighBgLimit",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.u16LowRgLimit",
+                                "ISP_WB_ATTR_S.stAuto.stCTLimit.u16LowBgLimit",
+                                "ISP_AWB_ATTR_EX_S.bFineTunEn",
+                                "ISP_AWB_ATTR_EX_S.u8FineTunStrength",
+                                "ISP_WB_ATTR_S.stAuto.stCbCrTrack.bEnable",
+                                "ISP_WB_ATTR_S.stAuto.stCbCrTrack.au16CrMax",
+                                "ISP_WB_ATTR_S.stAuto.stCbCrTrack.au16CrMin",
+                                "ISP_WB_ATTR_S.stAuto.stCbCrTrack.au16CbMax",
+                                "ISP_WB_ATTR_S.stAuto.stCbCrTrack.au16CbMin",
+                                "ISP_AWB_ATTR_EX_S.stRegion.u16Region1",
+                                "ISP_AWB_ATTR_EX_S.stRegion.u16Region2",
+                                "ISP_AWB_ATTR_EX_S.stRegion.u16Region3"
+                            ]
+                        },
+                        {
+                            "TITLE": "Weight",
+                            "MEMBER": [
+                                "ISP_AWB_ATTR_EX_S.au16MultiCTBin",
+                                "ISP_AWB_ATTR_EX_S.au16MultiCTWt",
+                                "ISP_AWB_ATTR_EX_S.u8ZoneRadius",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.bEnable",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.enOpType",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.enOutdoorStatus",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u32OutThresh",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u16LowStart",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u16LowStop",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u16HighStart",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u16HighStop",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.bGreenEnhanceEn",
+                                "ISP_AWB_ATTR_EX_S.stInOrOut.u8OutShiftLimit",
+                                "ISP_WB_ATTR_S.stAuto.stLumaHist.bEnable",
+                                "ISP_WB_ATTR_S.stAuto.stLumaHist.enOpType",
+                                "ISP_WB_ATTR_S.stAuto.stLumaHist.au8HistThresh",
+                                "ISP_WB_ATTR_S.stAuto.stLumaHist.au16HistWt",
+                                "ISP_AWB_ATTR_EX_S.stInterference.u8Mode",
+                                "ISP_AWB_ATTR_EX_S.stInterference.u8Limit",
+                                "ISP_AWB_ATTR_EX_S.stInterference.u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stInterference.u8Ratio",
+                                "ISP_AWB_ATTR_EX_S.stInterference.u8Distance",
+                                "ISP_WB_ATTR_S.stAuto.bAWBZoneWtEn",
+                                "ISP_WB_ATTR_S.stAuto.au8ZoneWt"
+                            ]
+                        },
+                        {
+                            "TITLE": "ExtraLigh&Saturation",
+                            "MEMBER": [
+                                "ISP_AWB_ATTR_EX_S.bExtraLightEn",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[0].u16WhiteRgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[0].u16WhiteBgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[0].u16ExpQuant",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[0].u8LightStatus",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[0].u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[1].u16WhiteRgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[1].u16WhiteBgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[1].u16ExpQuant",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[1].u8LightStatus",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[1].u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[2].u16WhiteRgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[2].u16WhiteBgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[2].u16ExpQuant",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[2].u8LightStatus",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[2].u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[3].u16WhiteRgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[3].u16WhiteBgain",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[3].u16ExpQuant",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[3].u8LightStatus",
+                                "ISP_AWB_ATTR_EX_S.stLightInfo[3].u8Radius",
+                                "HEADER:Saturation",
+                                "ISP_AWB_ATTR_EX_S.bMultiLightSourceEn",
+                                "ISP_AWB_ATTR_EX_S.enMultiLSType",
+                                "ISP_AWB_ATTR_EX_S.u16MultiLSScaler",
+                                "ISP_AWB_ATTR_EX_S.u16MultiLSThr",
+                                "ISP_AWB_ATTR_EX_S.u16CALumaDiff",
+                                "ISP_AWB_ATTR_EX_S.u16CAAdjustRatio"
+                            ]
+                        },
+                        {
+                            "TITLE": "Local Tune",
+                            "MEMBER": [
+                                "ISP_AWB_ATTR_EX_S.stSkin.u8Mode",
+                                "ISP_AWB_ATTR_EX_S.stSkin.u16RgainDiff",
+                                "ISP_AWB_ATTR_EX_S.stSkin.u16BgainDiff",
+                                "ISP_AWB_ATTR_EX_S.stSkin.u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stSky.u8Mode",
+                                "ISP_AWB_ATTR_EX_S.stSky.u8ThrLv",
+                                "ISP_AWB_ATTR_EX_S.stSky.u16Rgain",
+                                "ISP_AWB_ATTR_EX_S.stSky.u16Bgain",
+                                "ISP_AWB_ATTR_EX_S.stSky.u16MapRgain",
+                                "ISP_AWB_ATTR_EX_S.stSky.u16MapBgain",
+                                "ISP_AWB_ATTR_EX_S.stSky.u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u8Mode",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u8ThrLv",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u16Rgain",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u16Bgain",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u16MapRgain",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u16MapBgain",
+                                "ISP_AWB_ATTR_EX_S.stGrass.u8Radius",
+                                "ISP_AWB_ATTR_EX_S.stCtLv.bEnable",
+                                "ISP_AWB_ATTR_EX_S.stCtLv.au16MultiCTBin",
+                                "ISP_AWB_ATTR_EX_S.stCtLv.s8ThrLv",
+                                "ISP_AWB_ATTR_EX_S.stCtLv.au16MultiCTWt",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u8LowLvMode",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16LowLvCT",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16LowLvThr",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16LowLvRatio",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u8HighLvMode",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16HighLvCT",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16HighLvThr",
+                                "ISP_AWB_ATTR_EX_S.stShiftLv.u16HighLvRatio",
+                                "ISP_AWB_ATTR_EX_S.reserve"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "WDR Exposure Attr",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_WDR_EXPOSURE_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "WDRExposureAttr",
+                            "MEMBER": [
+                                "ISP_WDR_EXPOSURE_ATTR_S.enExpRatioType",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au32ExpRatio",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u32ExpRatioMax",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u32ExpRatioMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16Tolerance",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16Speed",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16RatioBias",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u8SECompensation",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHisThr",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHis255CntThr1",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHis255CntThr2",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHisCntRatio1",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHisCntRatio2",
+                                "ISP_WDR_EXPOSURE_ATTR_S.enExpMainChn"
+                            ]
+                        },
+                        {
+                            "TITLE": "WDRExposureAttr",
+                            "MEMBER": [
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8LEAdjustTargetMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8LEAdjustTargetMax",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8SEAdjustTargetMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8SEAdjustTargetMax",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8FrameAvgLumaMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8FrameAvgLumaMax",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u8AdjustTargetDetectFrmNum",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u32DiffPixelNum",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16LELowBinThr",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16LEHighBinThr",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SELowBinThr",
+                                "ISP_WDR_EXPOSURE_ATTR_S.u16SEHighBinThr",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8LEAdjustTargetMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8LEAdjustTargetMax",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8SEAdjustTargetMin",
+                                "ISP_WDR_EXPOSURE_ATTR_S.au8SEAdjustTargetMax"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "WB Info",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_WB_INFO_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "WBInfo",
+                            "MEMBER": [
+                                "ISP_WB_INFO_S.u16Rgain",
+                                "ISP_WB_INFO_S.u16Grgain",
+                                "ISP_WB_INFO_S.u16Gbgain",
+                                "ISP_WB_INFO_S.u16Bgain",
+                                "ISP_WB_INFO_S.u16Saturation",
+                                "ISP_WB_INFO_S.u16ColorTemp",
+                                "ISP_WB_INFO_S.au16CCM",
+                                "ISP_WB_INFO_S.u32FirstStableTime",
+                                "ISP_WB_INFO_S.enInOutStatus",
+                                "ISP_WB_INFO_S.s16Bv"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "AE Route",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "PQT_AE_ROUTE_S",
+                        "PQT_AE_ROUTE_SF_S",
+                        "PQT_AE_ROUTE_EX_S",
+                        "PQT_AE_ROUTE_EX_SF_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "AE Route",
+                            "MEMBER": [
+                                "PQT_AE_ROUTE_S.ISP_AE_ROUTE_S.u32TotalNum",
+                                "PQT_AE_ROUTE_S.ISP_AE_ROUTE_S.astRouteNode",
+                                "HEADER:AE RouteSF",
+                                "PQT_AE_ROUTE_SF_S.ISP_AE_ROUTE_S.u32TotalNum",
+                                "PQT_AE_ROUTE_SF_S.ISP_AE_ROUTE_S.astRouteNode"
+                            ]
+                        },
+                        {
+                            "TITLE": "AE RouteEx",
+                            "MEMBER": [
+                                "PQT_AE_ROUTE_EX_S.ISP_AE_ROUTE_EX_S.u32TotalNum",
+                                "PQT_AE_ROUTE_EX_S.ISP_AE_ROUTE_EX_S.astRouteExNode",
+                                "HEADER:AE RouteExSF",
+                                "PQT_AE_ROUTE_EX_SF_S.ISP_AE_ROUTE_EX_S.u32TotalNum",
+                                "PQT_AE_ROUTE_EX_SF_S.ISP_AE_ROUTE_EX_S.astRouteExNode"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "IRIS",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_IRIS_ATTR_S",
+                        "ISP_DCIRIS_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "IrisAttr",
+                            "MEMBER": [
+                                "ISP_IRIS_ATTR_S.bEnable",
+                                "ISP_IRIS_ATTR_S.enOpType",
+                                "ISP_IRIS_ATTR_S.enIrisType",
+                                "ISP_IRIS_ATTR_S.enIrisStatus",
+                                "ISP_IRIS_ATTR_S.stMIAttr.u32HoldValue",
+                                "ISP_IRIS_ATTR_S.stMIAttr.enIrisFNO"
+                            ]
+                        },
+                        {
+                            "TITLE": "Dciris Attr",
+                            "MEMBER": [
+                                "ISP_DCIRIS_ATTR_S.s32Kp",
+                                "ISP_DCIRIS_ATTR_S.s32Ki",
+                                "ISP_DCIRIS_ATTR_S.s32Kd",
+                                "ISP_DCIRIS_ATTR_S.u32MinPwmDuty",
+                                "ISP_DCIRIS_ATTR_S.u32MaxPwmDuty",
+                                "ISP_DCIRIS_ATTR_S.u32OpenPwmDuty",
+                                "ISP_DCIRIS_ATTR_S.u32MaxSafeLuma",
+                                "ISP_DCIRIS_ATTR_S.u32ToSafePwmDuty",
+                                "ISP_DCIRIS_ATTR_S.enIrisPIDMode"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Exposure attr",
+                "READY": true,
+                "PREFIX": false,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_EXPOSURE_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Exposure",
+                            "MEMBER": [
+                                "ISP_EXPOSURE_ATTR_S.bByPass",
+                                "ISP_EXPOSURE_ATTR_S.enOpType",
+                                "ISP_EXPOSURE_ATTR_S.u8AERunInterval",
+                                "ISP_EXPOSURE_ATTR_S.bHistStatAdjust",
+                                "ISP_EXPOSURE_ATTR_S.bAERouteExValid",
+                                "ISP_EXPOSURE_ATTR_S.bAEGainSepCfg",
+                                "ISP_EXPOSURE_ATTR_S.s8SensorSensitivity",
+                                "ISP_EXPOSURE_ATTR_S.u8DebugMode",
+                                "HEADER:Exposure Manual",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enExpTimeOpType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enGainType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enISONumOpType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enAGainOpType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enDGainOpType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.enISPDGainOpType",
+                                "ISP_EXPOSURE_ATTR_S.stManual.u32ExpTime",
+                                "ISP_EXPOSURE_ATTR_S.stManual.u32ISONum",
+                                "ISP_EXPOSURE_ATTR_S.stManual.u32AGain",
+                                "ISP_EXPOSURE_ATTR_S.stManual.u32DGain",
+                                "ISP_EXPOSURE_ATTR_S.stManual.u32ISPDGain"
+                            ]
+                        },
+                        {
+                            "TITLE": "Exposure Auto",
+                            "MEMBER": [
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stExpTimeRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stExpTimeRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.enGainType",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stISONumRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stISONumRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAGainRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAGainRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stDGainRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stDGainRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stISPDGainRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stISPDGainRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stSysGainRange.u32Max",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stSysGainRange.u32Min",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.enAEStrategyMode",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16AEStrategyThr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8HighLightLumaThr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8HighLightBufLumaThr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8LowLightLumaThr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8LowLightBufLumaThr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.bHistogramAssist"
+                            ]
+                        },
+                        {
+                            "TITLE": "Exposure Auto",
+                            "MEMBER": [
+                                "ISP_EXPOSURE_ATTR_S.stAuto.au8AdjustTargetMin",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.au8AdjustTargetMax",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8Speed",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16BlackSpeedBias",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8Tolerance",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8Compensation",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16EVBias",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16StsWithWBGainStr",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16HistRatioSlope",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8MaxHistOffset",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.enAEMode",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAntiflicker.bEnable",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAntiflicker.enFrequency",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAntiflicker.enMode",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stSubflicker.bEnable",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stSubflicker.u8LumaDiff",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAEDelayAttr.u16BlackDelayFrame",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.stAEDelayAttr.u16WhiteDelayFrame",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.bManualExpValue",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u32ExpValue",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.enFSWDRMode",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.bWDRQuick",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u16ISOCalCoef",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.bEnableFaceAE",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8FaceTargetLuma",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.u8FaceWeight",
+                                "ISP_EXPOSURE_ATTR_S.stAuto.au32Reserve"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Smart Exposure Attr",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_SMART_EXPOSURE_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "SmartExposureAttr",
+                            "MEMBER": [
+                                "ISP_SMART_EXPOSURE_ATTR_S.bEnable",
+                                "ISP_SMART_EXPOSURE_ATTR_S.bIRMode",
+                                "ISP_SMART_EXPOSURE_ATTR_S.enSmartExpType",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u8LumaTarget",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u16ExpCoef",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u16ExpCoefMax",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u16ExpCoefMin",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u8SmartInterval",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u8SmartSpeed",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u16SmartDelayNum",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u8Weight",
+                                "ISP_SMART_EXPOSURE_ATTR_S.u8NarrowRatio"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Exposure Info",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_EXP_INFO_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "ExposureInfo",
+                            "MEMBER": [
+                                "ISP_EXP_INFO_S.u32ExpTime",
+                                "ISP_EXP_INFO_S.u32ShortExpTime",
+                                "ISP_EXP_INFO_S.u32MedianExpTime",
+                                "ISP_EXP_INFO_S.u32LongExpTime",
+                                "ISP_EXP_INFO_S.u32WDRExpRatio",
+                                "ISP_EXP_INFO_S.u32AGain",
+                                "ISP_EXP_INFO_S.u32DGain",
+                                "ISP_EXP_INFO_S.u32ISPDGain",
+                                "ISP_EXP_INFO_S.u32AGainSF",
+                                "ISP_EXP_INFO_S.u32DGainSF",
+                                "ISP_EXP_INFO_S.u32ISPDGainSF",
+                                "ISP_EXP_INFO_S.u32Exposure",
+                                "ISP_EXP_INFO_S.bExposureIsMAX",
+                                "ISP_EXP_INFO_S.bIsOverExpRange",
+                                "ISP_EXP_INFO_S.bIsStable",
+                                "ISP_EXP_INFO_S.s16HistError",
+                                "ISP_EXP_INFO_S.au32AE_Hist256Value",
+                                "ISP_EXP_INFO_S.u8AveLum",
+                                "ISP_EXP_INFO_S.u32LinesPer500ms",
+                                "ISP_EXP_INFO_S.u32PirisFNO",
+                                "ISP_EXP_INFO_S.u32Fps",
+                                "ISP_EXP_INFO_S.bGainSepStatus"
+                            ]
+                        },
+                        {
+                            "TITLE": "ExposureInfo",
+                            "MEMBER": [
+                                "ISP_EXP_INFO_S.u32ISO",
+                                "ISP_EXP_INFO_S.u32ISOSF",
+                                "ISP_EXP_INFO_S.u32ISOCalibrate",
+                                "ISP_EXP_INFO_S.u32RefExpRatio",
+                                "ISP_EXP_INFO_S.u32FirstStableTime",
+                                "ISP_EXP_INFO_S.stAERoute.u32TotalNum",
+                                "ISP_EXP_INFO_S.stAERoute.astRouteNode",
+                                "ISP_EXP_INFO_S.stAERouteEx.u32TotalNum",
+                                "ISP_EXP_INFO_S.stAERouteEx.astRouteExNode",
+                                "ISP_EXP_INFO_S.stAERouteSF.u32TotalNum",
+                                "ISP_EXP_INFO_S.stAERouteSF.astRouteNode",
+                                "ISP_EXP_INFO_S.stAERouteSFEx.u32TotalNum",
+                                "ISP_EXP_INFO_S.stAERouteSFEx.astRouteExNode",
+                                "ISP_EXP_INFO_S.u8WDRShortAveLuma",
+                                "ISP_EXP_INFO_S.u8LEFrameAvgLuma",
+                                "ISP_EXP_INFO_S.u8SEFrameAvgLuma",
+                                "ISP_EXP_INFO_S.fLightValue",
+                                "ISP_EXP_INFO_S.enFlickerStatus"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Focus Attr",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_FOCUS_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Focus Attr",
+                            "MEMBER": [
+                                "ISP_FOCUS_ATTR_S.bEnable",
+                                "ISP_FOCUS_ATTR_S.enOpType",
+                                "ISP_FOCUS_ATTR_S.u8RunInterval",
+                                "ISP_FOCUS_ATTR_S.u8DebugMode",
+                                "ISP_FOCUS_ATTR_S.bRealTimeFocus",
+                                "ISP_FOCUS_ATTR_S.bChasingFocus",
+                                "ISP_FOCUS_ATTR_S.bReFocus",
+                                "ISP_FOCUS_ATTR_S.bMixHlc",
+                                "ISP_FOCUS_ATTR_S.u8RtFocusStableFrm",
+                                "ISP_FOCUS_ATTR_S.u16RtMaxDiffFvRatio",
+                                "ISP_FOCUS_ATTR_S.u16MaxDiffFvRatio",
+                                "ISP_FOCUS_ATTR_S.u16MaxDiffLumaRatio",
+                                "ISP_FOCUS_ATTR_S.u16DetectDiffRatio",
+                                "ISP_FOCUS_ATTR_S.u16SearchDiffRatio",
+                                "ISP_FOCUS_ATTR_S.u16LocalDiffRatio",
+                                "ISP_FOCUS_ATTR_S.u8InitStep",
+                                "ISP_FOCUS_ATTR_S.u8FindStep",
+                                "ISP_FOCUS_ATTR_S.u8LocateStep",
+                                "ISP_FOCUS_ATTR_S.enInitDir",
+                                "ISP_FOCUS_ATTR_S.u16MaxRotateCnt",
+                                "ISP_FOCUS_ATTR_S.enChasingFocusMode"
+                            ]
+                        },
+                        {
+                            "TITLE": "Manual Attr",
+                            "MEMBER": [
+                                "ISP_FOCUS_ATTR_S.stManual.enManualOpType",
+                                "ISP_FOCUS_ATTR_S.stManual.enManualDir",
+                                "ISP_FOCUS_ATTR_S.stManual.u16ManualStep",
+                                "ISP_FOCUS_ATTR_S.stManual.u16ManualPos"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Statistics Config",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_STATISTICS_CFG_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "AE Config",
+                            "MEMBER": [
+                                "ISP_STATISTICS_CFG_S.stAECfg.bHisStatisticsEnable",
+                                "ISP_STATISTICS_CFG_S.stAECfg.stCrop[0].bEnable",
+                                "ISP_STATISTICS_CFG_S.stAECfg.stCrop[0].u16X",
+                                "ISP_STATISTICS_CFG_S.stAECfg.stCrop[0].u16Y",
+                                "ISP_STATISTICS_CFG_S.stAECfg.stCrop[0].u16W",
+                                "ISP_STATISTICS_CFG_S.stAECfg.stCrop[0].u16H",
+                                "ISP_STATISTICS_CFG_S.stAECfg.fast2A_ena",
+                                "ISP_STATISTICS_CFG_S.stAECfg.fast2A_awb_top",
+                                "ISP_STATISTICS_CFG_S.stAECfg.fast2A_awb_bot",
+                                "ISP_STATISTICS_CFG_S.stAECfg.over_exp_thr",
+                                "ISP_STATISTICS_CFG_S.stAECfg.au8Weight"
+                            ]
+                        },
+                        {
+                            "TITLE": "AF Config",
+                            "MEMBER": [
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.bEnable",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u16Hwnd",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u16Vwnd",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8HFltShift",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.s8HVFltLpCoeff",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stRawCfg.PreGammaEn",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stRawCfg.PreGammaTable",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stPreFltCfg.PreFltEn",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stCrop.bEnable",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stCrop.u16X",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stCrop.u16Y",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stCrop.u16W",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.stCrop.u16H",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.H0FltCoring",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.H1FltCoring",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.V0FltCoring",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u16HighLumaTh",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8ThLow",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8ThHigh",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8GainLow",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8GainHigh",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8SlopLow",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stConfig.u8SlopHigh",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stHParam_FIR0.s8HFltHpCoeff",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stHParam_FIR1.s8HFltHpCoeff",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.stVParam_FIR.s8VFltHpCoeff",
+                                "ISP_STATISTICS_CFG_S.stFocusCfg.au8Weight"
+                            ]
+                        },
+                        {
+                            "TITLE": "AWB Config",
+                            "MEMBER": [
+                                "ISP_STATISTICS_CFG_S.stWBCfg.enAWBSwitch",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16ZoneRow",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16ZoneCol",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16ZoneBin",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.au16HistBinThresh",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16WhiteLevel",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16BlackLevel",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16CbMax",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16CbMin",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16CrMax",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.u16CrMin",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.stCrop.bEnable",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.stCrop.u16X",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.stCrop.u16Y",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.stCrop.u16W",
+                                "ISP_STATISTICS_CFG_S.stWBCfg.stCrop.u16H"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "VPSS Adjustment",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "VPSS_ADJUSTMENT_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "VPSS Adjustment",
+                            "MEMBER": [
+                                "VPSS_ADJUSTMENT_ATTR_S.brightness",
+                                "VPSS_ADJUSTMENT_ATTR_S.contrast",
+                                "VPSS_ADJUSTMENT_ATTR_S.saturation",
+                                "VPSS_ADJUSTMENT_ATTR_S.hue"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "BLC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_BLACK_LEVEL_ATTR_S",
+                        "ISP_LOCAL_BLACK_LEVEL_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "BlackLevel",
+                            "MEMBER": [
+                                "ISP_BLACK_LEVEL_ATTR_S.Enable",
+                                "ISP_BLACK_LEVEL_ATTR_S.enOpType",
+                                "ISP_BLACK_LEVEL_ATTR_S.UpdateInterval",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetR",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetGr",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetGb",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetB",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetR2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetGr2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetGb2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stManual.OffsetB2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetR",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetGr",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetGb",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetB",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetR2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetGr2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetGb2",
+                                "ISP_BLACK_LEVEL_ATTR_S.stAuto.OffsetB2"
+                            ]
+                        },
+                        {
+                            "TITLE": "Local BLC",
+                            "MEMBER": [
+                                "ISP_LOCAL_BLACK_LEVEL_ATTR_S.LblcEnable",
+                                "ISP_LOCAL_BLACK_LEVEL_ATTR_S.stManual.CompLevel",
+                                "ISP_LOCAL_BLACK_LEVEL_ATTR_S.stAuto.CompLevel"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "DPC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_DP_DYNAMIC_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Dynamic Attrbute",
+                            "MEMBER": [
+                                "ISP_DP_DYNAMIC_ATTR_S.Enable",
+                                "ISP_DP_DYNAMIC_ATTR_S.enOpType",
+                                "ISP_DP_DYNAMIC_ATTR_S.UpdateInterval",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.DarkDefectThresh",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.BrightDefectThresh",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.DarkDefectThresh",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.BrightDefectThresh",
+                                "ISP_DP_DYNAMIC_ATTR_S.DarkDefectThreshOffset",
+                                "ISP_DP_DYNAMIC_ATTR_S.BrightDefectThreshOffset",
+                                "ISP_DP_DYNAMIC_ATTR_S.TransitionWeight",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.DefectCnt1",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.DefectCnt2",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.AdvMode",
+                                "ISP_DP_DYNAMIC_ATTR_S.stManual.AvgMode",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.DefectCnt1",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.DefectCnt2",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.AdvMode",
+                                "ISP_DP_DYNAMIC_ATTR_S.stAuto.AvgMode"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "BNR",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_BNR_ATTR_S",
+                        "ISP_BNR_FILTER_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "BNR",
+                            "MEMBER": [
+                                "ISP_BNR_ATTR_S.Enable",
+                                "ISP_BNR_ATTR_S.enOpType",
+                                "ISP_BNR_ATTR_S.UpdateInterval",
+                                "ISP_BNR_ATTR_S.PreFilterEnable",
+                                "ISP_BNR_ATTR_S.PreFilterModeSel",
+                                "ISP_BNR_FILTER_ATTR_S.DebugMode",
+                                "ISP_BNR_FILTER_ATTR_S.AutoLutEn",
+                                "ISP_BNR_ATTR_S.stManual.FilterKsize",
+                                "ISP_BNR_ATTR_S.stManual.PreFilterStdThr1",
+                                "ISP_BNR_ATTR_S.stManual.PreFilterStdThr2",
+                                "ISP_BNR_ATTR_S.stManual.GussianKernelWt",
+                                "ISP_BNR_ATTR_S.stManual.NrBlendWt",
+                                "ISP_BNR_ATTR_S.stAuto.FilterKsize",
+                                "ISP_BNR_ATTR_S.stAuto.PreFilterStdThr1",
+                                "ISP_BNR_ATTR_S.stAuto.PreFilterStdThr2",
+                                "ISP_BNR_ATTR_S.stAuto.GussianKernelWt",
+                                "ISP_BNR_ATTR_S.stAuto.NrBlendWt"
+                            ]
+                        },
+                        {
+                            "TITLE": "Filter NLM",
+                            "MEMBER": [
+                                "ISP_BNR_FILTER_ATTR_S.stManual.Filter1GaussianCurve",
+                                "ISP_BNR_FILTER_ATTR_S.stManual.Filter1LumaOffset",
+                                "ISP_BNR_FILTER_ATTR_S.stAuto.Filter1GaussianCurve",
+                                "ISP_BNR_FILTER_ATTR_S.stAuto.Filter1LumaOffset"
+                            ],
+                            "CURVEMETHOD": [
+                                {
+                                    "ALIAS": "Filter1GaussianCurve",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stManual.Filter1GaussianCurve"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter1LumaOffset",
+                                    "METHOD": "sqrt_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stManual.Filter1LumaOffset"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter1GaussianCurve",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stAuto.Filter1GaussianCurve"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter1LumaOffset",
+                                    "METHOD": "sqrt_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stAuto.Filter1LumaOffset"
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "TITLE": "Filter BF",
+                            "MEMBER": [
+                                "ISP_BNR_FILTER_ATTR_S.stManual.Filter2GaussianCurve",
+                                "ISP_BNR_FILTER_ATTR_S.stManual.Filter2LumaOffset",
+                                "ISP_BNR_FILTER_ATTR_S.stAuto.Filter2GaussianCurve",
+                                "ISP_BNR_FILTER_ATTR_S.stAuto.Filter2LumaOffset"
+                            ],
+                            "CURVEMETHOD": [
+                                {
+                                    "ALIAS": "Filter2GaussianCurve",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stManual.Filter2GaussianCurve"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter2LumaOffset",
+                                    "METHOD": "sqrt_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stManual.Filter2LumaOffset"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter2GaussianCurve",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stAuto.Filter2GaussianCurve"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "Filter2LumaOffset",
+                                    "METHOD": "sqrt_curve",
+                                    "POINTS": [
+                                        "ISP_BNR_FILTER_ATTR_S.stAuto.Filter2LumaOffset"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CNR",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CNR_ATTR_S",
+                        "ISP_CNR_FILTER_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CNR",
+                            "MEMBER": [
+                                "ISP_CNR_ATTR_S.Enable",
+                                "ISP_CNR_ATTR_S.enOpType",
+                                "ISP_CNR_ATTR_S.UpdateInterval",
+                                "ISP_CNR_ATTR_S.MedianFltEnable",
+                                "ISP_CNR_ATTR_S.CnrEnable",
+                                "ISP_CNR_ATTR_S.CnrSatBldEnable",
+                                "ISP_CNR_ATTR_S.SubSclSel",
+                                "ISP_CNR_ATTR_S.CnrDebugMode",
+                                "ISP_CNR_ATTR_S.CnrBypass1",
+                                "ISP_CNR_ATTR_S.CnrBypass2",
+                                "ISP_CNR_ATTR_S.SubImgSclFactor",
+                                "ISP_CNR_ATTR_S.stManual.MedianFltKsize",
+                                "ISP_CNR_ATTR_S.stManual.CnrByMotion",
+                                "ISP_CNR_ATTR_S.stManual.CnrRefYStr",
+                                "ISP_CNR_ATTR_S.stManual.CnrRefUVStr",
+                                "ISP_CNR_ATTR_S.stManual.CnrYRange",
+                                "ISP_CNR_ATTR_S.stManual.CnrYThr",
+                                "ISP_CNR_ATTR_S.stManual.CnrYPrcStr",
+                                "ISP_CNR_ATTR_S.stManual.CnrYStrH",
+                                "ISP_CNR_ATTR_S.stManual.CnrYStrT",
+                                "ISP_CNR_ATTR_S.stManual.CnrUVRange",
+                                "ISP_CNR_ATTR_S.stManual.CnrUVThr",
+                                "ISP_CNR_ATTR_S.stManual.CnrUVPrcStr",
+                                "ISP_CNR_ATTR_S.stManual.CnrUVStrH",
+                                "ISP_CNR_ATTR_S.stManual.CnrUVStrT",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatRange",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatPrtThr",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatPrcStr",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatStrH",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatStrT",
+                                "ISP_CNR_ATTR_S.stManual.CnrSatBldCoring",
+                                "ISP_CNR_ATTR_S.stAuto.MedianFltKsize",
+                                "ISP_CNR_ATTR_S.stAuto.CnrByMotion",
+                                "ISP_CNR_ATTR_S.stAuto.CnrRefYStr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrRefUVStr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrYRange",
+                                "ISP_CNR_ATTR_S.stAuto.CnrYThr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrYPrcStr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrYStrH",
+                                "ISP_CNR_ATTR_S.stAuto.CnrYStrT",
+                                "ISP_CNR_ATTR_S.stAuto.CnrUVRange",
+                                "ISP_CNR_ATTR_S.stAuto.CnrUVThr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrUVPrcStr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrUVStrH",
+                                "ISP_CNR_ATTR_S.stAuto.CnrUVStrT",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatRange",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatPrtThr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatPrcStr",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatStrH",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatStrT",
+                                "ISP_CNR_ATTR_S.stAuto.CnrSatBldCoring"
+                            ]
+                        },
+                        {
+                            "TITLE": "Filter",
+                            "MEMBER": [
+                                "ISP_CNR_FILTER_ATTR_S.SubImgNrEnable",
+                                "ISP_CNR_FILTER_ATTR_S.YNrEnable",
+                                "ISP_CNR_FILTER_ATTR_S.EdgeDebugEnable",
+                                "ISP_CNR_FILTER_ATTR_S.RefCenterDebugEnable",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrFltKsize",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrEdgeDirPN",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrEdgeDirHV",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrEdgeKsize",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrYCRef",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrUVCRef",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.OutierThY",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.OutierThUV",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.YOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.UOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.VOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrRefCThrYDif",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrRefCStrY",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrRefCThrUVDif",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrRefCStrUV",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltThrY",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltStrY",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltThrU",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltStrU",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltThrV",
+                                "ISP_CNR_FILTER_ATTR_S.stManual.SubImgNrDirFltStrV",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrFltKsize",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrEdgeDirPN",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrEdgeDirHV",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrEdgeKsize",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrYCRef",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrUVCRef",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.OutierThY",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.OutierThUV",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.YOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.UOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.VOutierDifTh",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrRefCThrYDif",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrRefCStrY",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrRefCThrUVDif",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrRefCStrUV",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltThrY",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltStrY",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltThrU",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltStrU",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltThrV",
+                                "ISP_CNR_FILTER_ATTR_S.stAuto.SubImgNrDirFltStrV"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "DRC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_DRC_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "DRC",
+                            "MEMBER": [
+                                "ISP_DRC_ATTR_S.Enable",
+                                "ISP_DRC_ATTR_S.enOpType",
+                                "ISP_DRC_ATTR_S.UpdateInterval",
+                                "ISP_DRC_ATTR_S.AutoMode",
+                                "ISP_DRC_ATTR_S.SaturationLow",
+                                "ISP_DRC_ATTR_S.SaturationHigh",
+                                "ISP_DRC_ATTR_S.ContrastLow",
+                                "ISP_DRC_ATTR_S.ContrastHigh",
+                                "ISP_DRC_ATTR_S.BlockNumW",
+                                "ISP_DRC_ATTR_S.SubImgHeight",
+                                "ISP_DRC_ATTR_S.GainUB",
+                                "ISP_DRC_ATTR_S.GainLB",
+                                "ISP_DRC_ATTR_S.FSBPstr",
+                                "ISP_DRC_ATTR_S.DeFlareMode",
+                                "ISP_DRC_ATTR_S.DeFlareRatio",
+                                "ISP_DRC_ATTR_S.DeFlareSlope",
+                                "ISP_DRC_ATTR_S.AdaptiveLowStr",
+                                "ISP_DRC_ATTR_S.AdaptiveHighStr",
+                                "ISP_DRC_ATTR_S.AdaptiveRatio",
+                                "ISP_DRC_ATTR_S.ColorSuppStr",
+                                "ISP_DRC_ATTR_S.ColorSuppThr",
+                                "ISP_DRC_ATTR_S.ColorSuppLow",
+                                "ISP_DRC_ATTR_S.stManual.Strength",
+                                "ISP_DRC_ATTR_S.stManual.StrengthMin",
+                                "ISP_DRC_ATTR_S.stManual.StrengthMax",
+                                "ISP_DRC_ATTR_S.stAuto.Strength",
+                                "ISP_DRC_ATTR_S.stAuto.StrengthMin",
+                                "ISP_DRC_ATTR_S.stAuto.StrengthMax"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Demosaic",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_DEMOSAIC_ATTR_S",
+                        "ISP_DEMOSAIC_DEMOIRE_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Demosaic",
+                            "MEMBER": [
+                                "ISP_DEMOSAIC_ATTR_S.Enable",
+                                "ISP_DEMOSAIC_ATTR_S.enOpType",
+                                "ISP_DEMOSAIC_ATTR_S.UpdateInterval",
+                                "ISP_DEMOSAIC_ATTR_S.CfaEdgeDth",
+                                "ISP_DEMOSAIC_ATTR_S.CfaEdgeDth2",
+                                "ISP_DEMOSAIC_ATTR_S.CfaFreqTh",
+                                "ISP_DEMOSAIC_ATTR_S.CfaFreqBlend",
+                                "ISP_DEMOSAIC_ATTR_S.CfaDenoiseEnable",
+                                "ISP_DEMOSAIC_ATTR_S.CfaKfmax",
+                                "ISP_DEMOSAIC_ATTR_S.CfaKfmin",
+                                "ISP_DEMOSAIC_ATTR_S.CfaEth0",
+                                "ISP_DEMOSAIC_ATTR_S.CfaEth1",
+                                "ISP_DEMOSAIC_ATTR_S.CfaEth2",
+                                "ISP_DEMOSAIC_ATTR_S.CfaDth",
+                                "ISP_DEMOSAIC_ATTR_S.stManual.CoarseEdgeThr",
+                                "ISP_DEMOSAIC_ATTR_S.stManual.CoarseStr",
+                                "ISP_DEMOSAIC_ATTR_S.stManual.FineEdgeThr",
+                                "ISP_DEMOSAIC_ATTR_S.stManual.FineStr",
+                                "ISP_DEMOSAIC_ATTR_S.stManual.FilterMode",
+                                "ISP_DEMOSAIC_ATTR_S.stAuto.CoarseEdgeThr",
+                                "ISP_DEMOSAIC_ATTR_S.stAuto.CoarseStr",
+                                "ISP_DEMOSAIC_ATTR_S.stAuto.FineEdgeThr",
+                                "ISP_DEMOSAIC_ATTR_S.stAuto.FineStr",
+                                "ISP_DEMOSAIC_ATTR_S.stAuto.FilterMode"
+                            ]
+                        },
+                        {
+                            "TITLE": "Detail Smooth",
+                            "MEMBER": [
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.DetailSmoothEnable",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailSmoothStr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailWgtThr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailWgtSlope",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailWgtMin",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailWgtMax",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeWgtThr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeWgtSlope",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeWgtMin",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeWgtMax",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailSmoothStr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailWgtThr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailWgtSlope",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailWgtMin",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailWgtMax",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeWgtThr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeWgtSlope",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeWgtMin",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeWgtMax"
+                            ]
+                        },
+                        {
+                            "TITLE": "False Color",
+                            "MEMBER": [
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.AntiFalseColorEnable",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.ProtectColorEnable",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.AntiFalseColorStr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.SatGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.SatGainOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.DetailGaintOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.EdgeGainOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.UserDefineProtectColor1",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.UserDefineProtectColor2",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.UserDefineProtectColor3",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.ProtectColorGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stManual.ProtectColorGainOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.AntiFalseColorStr",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.SatGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.SatGainOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.DetailGaintOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.EdgeGainOut",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.UserDefineProtectColor1",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.UserDefineProtectColor2",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.UserDefineProtectColor3",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.ProtectColorGainIn",
+                                "ISP_DEMOSAIC_DEMOIRE_ATTR_S.stAuto.ProtectColorGainOut"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CCM",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CCM_ATTR_S",
+                        "ISP_COLOR_TONE_ATTR_S",
+                        "ISP_CCM_SATURATION_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CCM",
+                            "MEMBER": [
+                                "ISP_CCM_ATTR_S.Enable",
+                                "ISP_CCM_ATTR_S.enOpType",
+                                "ISP_CCM_ATTR_S.UpdateInterval",
+                                "ISP_CCM_ATTR_S.CCMOverStr",
+                                "ISP_CCM_ATTR_S.CCMOverThr",
+                                "ISP_CCM_ATTR_S.stManual.SatEnable",
+                                "ISP_CCM_ATTR_S.stManual.CCM",
+                                "ISP_CCM_ATTR_S.stAuto.ISOActEnable",
+                                "ISP_CCM_ATTR_S.stAuto.TempActEnable",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTabNum",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[0].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[0].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[1].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[1].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[2].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[2].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[3].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[3].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[4].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[4].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[5].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[5].CCM",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[6].ColorTemp",
+                                "ISP_CCM_ATTR_S.stAuto.CCMTab[6].CCM"
+                            ]
+                        },
+                        {
+                            "TITLE": "ColorToneAttr",
+                            "MEMBER": [
+                                "ISP_COLOR_TONE_ATTR_S.u16RedCastGain",
+                                "ISP_COLOR_TONE_ATTR_S.u16GreenCastGain",
+                                "ISP_COLOR_TONE_ATTR_S.u16BlueCastGain"
+                            ]
+                        },
+                        {
+                            "TITLE": "Saturation",
+                            "MEMBER": [
+                                "ISP_CCM_SATURATION_ATTR_S.stManual.SaturationLE",
+                                "ISP_CCM_SATURATION_ATTR_S.stAuto.SaturationLE",
+                                "ISP_CCM_SATURATION_ATTR_S.stManual.SaturationSE",
+                                "ISP_CCM_SATURATION_ATTR_S.stAuto.SaturationSE"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "3DNR",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_TNR_ATTR_S",
+                        "ISP_TNR_MD_ATTR_S",
+                        "ISP_TNR_NR_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "TNR",
+                            "MEMBER": [
+                                "ISP_TNR_ATTR_S.Enable",
+                                "ISP_TNR_ATTR_S.enOpType",
+                                "ISP_TNR_ATTR_S.UpdateInterval",
+                                "ISP_TNR_ATTR_S.YNREnable",
+                                "ISP_TNR_ATTR_S.CNREnable"
+                            ]
+                        },
+                        {
+                            "TITLE": "TNR_MD",
+                            "MEMBER": [
+                                "ISP_TNR_MD_ATTR_S.DebugMoodeSel",
+                                "ISP_TNR_MD_ATTR_S.stManual.MotionFactorYLow",
+                                "ISP_TNR_MD_ATTR_S.stManual.MotionFactorYHigh",
+                                "ISP_TNR_MD_ATTR_S.stManual.MotionFactorCLow",
+                                "ISP_TNR_MD_ATTR_S.stManual.MotionFactorCHigh",
+                                "ISP_TNR_MD_ATTR_S.stManual.SadBlurStrengthY",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelYA",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelYB",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelYStd",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelUMean",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelUStd",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelVMean",
+                                "ISP_TNR_MD_ATTR_S.stManual.NoiseModelVStd",
+                                "ISP_TNR_MD_ATTR_S.stAuto.MotionFactorYLow",
+                                "ISP_TNR_MD_ATTR_S.stAuto.MotionFactorYHigh",
+                                "ISP_TNR_MD_ATTR_S.stAuto.MotionFactorCLow",
+                                "ISP_TNR_MD_ATTR_S.stAuto.MotionFactorCHigh",
+                                "ISP_TNR_MD_ATTR_S.stAuto.SadBlurStrengthY",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelYA",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelYB",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelYStd",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelUMean",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelUStd",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelVMean",
+                                "ISP_TNR_MD_ATTR_S.stAuto.NoiseModelVStd"
+                            ]
+                        },
+                        {
+                            "TITLE": "TNR_NR",
+                            "MEMBER": [
+                                "ISP_TNR_NR_ATTR_S.stManual.MotionDspThresholdLow",
+                                "ISP_TNR_NR_ATTR_S.stManual.MotionDspThresholdHigh",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrStrength3D",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrStrength2D",
+                                "ISP_TNR_NR_ATTR_S.stManual.CnrStrength3D",
+                                "ISP_TNR_NR_ATTR_S.stManual.CnrStrength2D",
+                                "ISP_TNR_NR_ATTR_S.stManual.TdWeight",
+                                "ISP_TNR_NR_ATTR_S.stManual.NoiseModelYBase",
+                                "ISP_TNR_NR_ATTR_S.stManual.CenterWtExcludeY2DEnable",
+                                "ISP_TNR_NR_ATTR_S.stManual.CenterWtExcludeY3DEnable",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrGrainNoiseSuppEnable",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrResidualThreshold",
+                                "ISP_TNR_NR_ATTR_S.stManual.CnrResidualThreshold",
+                                "ISP_TNR_NR_ATTR_S.stManual.HiEdge2DTh1",
+                                "ISP_TNR_NR_ATTR_S.stManual.HiEdge2DTh2",
+                                "ISP_TNR_NR_ATTR_S.stManual.HiEdge2DPenalty1",
+                                "ISP_TNR_NR_ATTR_S.stManual.HiEdge2DPenalty2",
+                                "ISP_TNR_NR_ATTR_S.stAuto.MotionDspThresholdLow",
+                                "ISP_TNR_NR_ATTR_S.stAuto.MotionDspThresholdHigh",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrStrength3D",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrStrength2D",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CnrStrength3D",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CnrStrength2D",
+                                "ISP_TNR_NR_ATTR_S.stAuto.TdWeight",
+                                "ISP_TNR_NR_ATTR_S.stAuto.NoiseModelYBase",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CenterWtExcludeY2DEnable",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CenterWtExcludeY3DEnable",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrGrainNoiseSuppEnable",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrResidualThreshold",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CnrResidualThreshold",
+                                "ISP_TNR_NR_ATTR_S.stAuto.HiEdge2DTh1",
+                                "ISP_TNR_NR_ATTR_S.stAuto.HiEdge2DTh2",
+                                "ISP_TNR_NR_ATTR_S.stAuto.HiEdge2DPenalty1",
+                                "ISP_TNR_NR_ATTR_S.stAuto.HiEdge2DPenalty2"
+                            ]
+                        },
+                        {
+                            "TITLE": "Filter NR",
+                            "MEMBER": [
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr2DLut",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr3DLut0",
+                                "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr3DLut1",
+                                "ISP_TNR_NR_ATTR_S.stManual.CnrFilterThr2DLut",
+                                "ISP_TNR_NR_ATTR_S.stManual.CnrFilterThr3DLut",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr2DLut",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr3DLut0",
+                                "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr3DLut1",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CnrFilterThr2DLut",
+                                "ISP_TNR_NR_ATTR_S.stAuto.CnrFilterThr3DLut"
+                            ],
+                            "CURVEMETHOD": [
+                                {
+                                    "ALIAS": "YnrFilterThr2DLut",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr2DLut"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "YnrFilterThr3DLut0",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr3DLut0"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "YnrFilterThr3DLut1",
+                                    "METHOD": "crawford_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stManual.YnrFilterThr3DLut1"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "CnrFilterThr2DLut",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stManual.CnrFilterThr2DLut"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "CnrFilterThr3DLut",
+                                    "METHOD": "crawford_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stManual.CnrFilterThr3DLut"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "YnrFilterThr2DLut",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr2DLut"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "YnrFilterThr3DLut0",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr3DLut0"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "YnrFilterThr3DLut1",
+                                    "METHOD": "crawford_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stAuto.YnrFilterThr3DLut1"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "CnrFilterThr2DLut",
+                                    "METHOD": "gaussian_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stAuto.CnrFilterThr2DLut"
+                                    ]
+                                },
+                                {
+                                    "ALIAS": "CnrFilterThr3DLut",
+                                    "METHOD": "crawford_curve",
+                                    "POINTS": [
+                                        "ISP_TNR_NR_ATTR_S.stAuto.CnrFilterThr3DLut"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "RGB Gamma",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_GAMMA_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Gamma Attr",
+                            "MEMBER": [
+                                "ISP_GAMMA_ATTR_S.Enable",
+                                "ISP_GAMMA_ATTR_S.UpdateInterval",
+                                "ISP_GAMMA_ATTR_S.enCurveType",
+                                "ISP_GAMMA_ATTR_S.Table"
+                            ],
+                            "GAMMACURVERGB": [
+                                {
+                                    "ALIAS": "GammaCurveRGB",
+                                    "POINTS": [
+                                        "ISP_GAMMA_ATTR_S.Table"
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CSC",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CSC_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CSC",
+                            "MEMBER": [
+                                "ISP_CSC_ATTR_S.Enable",
+                                "ISP_CSC_ATTR_S.enColorGamut",
+                                "ISP_CSC_ATTR_S.UpdateInterval",
+                                "ISP_CSC_ATTR_S.Hue",
+                                "ISP_CSC_ATTR_S.Luma",
+                                "ISP_CSC_ATTR_S.Contrast",
+                                "ISP_CSC_ATTR_S.Saturation",
+                                "ISP_CSC_ATTR_S.stUserMatrx.userCscCoef",
+                                "ISP_CSC_ATTR_S.stUserMatrx.userCscOffset"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "DCI",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_DCI_ATTR_S",
+                        "ISP_DCI_AUTO_GAMMA_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "DCI",
+                            "MEMBER": [
+                                "ISP_DCI_ATTR_S.Enable",
+                                "ISP_DCI_ATTR_S.CurveMode",
+                                "ISP_DCI_ATTR_S.UpdateInterval",
+                                "ISP_DCI_ATTR_S.DciStrength",
+                                "ISP_DCI_ATTR_S.DciGamma",
+                                "ISP_DCI_ATTR_S.DciContrast",
+                                "ISP_DCI_ATTR_S.DciOffset",
+                                "ISP_DCI_ATTR_S.Speed",
+                                "ISP_DCI_ATTR_S.Sensitivity",
+                                "ISP_DCI_ATTR_S.DehazeLight",
+                                "ISP_DCI_ATTR_S.DehazeStrength",
+                                "ISP_DCI_ATTR_S.DehazeLut",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTabNum",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[0].Lv",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[0].Tbl",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[1].Lv",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[1].Tbl",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[2].Lv",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[2].Tbl",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[3].Lv",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[3].Tbl",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[4].Lv",
+                                "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[4].Tbl"
+                            ],
+                            "GAMMACURVELV": [
+                                {
+                                    "ALIAS": "DciGammaCurve",
+                                    "POINTS": [
+                                        "ISP_DCI_ATTR_S.DciGamma"
+                                    ],
+                                    "RELATED_PARAMS": [
+                                        {
+                                            "ID": "ISP_DCI_ATTR_S.DciGamma"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_ATTR_S.DciOffset"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_ATTR_S.DciContrast"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTabNum"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[0].Lv"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[1].Lv"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[2].Lv"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[3].Lv"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[4].Lv"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[0].Tbl"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[1].Tbl"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[2].Tbl"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[3].Tbl"
+                                        },
+                                        {
+                                            "ID": "ISP_DCI_AUTO_GAMMA_ATTR_S.GammaTab[4].Tbl"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "LDCI",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_LDCI_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Common",
+                            "MEMBER": [
+                                "ISP_LDCI_ATTR_S.Enable",
+                                "ISP_LDCI_ATTR_S.enOpType",
+                                "ISP_LDCI_ATTR_S.UpdateInterval"
+                            ]
+                        },
+                        {
+                            "TITLE": "Ldci",
+                            "MEMBER": [
+                                "ISP_LDCI_ATTR_S.BlockNum",
+                                "ISP_LDCI_ATTR_S.stManual.LdciThres1",
+                                "ISP_LDCI_ATTR_S.stManual.LdciStrength",
+                                "ISP_LDCI_ATTR_S.stManual.AdaptiveGainMax",
+                                "ISP_LDCI_ATTR_S.stManual.AdaptiveGainMin",
+                                "ISP_LDCI_ATTR_S.stManual.FBCStrength",
+                                "ISP_LDCI_ATTR_S.stAuto.LdciThres1",
+                                "ISP_LDCI_ATTR_S.stAuto.LdciStrength",
+                                "ISP_LDCI_ATTR_S.stAuto.AdaptiveGainMax",
+                                "ISP_LDCI_ATTR_S.stAuto.AdaptiveGainMin",
+                                "ISP_LDCI_ATTR_S.stAuto.FBCStrength"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Y Sharpen",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_SHARPEN_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Common",
+                            "MEMBER": [
+                                "ISP_SHARPEN_ATTR_S.Enable",
+                                "ISP_SHARPEN_ATTR_S.enOpType",
+                                "ISP_SHARPEN_ATTR_S.UpdateInterval",
+                                "ISP_SHARPEN_ATTR_S.TuningMode",
+                                "ISP_SHARPEN_ATTR_S.MotionEn",
+                                "ISP_SHARPEN_ATTR_S.enFilterType",
+                                "ISP_SHARPEN_ATTR_S.EE1SrcType"
+                            ]
+                        },
+                        {
+                            "TITLE": "Calculate Edge",
+                            "MEMBER": [
+                                "ISP_SHARPEN_ATTR_S.stManual.EE2CoringThr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE2BalanceRatio",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE2SharpStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE2CoringThr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE2BalanceRatio",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE2SharpStr"
+                            ]
+                        },
+                        {
+                            "TITLE": "Edge Gain",
+                            "MEMBER": [
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1CoringThr",
+                                "ISP_SHARPEN_ATTR_S.stManual.NoiseBase",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1BlendWgt",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1FlatThr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1EdgeThr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1FlatRegionStr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1EdgeRegionStr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1MotionStr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1StaticStr",
+                                "ISP_SHARPEN_ATTR_S.stManual.EE1TransStr",
+                                "ISP_SHARPEN_ATTR_S.stManual.NoiseLut",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1CoringThr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.NoiseBase",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1BlendWgt",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1FlatThr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1EdgeThr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1FlatRegionStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1EdgeRegionStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1MotionStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1StaticStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.EE1TransStr",
+                                "ISP_SHARPEN_ATTR_S.stAuto.NoiseLut"
+                            ]
+                        },
+                        {
+                            "TITLE": "Chroma Gain",
+                            "MEMBER": [
+                                "ISP_SHARPEN_ATTR_S.SatShtCtrlEn",
+                                "ISP_SHARPEN_ATTR_S.stManual.HueShtCtrl",
+                                "ISP_SHARPEN_ATTR_S.stManual.SatShtGainIn",
+                                "ISP_SHARPEN_ATTR_S.stManual.SatShtGainOut",
+                                "ISP_SHARPEN_ATTR_S.stAuto.HueShtCtrl",
+                                "ISP_SHARPEN_ATTR_S.stAuto.SatShtGainIn",
+                                "ISP_SHARPEN_ATTR_S.stAuto.SatShtGainOut"
+                            ]
+                        },
+                        {
+                            "TITLE": "Edge Refine",
+                            "MEMBER": [
+                                "ISP_SHARPEN_ATTR_S.stManual.OverShootRatio",
+                                "ISP_SHARPEN_ATTR_S.stManual.UnderShootRatio",
+                                "ISP_SHARPEN_ATTR_S.stAuto.OverShootRatio",
+                                "ISP_SHARPEN_ATTR_S.stAuto.UnderShootRatio"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "PreSharpen",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_PRESHARPEN_ATTR_S",
+                        "ISP_PRESHARPEN_EDGE_EXT_ATTR_S",
+                        "ISP_PRESHARPEN_REFINE_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "Common",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_ATTR_S.Enable",
+                                "ISP_PRESHARPEN_ATTR_S.enOpType",
+                                "ISP_PRESHARPEN_ATTR_S.UpdateInterval",
+                                "ISP_PRESHARPEN_ATTR_S.TuningMode",
+                                "ISP_PRESHARPEN_ATTR_S.GammaSelection",
+                                "ISP_PRESHARPEN_ATTR_S.ChnSelection",
+                                "ISP_PRESHARPEN_ATTR_S.ParamAutoEn",
+                                "ISP_PRESHARPEN_ATTR_S.EdgeOutFormat",
+                                "ISP_PRESHARPEN_ATTR_S.ReduceByEvRatioThr",
+                                "ISP_PRESHARPEN_ATTR_S.ReduceByEvRatioStr"
+                            ]
+                        },
+                        {
+                            "TITLE": "Region Judgement",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_ATTR_S.stManual.FlatThr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeThr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.FlatThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.LumaThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.ThinStr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.RobustStr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.FlatStr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeStr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.StrFlatSlope",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.StrEdgeSlope",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.ConEngBlendWt",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeLowEndThr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeMidEndThr",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.EdgeHighEndThr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.FlatThr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeThr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.FlatThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.LumaThrHLD",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.ThinStr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.RobustStr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.FlatStr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeStr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.StrFlatSlope",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.StrEdgeSlope",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.ConEngBlendWt",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeLowEndThr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeMidEndThr",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.EdgeHighEndThr"
+                            ]
+                        },
+                        {
+                            "TITLE": "Edge Extration",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.RegionStrEn",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.E5aEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.E5bEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.E5cEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.E7Enhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.BlendThrLow",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.BlendThrHigh",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.BlendWgtLow",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.BlendWgtHigh",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtFlat",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtEdge",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtUHF_HF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.RobustWgtHF_SHF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtAgainstSHF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.RobustWgtAgainstMF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtFlatHLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtEdgeHLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtUHF_HF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.RobustWgtHF_SHF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.ThinWgtAgainstSHF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stManual.RobustWgtAgainstMF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.E5aEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.E5bEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.E5cEnhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.E7Enhance",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.BlendThrLow",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.BlendThrHigh",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.BlendWgtLow",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.BlendWgtHigh",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtFlat",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtEdge",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtUHF_HF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.RobustWgtHF_SHF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtAgainstSHF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.RobustWgtAgainstMF",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtFlatHLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtEdgeHLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtUHF_HF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.RobustWgtHF_SHF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.ThinWgtAgainstSHF_HLD",
+                                "ISP_PRESHARPEN_EDGE_EXT_ATTR_S.stAuto.RobustWgtAgainstMF_HLD"
+                            ]
+                        },
+                        {
+                            "TITLE": "Chroma Gain",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_ATTR_S.SatShtCtrlEn",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.HueShtCtrl",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.SatShtGainIn",
+                                "ISP_PRESHARPEN_ATTR_S.stManual.SatShtGainOut",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.HueShtCtrl",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.SatShtGainIn",
+                                "ISP_PRESHARPEN_ATTR_S.stAuto.SatShtGainOut"
+                            ]
+                        },
+                        {
+                            "TITLE": "UOShoot",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.OverUnderShootEn",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.RefineEdgeType",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.OvershootThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.OshootSlope",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.OshootWgtHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UndershootThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootSlope",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootWgtHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootLumThrLow",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootLumThrHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootLumClampWgt",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootEngThrLow",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootEngThrHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootEngClampWgt",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootLumEngStr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.UshootLumEngNorm",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.OvershootThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.OshootSlope",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.OshootWgtHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UndershootThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootSlope",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootWgtHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootLumThrLow",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootLumThrHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootLumClampWgt",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootEngThrLow",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootEngThrHigh",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootEngClampWgt",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootLumEngStr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.UshootLumEngNorm"
+                            ]
+                        },
+                        {
+                            "TITLE": "Edge Refine",
+                            "MEMBER": [
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaLowThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaHighThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaLowStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaHighStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaLowLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.LumaHighLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeLowThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeHighThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeLowStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeHighStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeLowLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stManual.EdgeHighLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaLowThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaHighThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaLowStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaHighStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaLowLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.LumaHighLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeLowThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeHighThr",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeLowStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeHighStep",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeLowLut",
+                                "ISP_PRESHARPEN_REFINE_ATTR_S.stAuto.EdgeHighLut"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Y Contrast",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_YCONTRAST_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "YContrast Attr",
+                            "MEMBER": [
+                                "ISP_YCONTRAST_ATTR_S.Enable",
+                                "ISP_YCONTRAST_ATTR_S.enOpType",
+                                "ISP_YCONTRAST_ATTR_S.UpdateInterval",
+                                "ISP_YCONTRAST_ATTR_S.stManual.ContrastLow",
+                                "ISP_YCONTRAST_ATTR_S.stManual.ContrastHigh",
+                                "ISP_YCONTRAST_ATTR_S.stManual.CenterLuma",
+                                "ISP_YCONTRAST_ATTR_S.stAuto.ContrastLow",
+                                "ISP_YCONTRAST_ATTR_S.stAuto.ContrastHigh",
+                                "ISP_YCONTRAST_ATTR_S.stAuto.CenterLuma"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CA",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CA_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CA",
+                            "MEMBER": [
+                                "ISP_CA_ATTR_S.Enable",
+                                "ISP_CA_ATTR_S.enOpType",
+                                "ISP_CA_ATTR_S.UpdateInterval",
+                                "ISP_CA_ATTR_S.CaCpMode",
+                                "ISP_CA_ATTR_S.CPLutY",
+                                "ISP_CA_ATTR_S.CPLutU",
+                                "ISP_CA_ATTR_S.CPLutV",
+                                "ISP_CA_ATTR_S.stManual.ISORatio",
+                                "ISP_CA_ATTR_S.stManual.YRatioLut",
+                                "ISP_CA_ATTR_S.stAuto.ISORatio",
+                                "ISP_CA_ATTR_S.stAuto.YRatioLut"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CA Lite",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CA2_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CA Lite",
+                            "MEMBER": [
+                                "ISP_CA2_ATTR_S.Enable",
+                                "ISP_CA2_ATTR_S.enOpType",
+                                "ISP_CA2_ATTR_S.UpdateInterval",
+                                "ISP_CA2_ATTR_S.stManual.Ca2In",
+                                "ISP_CA2_ATTR_S.stManual.Ca2Out",
+                                "ISP_CA2_ATTR_S.stAuto.Ca2In",
+                                "ISP_CA2_ATTR_S.stAuto.Ca2Out"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CCTRL",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CCTRL_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CCTRL",
+                            "MEMBER": [
+                                "ISP_CCTRL_ATTR_S.Enable",
+                                "ISP_CCTRL_ATTR_S.enOpType",
+                                "ISP_CCTRL_ATTR_S.UpdateInterval",
+                                "ISP_CCTRL_ATTR_S.FalseColorSuppressionEnable",
+                                "ISP_CCTRL_ATTR_S.EdgeGain",
+                                "ISP_CCTRL_ATTR_S.EdgeThr",
+                                "ISP_CCTRL_ATTR_S.Hue2Hue",
+                                "ISP_CCTRL_ATTR_S.Hue2Sat",
+                                "ISP_CCTRL_ATTR_S.Hue2Int",
+                                "ISP_CCTRL_ATTR_S.Hue2Edg",
+                                "ISP_CCTRL_ATTR_S.FcsHue",
+                                "ISP_CCTRL_ATTR_S.Chroma"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "CADJ",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_CADJ_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "CADJ",
+                            "MEMBER": [
+                                "ISP_CADJ_ATTR_S.Enable",
+                                "ISP_CADJ_ATTR_S.enOpType",
+                                "ISP_CADJ_ATTR_S.UpdateInterval",
+                                "ISP_CADJ_ATTR_S.YeeEnable",
+                                "ISP_CADJ_ATTR_S.YeePosGain",
+                                "ISP_CADJ_ATTR_S.YeeNegGain",
+                                "ISP_CADJ_ATTR_S.YeePosInvert",
+                                "ISP_CADJ_ATTR_S.YeeNegInvert",
+                                "ISP_CADJ_ATTR_S.YbrtEnable",
+                                "ISP_CADJ_ATTR_S.YbrtGain",
+                                "ISP_CADJ_ATTR_S.HueRotateEnable",
+                                "ISP_CADJ_ATTR_S.HueQuadrant",
+                                "ISP_CADJ_ATTR_S.Sat2SatEnable",
+                                "ISP_CADJ_ATTR_S.Sat2SatGain",
+                                "ISP_CADJ_ATTR_S.Sat2SatLut",
+                                "ISP_CADJ_ATTR_S.Luma2SatEnable",
+                                "ISP_CADJ_ATTR_S.Luma2SatLut",
+                                "ISP_CADJ_ATTR_S.ColorProtectEnable",
+                                "ISP_CADJ_ATTR_S.ColorProtectBlend"
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                "ID": "Mono",
+                "READY": true,
+                "TYPE": "REG_API_MPI",
+                "CONTENTS": {
+                    "CONTENT": [
+                        "ISP_MONO_ATTR_S"
+                    ]
+                },
+                "LAYOUTS": {
+                    "LAYOUT": [
+                        {
+                            "TITLE": "MONO",
+                            "MEMBER": [
+                                "ISP_MONO_ATTR_S.Enable",
+                                "ISP_MONO_ATTR_S.UpdateInterval"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

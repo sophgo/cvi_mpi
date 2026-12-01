@@ -1,0 +1,136 @@
+- module_name: CSC
+  module_describe: 该功能提供了色域转换时的一些相关画质设定，通过设定hue、luma、saturation、contrast、色域转换标准规范类型，进而影响画面的效果，而无需知晓转换矩阵的计算过程，当然也可以让使用者直接通过设定转换矩阵的coeff和offset，进而影响画质效果
+  apis:
+  - api: CSCAttr
+    api_note: 无
+    attribute: ISP_CSC_ATTR_S
+    attribute_describe: CSC属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enColorGamut
+      type: ISP_CSC_COLORGAMUT
+      range: ISP_CSC_COLORGAMUT_BT601\nISP_CSC_COLORGAMUT_BT709\nISP_CSC_COLORGAMUT_BT2020\nISP_CSC_COLORGAMUT_USER\nISP_CSC_COLORGAMUT_NUM
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '色域转换类型选择\n0: ISP_CSC_COLORGAMUT_BT601\n1: ISP_CSC_COLORGAMUT_BT709\n2:
+        ISP_CSC_COLORGAMUT_BT2020\n3: ISP_CSC_COLORGAMUT_USER'
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: Hue
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: none
+      default:
+      - '50'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 调节色度
+    - member: Luma
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: none
+      default:
+      - '50'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 调节亮度
+    - member: Contrast
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: none
+      default:
+      - '50'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 调节对比度
+    - member: Saturation
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: none
+      default:
+      - '50'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 调节饱和度
+    - member: stUserMatrx
+      type: ISP_CSC_MATRX_S
+      range: none
+      length: '1'
+      auto_attr: none
+      default:
+      - '{\n.userCscCoef={0,0,0},\n.userCscOffset={0,0,0}\n}'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 自定义色域转换矩阵
+  - api: none
+    api_note: 无
+    attribute: ISP_CSC_MATRX_S
+    attribute_describe: 自定义转换矩阵
+    attribute_note: 无
+    member:
+    - member: userCscCoef
+      type: CVI_S16
+      range: -8192,8191
+      length: 9,CSC_MATRIX_SIZE
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 3*3色域转换矩阵的系数
+    - member: userCscOffset
+      type: CVI_S16
+      range: -256,255
+      length: 3,CSC_OFFSET_SIZE
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 输出offset

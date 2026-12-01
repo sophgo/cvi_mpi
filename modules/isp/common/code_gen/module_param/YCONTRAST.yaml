@@ -1,0 +1,87 @@
+- module_name: YCONTRAST
+  module_describe: Y值域线性对比度。
+  apis:
+  - api: YContrastAttr
+    api_note: 无
+    attribute: ISP_YCONTRAST_ATTR_S
+    attribute_describe: Y Contrast 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: ContrastLow
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50,
+        50, 50, 50
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 小于中心点位置的区域对比度强度。值越大，对比越强。\n50 为中性点（与 ContrastHigh=50、CenterLuma=32
+        组合时曲线为恒等映射，输出等于输入）；\n小于 50 会把暗部向中心亮度压平（0 = 完全压平），大于 50 会把暗部往黑端拉伸（100 = 最大拉伸）。
+    - member: ContrastHigh
+      type: CVI_U8
+      range: 0,100
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50,
+        50, 50, 50
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 大于中心点位置的区域对比度强度。值越大，对比越强。\n50 为中性点；小于 50 会把亮部向中心亮度压平（0 = 完全压平），大于
+        50 会把亮部往白端拉伸（100 = 最大拉伸）。
+    - member: CenterLuma
+      type: CVI_U8
+      range: 0,64
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32,
+        32, 32, 32
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 中心点位置，会以中心点往两边加强对比。单位为 4 个 8bit luma 码，即中心 luma = CenterLuma × 4（0~256）；32
+        对应 128（中灰）。只在曲线非中性时才可见。

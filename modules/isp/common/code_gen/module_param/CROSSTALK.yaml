@@ -1,0 +1,81 @@
+- module_name: Crosstalk
+  module_describe: 可以平衡 raw 之间临近像素 Gr 和 Gb 之间的差异， 能而有效防止 demosaic 插值算法产生的方格或其他类似 pattern。
+  apis:
+  - api: CrosstalkAttr
+    api_note: 无
+    attribute: ISP_CROSSTALK_ATTR_S
+    attribute_describe: Crosstalk属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: GrGbDiffThreSec
+      type: CVI_U16
+      range: 0,4095
+      length: '4'
+      auto_attr: none
+      default:
+      - 128,192,224,256
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: G通道平衡节点1-4阈值
+    - member: FlatThre
+      type: CVI_U16
+      range: 0,4095
+      length: '4'
+      auto_attr: none
+      default:
+      - 128,192,224,256
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 平坦区侦测节点1-4阈值
+    - member: Strength
+      type: CVI_U16
+      range: 0,256
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: G通道平衡全局强度

@@ -1,0 +1,155 @@
+- module_name: DPC
+  module_describe: DPC 全称为  Defect Pixel Correction，可以修正 Sensor 上有问题的坏点。\n\n修正方法有两种，分别为静态校正与动态校正。\n\n静态校正:校正时分为暗点校正与亮点校正。\n\n亮点校正时，把镜头遮黑，启动坏点标定程序。\n\n暗点校正时，不遮黑在平坦背景时如灰度箱前，调整曝光让图像整体亮度约为
+    50%.\n\n静态坏点最多允许 4095 个坏点。\n\n动态校正:使用此方法时，不使用校正数据而是直接动态判断坏点，并且加以修正。在低噪时对画面偏色有帮助，但若强度太强可能会致画面细节降低。\n\n【特别提醒】\n\n这里
+    cv190x 系列只用到动态校正
+  apis:
+  - api: DPDynamicAttr
+    api_note: 无
+    attribute: ISP_DP_DYNAMIC_ATTR_S
+    attribute_describe: 动态坏点校正属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: DarkDefectThresh
+      type: CVI_U16
+      range: 0,4095
+      length: 5,DP_THR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710\n1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036\n1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711\n2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365\n3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据luma查阈值1的Lut，针对暗坏点。
+    - member: BrightDefectThresh
+      type: CVI_U16
+      range: 0,4095
+      length: 5,DP_THR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710,710\n1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036,1036\n1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711,1711\n2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365,2365\n3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905,3905
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据luma查阈值1的Lut,针对亮坏点。
+    - member: DarkDefectThreshOffset
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据偏移量求得阈值2，针对暗坏点。
+    - member: BrightDefectThreshOffset
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据偏移量求得阈值2，针对亮坏点。
+    - member: TransitionWeight
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 当坏点判断条件处于过渡范围内时（不确定是不是坏点），这个权重决定是做dpc还是不做的比例。
+    - member: DefectCnt1
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 坏点判断逻辑的阈值1
+    - member: DefectCnt2
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 坏点判断逻辑的阈值2\n一般 DefectCnt2 需要小于 DefectCnt1
+    - member: AdvMode
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 第二方向性补偿使能。\n0:关闭，补偿方式取决于AvgMode。\n1:使能。
+    - member: AvgMode
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '坏点补偿模式。\n0: 方向性补偿。\n1: 无方向性补偿（平均补偿）。'

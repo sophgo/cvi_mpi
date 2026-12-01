@@ -1,0 +1,502 @@
+- module_name: TNR
+  module_describe: 在 YUV Domain 进行的时域去噪算法,又称为 3DNR。
+  apis:
+  - api: TNRAttr
+    api_note: 无
+    attribute: ISP_TNR_ATTR_S
+    attribute_describe: TNR 属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_enable
+      describe: 模块使能开关
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: YNREnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_ynr_enable
+      describe: 'Y通道3DNR使能。\n0: 关闭Y通道时域去噪。\n1: 使能。'
+    - member: CNREnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_cnr_enable
+      describe: 'CbCr通道3DNR使能。\n0: 关闭CbCr通道时域去噪。\n1: 使能。'
+  - api: TNRMdAttr
+    api_note: 无
+    attribute: ISP_TNR_MD_ATTR_S
+    attribute_describe: TNR MD 属性参数
+    attribute_note: Motion Detection相關參數
+    member:
+    - member: DebugMoodeSel
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_debug_mode
+      describe: '设置辅助调试模式\n0: 显示原始图像\n1: 显示Y通道运动判别结果\n2: 显示Cb通道运动判别结果\n3: 显示Cr通道运动判别结果'
+    - member: MotionFactorYLow
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_motion_threshold_y_low
+      describe: Y通道运动检测阈值1的调整系数。与噪声标准差的乘积共同决定静态与过渡状态的分界。值越小,更多区块被判为静态,时域滤波覆盖范围更大。
+    - member: MotionFactorYHigh
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_motion_threshold_y_high
+      describe: Y通道运动检测阈值2的调整系数。与噪声标准差的乘积共同决定过渡与运动状态的分界。需大于MotionFactorYLow。值越小,更多区块被判为过渡而非运动。
+    - member: MotionFactorCLow
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_motion_threshold_c_low
+      describe: CbCr通道运动检测阈值1的调整系数。与Y通道MotionFactorYLow作用类似,作用于CbCr通道。
+    - member: MotionFactorCHigh
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_motion_threshold_c_high
+      describe: CbCr通道运动检测阈值2的调整系数。需大于MotionFactorCLow。
+    - member: SadBlurStrengthY
+      type: CVI_U8
+      range: 0, 2
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_diff_blur_strength_y
+      describe: '差分Y图像模糊强度。0: 不做模糊。1: 低强度模糊。2: 高强度模糊。模糊差分图像可降低锐化放大的边缘噪声对运动检测的干扰。'
+    - member: NoiseModelYA
+      type: CVI_U8
+      range: 0, 48
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_y_a
+      describe: Y通道噪声模型参数：8个亮度区间的线性斜率。控制噪声随边缘强度的增长速率。
+    - member: NoiseModelYB
+      type: CVI_U16
+      range: 0, 16320
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 698,698,698,698,698,698,698,698,698,698,698,698,698,698,698,698,698\n676,676,676,676,676,676,676,676,676,676,676,676,676,676,676,676,676\n744,744,744,744,744,744,744,744,744,744,744,744,744,744,744,744,744\n820,820,820,820,820,820,820,820,820,820,820,820,820,820,820,820,820\n909,909,909,909,909,909,909,909,909,909,909,909,909,909,909,909,909\n826,826,826,826,826,826,826,826,826,826,826,826,826,826,826,826,826\n798,798,798,798,798,798,798,798,798,798,798,798,798,798,798,798,798\n669,669,669,669,669,669,669,669,669,669,669,669,669,669,669,669,669
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_y_b
+      describe: Y通道噪声模型参数：8个亮度区间的线性截距。
+    - member: NoiseModelYStd
+      type: CVI_U16
+      range: 0, 16320
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118,118\n113,113,113,113,113,113,113,113,113,113,113,113,113,113,113,113,113\n126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,126\n139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139,139\n133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133\n129,129,129,129,129,129,129,129,129,129,129,129,129,129,129,129,129\n121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121,121\n161,161,161,161,161,161,161,161,161,161,161,161,161,161,161,161,161
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_y_std
+      describe: Y通道噪声模型参数：8个亮度区间的噪声标准差。
+    - member: NoiseModelUMean
+      type: CVI_U16
+      range: 0, 6375
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270,270\n262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262,262\n260,260,260,260,260,260,260,260,260,260,260,260,260,260,260,260,260\n242,242,242,242,242,242,242,242,242,242,242,242,242,242,242,242,242\n212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212,212\n192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192\n175,175,175,175,175,175,175,175,175,175,175,175,175,175,175,175,175\n175,175,175,175,175,175,175,175,175,175,175,175,175,175,175,175,175
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_u_mean
+      describe: Cb通道噪声模型参数：8个亮度区间的噪声平均值。
+    - member: NoiseModelUStd
+      type: CVI_U16
+      range: 0, 6375
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61\n62,62,62,62,62,62,62,62,62,62,62,62,62,62,62,62,62\n59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59\n54,54,54,54,54,54,54,54,54,54,54,54,54,54,54,54,54\n49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49,49\n45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45\n45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_u_std
+      describe: Cb通道噪声模型参数：8个亮度区间的噪声标准差。
+    - member: NoiseModelVMean
+      type: CVI_U16
+      range: 0, 6375
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 281,281,281,281,281,281,281,281,281,281,281,281,281,281,281,281,281\n293,293,293,293,293,293,293,293,293,293,293,293,293,293,293,293,293\n288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288,288\n250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250\n243,243,243,243,243,243,243,243,243,243,243,243,243,243,243,243,243\n208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208,208\n187,187,187,187,187,187,187,187,187,187,187,187,187,187,187,187,187\n187,187,187,187,187,187,187,187,187,187,187,187,187,187,187,187,187
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_v_mean
+      describe: Cr通道噪声模型参数：8个亮度区间的噪声平均值。
+    - member: NoiseModelVStd
+      type: CVI_U16
+      range: 0, 6375
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 62,62,62,62,62,62,62,62,62,62,62,62,62,62,62,62,62\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67\n60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60\n60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60\n52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52\n43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43\n43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_v_std
+      describe: Cr通道噪声模型参数：8个亮度区间的噪声标准差。
+  - api: TNRNrAttr
+    api_note: 无
+    attribute: ISP_TNR_NR_ATTR_S
+    attribute_describe: TNR NR 属性参数
+    attribute_note: Noise Filter相關參數
+    member:
+    - member: MotionDspThresholdLow
+      type: CVI_U8
+      range: 0, 8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_motion_downsample_threshold_y_low
+      describe: MotionState输出判断阈值。若周围判断为运动的block数大于此值,则输出1
+    - member: MotionDspThresholdHigh
+      type: CVI_U8
+      range: 0, 8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_motion_downsample_threshold_y_high
+      describe: MotionState输出判断阈值。若周围判断为运动的block数大于此值,则输出2
+    - member: YnrStrength3D
+      type: CVI_U8
+      range: 0, 32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_strength_3d
+      describe: Y通道时域去噪强度。值越大,时域滤波强度越大,静态区域降噪越明显。
+    - member: YnrStrength2D
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_strength_2d
+      describe: Y通道空域去噪强度。值越大,空域滤波强度越大,运动区域降噪越明显。
+    - member: CnrStrength3D
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_cnr_strength_3d
+      describe: CbCr通道时域去噪强度。值越大,时域滤波强度越大。
+    - member: CnrStrength2D
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_cnr_strength_2d
+      describe: CbCr通道空域去噪强度。值越大,空域滤波强度越大。
+    - member: TdWeight
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_td_weight
+      describe: 运动过渡区的3D降噪的强度比例。此值越高, 过渡区的3D降噪强度越强,画面越安定,但可能会有较大的拖影
+    - member: NoiseModelYBase
+      type: CVI_U16
+      range: 0, 16320
+      length: 8,TNR_LUMA_ZONE_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_noise_model_y_base
+      describe: Y通道噪声模型参数：8个亮度区间的基准噪声值（平坦区噪声）。需依sensor噪声特性手动配置。\n注意:该值同时决定 YnrStrength2D
+        的空域滤波强度(sigma_2D ∝ NoiseModelYBase),配成0时2D空域滤波整段被跳过。
+    - member: CenterWtExcludeY2DEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_ynr_2d_center_weight_zero_enable
+      describe: 'Y通道空域双边滤波中心权重置零使能。1: 中心权重设为0,空域滤波平滑效果更强,但细节保留较少。'
+    - member: CenterWtExcludeY3DEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_ynr_3d_center_weight_zero_enable
+      describe: 'Y通道时域双边滤波中心权重置零使能。1: 中心权重设为0,时域滤波参考周围像素更多,对闪烁噪声抑制更好。'
+    - member: YnrGrainNoiseSuppEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_ynr_small_vibration_suppression_enable
+      describe: 'Y通道小幅振动抑制使能。1: 开启。对时域滤波后残留的小幅噪声进一步压小。此功能没有强度控制,仅可选择开启或关闭。'
+    - member: YnrResidualThreshold
+      type: CVI_U8
+      range: 1, 4
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_ynr_residual_threshold
+      describe: Y通道防残影阈值。时域绝对差值大于此阈值时,滤波结果不会被压为零,避免运动物体被误判为静态而残留在画面上。值越小,防残影越严格。
+    - member: CnrResidualThreshold
+      type: CVI_U8
+      range: 1, 4
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_tnr_cnr_residual_threshold
+      describe: CbCr通道防残影阈值。作用与YnrResidualThreshold类似,作用于CbCr通道。
+    - member: YnrFilterThr2DLut
+      type: CVI_U8
+      range: 0, 127
+      length: 4,TNR_FLT_LUT_LEVEL_NUM
+      auto_attr: byISO
+      default:
+      - 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11\n33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33\n55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55\n77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_thr_2d_lut
+      describe: Y通道空域双边滤波LUT阈值。4个值对应4级权重阶梯(8, 4, 2, 1→shift 3, 2, 1, 0)。值越小,该级权重生效的条件越宽松,滤波越强。数值保持递增趋势。
+    - member: YnrFilterThr3DLut0
+      type: CVI_U8
+      range: 0, 127
+      length: 4,TNR_FLT_LUT_LEVEL_NUM
+      auto_attr: byISO
+      default:
+      - 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11\n33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33\n55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55\n77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_thr_3d_lut0
+      describe: Y通道时域双边滤波LUT阈值。4个值对应4级权重阶梯。作用与LUT_Y_2D_Th类似,作用于时域双边滤波。
+    - member: YnrFilterThr3DLut1
+      type: CVI_U8
+      range: 0, 127
+      length: 4,TNR_FLT_LUT_LEVEL_NUM
+      auto_attr: byISO
+      default:
+      - 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40\n14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_thr_3d_lut1
+      describe: Y通道Crawford滤波LUT阈值。4个值对应4级权重阶梯。值越大,该级权重生效的条件越宽松,滤波越弱（Crawford滤波为1−exp曲线,阈值语义与双边滤波相反）。数值保持递减趋势。
+    - member: CnrFilterThr2DLut
+      type: CVI_U8
+      range: 0, 127
+      length: 4,TNR_FLT_LUT_LEVEL_NUM
+      auto_attr: byISO
+      default:
+      - 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11\n33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33\n55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55\n77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77,77
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_cnr_thr_2d_lut
+      describe: CbCr通道空域双边滤波LUT阈值。作用与LUT_Y_2D_Th类似,作用于CbCr通道。
+    - member: CnrFilterThr3DLut
+      type: CVI_U8
+      range: 0, 127
+      length: 4,TNR_FLT_LUT_LEVEL_NUM
+      auto_attr: byISO
+      default:
+      - 37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37\n19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19\n11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_cnr_thr_3d_lut
+      describe: CbCr通道Crawford滤波LUT阈值。作用与LUT_Y_3D_2_Th类似,作用于CbCr通道。数值保持递减趋势。
+    - member: HiEdge2DTh1
+      type: CVI_U8
+      range: 0, 255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_edge_2d_th1
+      describe: 高纹理Edge阈值, 若Edge值高于此值,像素值的2D降噪强度会被以Hedge_2D_penalty1的设定值衰减,以保留纹理
+    - member: HiEdge2DTh2
+      type: CVI_U8
+      range: 0, 255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_edge_2d_th2
+      describe: 中纹理Edge阈值, 若Edge值高于此值,像素值的2D降噪强度会被以Hedge_2D_penalty2的设定值衰减,以保留纹理
+    - member: HiEdge2DPenalty1
+      type: CVI_U8
+      range: 0, 31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_edge_2d_penalty1
+      describe: 高纹理区降噪衰减值
+    - member: HiEdge2DPenalty2
+      type: CVI_U8
+      range: 0, 31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_tnr_ynr_edge_2d_penalty2
+      describe: 中纹理区降噪衰减值

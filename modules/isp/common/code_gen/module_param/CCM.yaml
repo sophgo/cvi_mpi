@@ -1,0 +1,276 @@
+- module_name: CCM
+  module_describe: CCM 为 Color Correction Matrix 的简称。因为 Sensor 在 RGB 的响应与人眼不用，所以需要使用此矩阵做转换，让前端捕获的图片亮度与人眼一致。
+  apis:
+  - api: CCMAttr
+    api_note: 无
+    attribute: ISP_CCM_ATTR_S
+    attribute_describe: 色彩校正矩阵属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: CCMOverStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 过饱和保护的强度（8bit）。实际作用是压暗过饱和像素，不是去饱和：矩阵运算后（未裁剪）任一通道值超过膝点的像素，R/G/B 三通道一起乘
+        (256-CCMOverStr)/256。\n0 表示关闭；64/128/192 分别乘 0.75/0.5/0.25；255 时乘 1/256（几乎全黑）。
+    - member: CCMOverThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 过饱和判断阈值（8bit）。膝点（12bit 域）=((256-CCMOverThr)*4095+128)>>8，用矩阵运算后的未裁剪值判定；CCMOverThr
+        越大，膝点越低，越容易进入保护。\n例：128 -> 膝点 2048；0 -> 膝点 4095，永不触发。
+    - member: stManual
+      type: ISP_CCM_MANUAL_ATTR_S
+      range: none
+      length: '1'
+      auto_attr: none
+      default:
+      - '{\n.SatEnable=1,\n.CCM={1024,0,0,0,1024,0,0,0,1024}\n}'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 手动参数
+    - member: stAuto
+      type: ISP_CCM_AUTO_ATTR_S
+      range: none
+      length: '1'
+      auto_attr: none
+      default:
+      - '{\n.ISOActEnable=1,\n.TempActEnable=1,\n.CCMTabNum=3,\n.CCMTab={\n{\n .ColorTemp=6500,\n
+        .CCM={2008,-1012,28,-543,2026,-459,-47,-613,1684},\n},\n{\n .ColorTemp=3900,\n
+        .CCM={1687,-496,-167,-694,2043,-325,-28,-780,1832},\n},\n{\n .ColorTemp=2850,\n
+        .CCM={1755,-546,-185,-591,1917,-302,130,-1269,2163},\n},\n{\n .ColorTemp=500,\n
+        .CCM={1024,0,0,0,1024,0,0,0,1024},\n},\n{\n .ColorTemp=500,\n .CCM={1024,0,0,0,1024,0,0,0,1024},\n},\n{\n
+        .ColorTemp=500,\n .CCM={1024,0,0,0,1024,0,0,0,1024},\n},\n{\n .ColorTemp=500,\n
+        .CCM={1024,0,0,0,1024,0,0,0,1024},\n},\n}\n}'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 自动参数
+  - api: none
+    api_note: 无
+    attribute: ISP_CCM_MANUAL_ATTR_S
+    attribute_describe: 色彩校正矩阵属性手动参数
+    attribute_note: 无
+    member:
+    - member: SatEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 手动模式下，饱和度是否生效。
+    - member: CCM
+      type: CVI_S16
+      range: -8192,8191
+      length: '9'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 3x3色彩校正矩阵实际内容
+  - api: none
+    api_note: 无
+    attribute: ISP_CCM_AUTO_ATTR_S
+    attribute_describe: 色彩校正矩阵属性自动参数
+    attribute_note: 无
+    member:
+    - member: ISOActEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '低照度下CCM Bypass功能使能。\n0: 关闭。\n1: 使能。'
+    - member: TempActEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '高低色温下CCM Bypass功能使能。\n0: 关闭。\n1: 使能。'
+    - member: CCMTabNum
+      type: CVI_U8
+      range: 3,7
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 当前配置的CCM矩阵个数。
+    - member: CCMTab
+      type: ISP_COLORMATRIX_ATTR_S
+      range: none
+      length: '7'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: ' \n不同色温下的颜色校正矩阵'
+  - api: none
+    api_note: 无
+    attribute: ISP_COLORMATRIX_ATTR_S
+    attribute_describe: 色彩校正矩阵
+    attribute_note: 无
+    member:
+    - member: ColorTemp
+      type: CVI_U16
+      range: 500,30000
+      length: '1'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 此色彩校正矩阵适用的色温
+    - member: CCM
+      type: CVI_S16
+      range: -8192,8191
+      length: '9'
+      auto_attr: none
+      default:
+      - none
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 3x3色彩校正矩阵实际内容
+  - api: CCMSaturationAttr
+    api_note: 无
+    attribute: ISP_CCM_SATURATION_ATTR_S
+    attribute_describe: 色彩饱和度属性参数
+    attribute_note: 无
+    member:
+    - member: SaturationLE
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 长曝饱和度
+    - member: SaturationSE
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,116,116,112,107,100,91,82,68,59,56,56,56,56,56,56,56
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: ' \n短曝饱和度'
+  - api: SaturationAttr
+    api_note: 无
+    attribute: ISP_SATURATION_ATTR_S
+    attribute_describe: 色彩饱和度属性参数
+    attribute_note: 无
+    member:
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: Saturation
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 画面的整体饱和度（128 为中性，>128 加饱和，<128 减饱和；仅当 CCM Enable=1 时生效）

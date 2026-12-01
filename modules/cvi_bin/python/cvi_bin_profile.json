@@ -939,14 +939,18 @@
             },
             {
                 "ID": 18,
-                "type":["unsigned", "char"], "name":"ColorProtStr", "dims":[], "children": []
+                "type":["unsigned", "char"], "name":"ColorSuppStr", "dims":[], "children": []
             },
             {
                 "ID": 19,
-                "type":["unsigned", "short"], "name":"ColorProtThr", "dims":[], "children": []
+                "type":["unsigned", "char"], "name":"ColorSuppThr", "dims":[], "children": []
             },
             {
                 "ID": 20,
+                "type":["unsigned", "char"], "name":"ColorSuppLow", "dims":[], "children": []
+            },
+            {
+                "ID": 21,
                 "type":["ISP_DRC_MANUAL_ATTR_S"], "name":"stManual", "dims":[], "children": [
                     {
                         "ID": 0,
@@ -963,45 +967,21 @@
                 ]
             },
             {
-                "ID": 21,
+                "ID": 22,
                 "type":["ISP_DRC_AUTO_ATTR_S"], "name":"stAuto", "dims":[], "children": [
                     {
                         "ID": 0,
-                        "type":["unsigned", "char"], "name":"Strength", "dims":["16"], "children": []
-                    },
-                    {
-                        "ID": 1,
-                        "type":["unsigned", "char"], "name":"StrengthMin", "dims":["16"], "children": []
-                    },
-                    {
-                        "ID": 2,
-                        "type":["unsigned", "char"], "name":"StrengthMax", "dims":["16"], "children": []
-                    },
-                    {
-                        "ID": 3,
                         "type":["unsigned", "char"], "name":"Strength", "dims":["21"], "children": []
                     },
                     {
-                        "ID": 4,
+                        "ID": 1,
                         "type":["unsigned", "char"], "name":"StrengthMin", "dims":["21"], "children": []
                     },
                     {
-                        "ID": 5,
+                        "ID": 2,
                         "type":["unsigned", "char"], "name":"StrengthMax", "dims":["21"], "children": []
                     }
                 ]
-            },
-            {
-                "ID": 22,
-                "type":["unsigned", "char"], "name":"ColorSuppStr", "dims":[], "children": []
-            },
-            {
-                "ID": 23,
-                "type":["unsigned", "char"], "name":"ColorSuppThr", "dims":[], "children": []
-            },
-            {
-                "ID": 24,
-                "type":["unsigned", "char"], "name":"ColorSuppLow", "dims":[], "children": []
             }
         ]
     },
@@ -1297,6 +1277,14 @@
             },
             {
                 "ID": 4,
+                "type":["unsigned", "char"], "name":"DRCLinkEnable", "dims":[], "children": []
+            },
+            {
+                "ID": 5,
+                "type":["unsigned", "char"], "name":"DRCLinkAtten", "dims":["17"], "children": []
+            },
+            {
+                "ID": 6,
                 "type":["ISP_LDCI_MANUAL_ATTR_S"], "name":"stManual", "dims":[], "children": [
                     {
                         "ID": 0,
@@ -1321,7 +1309,7 @@
                 ]
             },
             {
-                "ID": 5,
+                "ID": 7,
                 "type":["ISP_LDCI_AUTO_ATTR_S"], "name":"stAuto", "dims":[], "children": [
                     {
                         "ID": 0,
@@ -2053,6 +2041,10 @@
             {
                 "ID": 3,
                 "type":["unsigned", "char"], "name":"YNREnable", "dims":[], "children": []
+            },
+            {
+                "ID": 4,
+                "type":["unsigned", "char"], "name":"CNREnable", "dims":[], "children": []
             }
         ]
     },
@@ -2061,14 +2053,10 @@
         "type":["ISP_TNR_MD_ATTR_S"], "name":"tnr_md", "dims":[], "children": [
             {
                 "ID": 0,
-                "type":["unsigned", "char"], "name":"CNREnable", "dims":[], "children": []
-            },
-            {
-                "ID": 1,
                 "type":["unsigned", "char"], "name":"DebugMoodeSel", "dims":[], "children": []
             },
             {
-                "ID": 2,
+                "ID": 1,
                 "type":["ISP_TNR_MD_MANUAL_ATTR_S"], "name":"stManual", "dims":[], "children": [
                     {
                         "ID": 0,
@@ -2121,7 +2109,7 @@
                 ]
             },
             {
-                "ID": 3,
+                "ID": 2,
                 "type":["ISP_TNR_MD_AUTO_ATTR_S"], "name":"stAuto", "dims":[], "children": [
                     {
                         "ID": 0,
@@ -2180,162 +2168,186 @@
         "type":["ISP_TNR_NR_ATTR_S"], "name":"tnr_nr", "dims":[], "children": [
             {
                 "ID": 0,
-                "type":["unsigned", "char"], "name":"MotionDspThresholdLow", "dims":[], "children": []
-            },
-            {
-                "ID": 1,
-                "type":["unsigned", "char"], "name":"MotionDspThresholdHigh", "dims":[], "children": []
-            },
-            {
-                "ID": 2,
-                "type":["unsigned", "char"], "name":"YnrStrength2D", "dims":[], "children": []
-            },
-            {
-                "ID": 3,
-                "type":["unsigned", "char"], "name":"CnrStrength3D", "dims":[], "children": []
-            },
-            {
-                "ID": 4,
-                "type":["unsigned", "char"], "name":"CnrStrength2D", "dims":[], "children": []
-            },
-            {
-                "ID": 5,
-                "type":["unsigned", "char"], "name":"TdWeight", "dims":[], "children": []
-            },
-            {
-                "ID": 6,
                 "type":["ISP_TNR_NR_MANUAL_ATTR_S"], "name":"stManual", "dims":[], "children": [
                     {
                         "ID": 0,
-                        "type":["unsigned", "char"], "name":"YnrStrength3D", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"MotionDspThresholdLow", "dims":[], "children": []
                     },
                     {
                         "ID": 1,
-                        "type":["unsigned", "short"], "name":"NoiseModelYBase", "dims":["8"], "children": []
+                        "type":["unsigned", "char"], "name":"MotionDspThresholdHigh", "dims":[], "children": []
                     },
                     {
                         "ID": 2,
-                        "type":["unsigned", "char"], "name":"CenterWtExcludeY2DEnable", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"YnrStrength3D", "dims":[], "children": []
                     },
                     {
                         "ID": 3,
-                        "type":["unsigned", "char"], "name":"CenterWtExcludeY3DEnable", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"YnrStrength2D", "dims":[], "children": []
                     },
                     {
                         "ID": 4,
-                        "type":["unsigned", "char"], "name":"YnrGrainNoiseSuppEnable", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"CnrStrength3D", "dims":[], "children": []
                     },
                     {
                         "ID": 5,
-                        "type":["unsigned", "char"], "name":"YnrResidualThreshold", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"CnrStrength2D", "dims":[], "children": []
                     },
                     {
                         "ID": 6,
-                        "type":["unsigned", "char"], "name":"CnrResidualThreshold", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"TdWeight", "dims":[], "children": []
                     },
                     {
                         "ID": 7,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr2DLut", "dims":["4"], "children": []
+                        "type":["unsigned", "short"], "name":"NoiseModelYBase", "dims":["8"], "children": []
                     },
                     {
                         "ID": 8,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut0", "dims":["4"], "children": []
+                        "type":["unsigned", "char"], "name":"CenterWtExcludeY2DEnable", "dims":[], "children": []
                     },
                     {
                         "ID": 9,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut1", "dims":["4"], "children": []
+                        "type":["unsigned", "char"], "name":"CenterWtExcludeY3DEnable", "dims":[], "children": []
                     },
                     {
                         "ID": 10,
-                        "type":["unsigned", "char"], "name":"CnrFilterThr2DLut", "dims":["4"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrGrainNoiseSuppEnable", "dims":[], "children": []
                     },
                     {
                         "ID": 11,
-                        "type":["unsigned", "char"], "name":"CnrFilterThr3DLut", "dims":["4"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrResidualThreshold", "dims":[], "children": []
                     },
                     {
                         "ID": 12,
-                        "type":["unsigned", "char"], "name":"HiEdge2DTh1", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"CnrResidualThreshold", "dims":[], "children": []
                     },
                     {
                         "ID": 13,
-                        "type":["unsigned", "char"], "name":"HiEdge2DTh2", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"YnrFilterThr2DLut", "dims":["4"], "children": []
                     },
                     {
                         "ID": 14,
-                        "type":["unsigned", "char"], "name":"HiEdge2DPenalty1", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut0", "dims":["4"], "children": []
                     },
                     {
                         "ID": 15,
+                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut1", "dims":["4"], "children": []
+                    },
+                    {
+                        "ID": 16,
+                        "type":["unsigned", "char"], "name":"CnrFilterThr2DLut", "dims":["4"], "children": []
+                    },
+                    {
+                        "ID": 17,
+                        "type":["unsigned", "char"], "name":"CnrFilterThr3DLut", "dims":["4"], "children": []
+                    },
+                    {
+                        "ID": 18,
+                        "type":["unsigned", "char"], "name":"HiEdge2DTh1", "dims":[], "children": []
+                    },
+                    {
+                        "ID": 19,
+                        "type":["unsigned", "char"], "name":"HiEdge2DTh2", "dims":[], "children": []
+                    },
+                    {
+                        "ID": 20,
+                        "type":["unsigned", "char"], "name":"HiEdge2DPenalty1", "dims":[], "children": []
+                    },
+                    {
+                        "ID": 21,
                         "type":["unsigned", "char"], "name":"HiEdge2DPenalty2", "dims":[], "children": []
                     }
                 ]
             },
             {
-                "ID": 7,
+                "ID": 1,
                 "type":["ISP_TNR_NR_AUTO_ATTR_S"], "name":"stAuto", "dims":[], "children": [
                     {
                         "ID": 0,
-                        "type":["unsigned", "char"], "name":"YnrStrength3D", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"MotionDspThresholdLow", "dims":["16"], "children": []
                     },
                     {
                         "ID": 1,
-                        "type":["unsigned", "short"], "name":"NoiseModelYBase", "dims":["16", "8"], "children": []
+                        "type":["unsigned", "char"], "name":"MotionDspThresholdHigh", "dims":["16"], "children": []
                     },
                     {
                         "ID": 2,
-                        "type":["unsigned", "char"], "name":"CenterWtExcludeY2DEnable", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrStrength3D", "dims":["16"], "children": []
                     },
                     {
                         "ID": 3,
-                        "type":["unsigned", "char"], "name":"CenterWtExcludeY3DEnable", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrStrength2D", "dims":["16"], "children": []
                     },
                     {
                         "ID": 4,
-                        "type":["unsigned", "char"], "name":"YnrGrainNoiseSuppEnable", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"CnrStrength3D", "dims":["16"], "children": []
                     },
                     {
                         "ID": 5,
-                        "type":["unsigned", "char"], "name":"YnrResidualThreshold", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"CnrStrength2D", "dims":["16"], "children": []
                     },
                     {
                         "ID": 6,
-                        "type":["unsigned", "char"], "name":"CnrResidualThreshold", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"TdWeight", "dims":["16"], "children": []
                     },
                     {
                         "ID": 7,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr2DLut", "dims":["16", "4"], "children": []
+                        "type":["unsigned", "short"], "name":"NoiseModelYBase", "dims":["16", "8"], "children": []
                     },
                     {
                         "ID": 8,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut0", "dims":["16", "4"], "children": []
+                        "type":["unsigned", "char"], "name":"CenterWtExcludeY2DEnable", "dims":["16"], "children": []
                     },
                     {
                         "ID": 9,
-                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut1", "dims":["16", "4"], "children": []
+                        "type":["unsigned", "char"], "name":"CenterWtExcludeY3DEnable", "dims":["16"], "children": []
                     },
                     {
                         "ID": 10,
-                        "type":["unsigned", "char"], "name":"CnrFilterThr2DLut", "dims":["16", "4"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrGrainNoiseSuppEnable", "dims":["16"], "children": []
                     },
                     {
                         "ID": 11,
-                        "type":["unsigned", "char"], "name":"CnrFilterThr3DLut", "dims":["16", "4"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrResidualThreshold", "dims":["16"], "children": []
                     },
                     {
                         "ID": 12,
-                        "type":["unsigned", "char"], "name":"HiEdge2DTh1", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"CnrResidualThreshold", "dims":["16"], "children": []
                     },
                     {
                         "ID": 13,
-                        "type":["unsigned", "char"], "name":"HiEdge2DTh2", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrFilterThr2DLut", "dims":["16", "4"], "children": []
                     },
                     {
                         "ID": 14,
-                        "type":["unsigned", "char"], "name":"HiEdge2DPenalty1", "dims":["16"], "children": []
+                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut0", "dims":["16", "4"], "children": []
                     },
                     {
                         "ID": 15,
+                        "type":["unsigned", "char"], "name":"YnrFilterThr3DLut1", "dims":["16", "4"], "children": []
+                    },
+                    {
+                        "ID": 16,
+                        "type":["unsigned", "char"], "name":"CnrFilterThr2DLut", "dims":["16", "4"], "children": []
+                    },
+                    {
+                        "ID": 17,
+                        "type":["unsigned", "char"], "name":"CnrFilterThr3DLut", "dims":["16", "4"], "children": []
+                    },
+                    {
+                        "ID": 18,
+                        "type":["unsigned", "char"], "name":"HiEdge2DTh1", "dims":["16"], "children": []
+                    },
+                    {
+                        "ID": 19,
+                        "type":["unsigned", "char"], "name":"HiEdge2DTh2", "dims":["16"], "children": []
+                    },
+                    {
+                        "ID": 20,
+                        "type":["unsigned", "char"], "name":"HiEdge2DPenalty1", "dims":["16"], "children": []
+                    },
+                    {
+                        "ID": 21,
                         "type":["unsigned", "char"], "name":"HiEdge2DPenalty2", "dims":["16"], "children": []
                     }
                 ]
@@ -3603,19 +3615,19 @@
                     },
                     {
                         "ID": 29,
-                        "type":["unsigned", "char"], "name":"u8HighLightLumaThr", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"u8HighLightLumaThr", "dims":["21"], "children": []
                     },
                     {
                         "ID": 30,
-                        "type":["unsigned", "char"], "name":"u8HighLightBufLumaThr", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"u8HighLightBufLumaThr", "dims":["21"], "children": []
                     },
                     {
                         "ID": 31,
-                        "type":["unsigned", "char"], "name":"u8LowLightLumaThr", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"u8LowLightLumaThr", "dims":["21"], "children": []
                     },
                     {
                         "ID": 32,
-                        "type":["unsigned", "char"], "name":"u8LowLightBufLumaThr", "dims":[], "children": []
+                        "type":["unsigned", "char"], "name":"u8LowLightBufLumaThr", "dims":["21"], "children": []
                     },
                     {
                         "ID": 33,
@@ -3623,7 +3635,7 @@
                     },
                     {
                         "ID": 34,
-                        "type":["unsigned", "short"], "name":"u16AEStrategyThr", "dims":[], "children": []
+                        "type":["unsigned", "short"], "name":"u16AEStrategyThr", "dims":["21"], "children": []
                     },
                     {
                         "ID": 35,

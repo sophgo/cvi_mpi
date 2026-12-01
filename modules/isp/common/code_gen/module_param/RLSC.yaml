@@ -1,0 +1,139 @@
+- module_name: RLSC
+  module_describe: LSC，即Lens shading correction，镜头阴影校正。\n\n在 cv190x 系列中，LSC会分成两个部分：一个是LSC，即MLSC（Mesh
+    Lens shading correction），主要用来校正Color Shading。在处理器中 LSC 算法使用网格方法对图像先做标定，然后矫正，算法会将Bayer上的域画面划分成
+    37×37 个子区块。Bayer域四个通道由三组不同的RGB增益数组来做计算。由于只做颜色上的校正，所以一般G通道的增益保持一倍的设定，即512。当标定MLSC组数为复数组时，则会根据当前的色温选出邻近的两色温之MLSC标定表进行内插，产生对应当前色温的MLSC增益。标定的组数则由
+    LscGainLutSize 参数定义之。\n\n另一个是RLSC（Radius Lens shading correction），主要用来校正Luma Shading。在LSC算法中，会以画面的亮度中心为圆心，各像素点和圆心之间的距离为半径，做不同程度亮度补偿。一般离亮度中心越远，补偿强度越大。\n\n这里主要介绍RLSC的相关API和数据结构，MLSC
+    已经在上一章节介绍。
+  apis:
+  - api: RadialShadingAttr
+    api_note: 无
+    attribute: ISP_RADIAL_SHADING_ATTR_S
+    attribute_describe: Radius Shading算法参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: CenterX
+      type: CVI_U16
+      range: 0,8191
+      length: '1'
+      auto_attr: none
+      default:
+      - '960'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 径向阴影校正的中心点 X 坐标。
+    - member: CenterY
+      type: CVI_U16
+      range: 0,8191
+      length: '1'
+      auto_attr: none
+      default:
+      - '540'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 径向阴影校正的中心点 Y 坐标。
+    - member: RadiusScaleRGB
+      type: CVI_U16
+      range: 0,32767
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 控制径向阴影校正的半径缩放比例，影响 RGB 通道的校正范围。
+    - member: RadiusStr
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: RLSC的全局强度。
+    - member: NDStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 调节噪声保留的强度，值越大，噪声保留越多。
+    - member: NDThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 允许保留噪声的最大值。
+  - api: RadialShadingGainLutAttr
+    api_note: 无
+    attribute: ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S
+    attribute_describe: LSC 半径形式补偿增益表
+    attribute_note: 无
+    member:
+    - member: GGain
+      type: CVI_U16
+      range: 0,4095
+      length: 32,ISP_RLSC_WINDOW_SIZE
+      auto_attr: none
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度补偿增益表，由标定得来。

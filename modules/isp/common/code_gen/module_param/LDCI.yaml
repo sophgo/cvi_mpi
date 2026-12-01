@@ -1,0 +1,141 @@
+- module_name: LDCI
+  module_describe: Local Dynamic Contrast Improvement 的简称，藉由调整直方图来加强图像对比度，提升暗部细节。
+  apis:
+  - api: LDCIAttr
+    api_note: 无
+    attribute: ISP_LDCI_ATTR_S
+    attribute_describe: LDCI 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: BlockNum
+      type: CVI_U8
+      range: 32,62
+      length: '1'
+      auto_attr: none
+      default:
+      - '62'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 统计luma均值的分块数量。
+    - member: DRCLinkEnable
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: DRC强度联动LDCI衰减总开关
+    - member: DRCLinkAtten
+      type: CVI_U8
+      range: 0,255
+      length: '17'
+      auto_attr: none
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 不同DRC强度下LDCI衰减量LUT(17节点)
+    - member: LdciStrength
+      type: CVI_U8
+      range: 0,255
+      length: '9'
+      auto_attr: byISO
+      default:
+      - 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据不同的亮度，做不同强度的对比度拉升。
+    - member: AdaptiveGainMax
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据当前点亮度与局部平均亮度的差异，做不同强度的对比度拉升。值越大，亮度差异大的点，对比度拉升程度越大。
+    - member: AdaptiveGainMin
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据当前点亮度与局部平均亮度的差异，做不同强度的对比度拉升。值越大，亮度差异小的点，对比度拉升程度越大。
+    - member: FBCStrength
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 逆光人脸保护功能。0表示功能不开启；非0表示功能开启，并且值越小，人脸亮度保护程度越大。
+    - member: LdciThres1
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 对像素点亮度与block平均亮度的差异值做收缩。

@@ -1,0 +1,297 @@
+- module_name: DRC
+  module_describe: 整幅图像的动态范围，使之能在显示设备上的显示效果与人眼视觉感受一致。
+  apis:
+  - api: DRCAttr
+    api_note: 无
+    attribute: ISP_DRC_ATTR_S
+    attribute_describe: DRC属性参数
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: AutoMode
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制auto drc
+    - member: SaturationLow
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '1024'
+      - null
+      ui_level: '1'
+      is_key_param: 'no'
+      reg_name: reg_drc_yv_bld_lut
+      describe: 控制Y和localMax的融合比例
+    - member: SaturationHigh
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '1025'
+      - null
+      ui_level: '1'
+      is_key_param: 'no'
+      reg_name: reg_drc_yv_bld_lut
+      describe: 控制Y和local Max的融合比例
+    - member: ContrastLow
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '4095'
+      - null
+      ui_level: '1'
+      is_key_param: 'no'
+      reg_name: reg_drc_input_bld_lut
+      describe: 控制第一轮融合的输出和raw的融合比例
+    - member: ContrastHigh
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '4095'
+      - null
+      ui_level: '1'
+      is_key_param: 'no'
+      reg_name: reg_drc_input_bld_lut
+      describe: 控制第一轮融合的输出和raw的融合比例
+    - member: BlockNumW
+      type: CVI_U8
+      range: 15,47
+      length: '1'
+      auto_attr: none
+      default:
+      - '32'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_subimg_width
+      describe: 控制局部亮度控制的范围
+    - member: GainUB
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '10'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_max_gain
+      describe: 1为1倍，限制算出来的out_luma为in_luma的多少倍以内
+    - member: GainLB
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '5'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_min_gain
+      describe: 256为1倍，限制算出来的out_luma为in_luma的多少倍以上
+    - member: FSBPstr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '255'
+      - null
+      ui_level: '0'
+      is_key_param: 'no'
+      reg_name: reg_drc_fbc_raito
+      describe: 对高反差区域做特别处理
+    - member: DeFlareMode
+      type: CVI_U8
+      range: 0,2
+      length: '1'
+      auto_attr: none
+      default:
+      - '2'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_anti_halo_mode
+      describe: 光晕抑制的模式。0：关闭，1：手动抑制模式，2：自适应抑制模式
+    - member: DeFlareRatio
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_anti_halo_slope
+      describe: 控制光晕抑制的强度，Ratio越小，抑制程度越大，光晕越弱，对比度越弱
+    - member: DeFlareSlope
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '64'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_anti_halo_ratio
+      describe: 控制光晕抑制的强度，Slope越小，抑制程度越大，光晕越弱，对比度越弱
+    - member: AdaptiveLowStr
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '4021'
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_drc_outbld_curve_l_lut\nreg_drc_outbld_curve_r_lut
+      describe: 根据亮度自适应控制DRC的强度的下限
+    - member: AdaptiveHighStr
+      type: CVI_U16
+      range: 0,4095
+      length: '1'
+      auto_attr: none
+      default:
+      - '100'
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_drc_outbld_curve_l_lut\nreg_drc_outbld_curve_r_lut
+      describe: 根据亮度自适应控制DRC的强度的上限
+    - member: AdaptiveRatio
+      type: CVI_U16
+      range: 0,1000
+      length: '1'
+      auto_attr: none
+      default:
+      - '73'
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_drc_outbld_curve_l_lut\nreg_drc_outbld_curve_r_lut
+      describe: 根据亮度自适应控制DRC的强度的过渡斜率
+    - member: ColorSuppStr
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: none
+      default:
+      - '8'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_sat_delta
+      describe: 控制色彩保护的强度，值越大，暗区的色彩饱和度抑制越强
+    - member: ColorSuppThr
+      type: CVI_U8
+      range: 0,64
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_sat_thr
+      describe: 此机制为抑制暗区的色彩饱和度，亮度低于此值的像素，饱和度下降至最低，由ColorSuppLow决定；亮度高于此值的像素，其饱和度根据与此值的亮度差而逐步上升至原始饱和度。
+    - member: ColorSuppLow
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '255'
+      - null
+      ui_level: '2'
+      is_key_param: 'no'
+      reg_name: reg_drc_sat_wt_low
+      describe: 此值为饱和度抑制的下限值，值越小，饱和度抑制的最大幅度越大。
+    - member: Strength
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: 'yes'
+      reg_name: reg_drc_strength
+      describe: 控制DRC的整体强度。值越大，强度越强。
+    - member: StrengthMin
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: 'yes'
+      reg_name: reg_drc_strength
+      describe: autoMode=1时生效，控制自动算出来的drc强度*gain的范围。
+    - member: StrengthMax
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byLV
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '1'
+      is_key_param: 'yes'
+      reg_name: reg_drc_strength
+      describe: autoMode=1时生效，控制自动算出来的drc强度*gain的范围。

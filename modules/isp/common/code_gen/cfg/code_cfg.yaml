@@ -1,0 +1,19 @@
+code_cfg:
+  layout_json_path:
+    ready: false
+    path: "../../../isp/common/toolJsonGenerator/cv190x/layout.json"
+  level_json_path:
+    ready: false
+    path: "../../../isp/common/toolJsonGenerator/cv190x/level.json"
+  isp_header_path:
+    ready: true
+    path: "../../../isp/include/cv190x/cvi_comm_isp_module.h"
+  isp_param_default_path:
+    ready: true
+    path: "../../../isp/cv190x/isp/src/isp_param_default_module.h"
+  isp_json_struct_path:
+    ready: true
+    path: "../../../isp/cv190x/isp-daemon2/json_struct/isp_json_struct_module.h"
+  isp_module_ctrl_dir_path:
+    ready: true
+    path: "../../../isp/cv190x/isp/src/module_ctrl"

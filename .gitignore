@@ -8,7 +8,6 @@
 lib
 bin
 tags
-include
 include/3rd
 include/isp
 include/sensor
@@ -16,10 +15,11 @@ include/sensor
 *_asan
 .vscode/settings.json
 
+include/cvi_efuse.h
+include/cvi_unf_cipher.h
+include/sensor_cfg.h
 
 modules/isp
-modules/uapi/
-modules/msg/
 modules/pq_bin/
 component/isp
 
@@ -54,9 +54,10 @@ self_test/rgn_ut/rgn_ut
 self_test/ldc_ut/ldc_ut
 self_test/vo_ut/vo_ut
 self_test/tde_ut/tde_ut
-self_test/rpmsg/echo_test
+self_test/rpmsg/rpmsg_test
 self_test/ipcmsg/ipcmsg_sender
-self_test/datafifo_ut/datafifo_ut
+self_test/datafifo/datafifo_reader
+self_test/datafifo/datafifo_writer
 self_test/audio_ut/aud_auto_test_sample/cvi_auto_play
 self_test/audio_ut/aud_auto_test_sample/cvi_auto_record
 self_test/audio_ut/aud_auto_test_sample/cvi_auto_special

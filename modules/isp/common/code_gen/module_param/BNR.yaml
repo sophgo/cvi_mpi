@@ -1,0 +1,195 @@
+- module_name: BNR
+  module_describe: 在 Bayer Domain 进行的空域去噪算法。
+  apis:
+  - api: BNRAttr
+    api_note: 无
+    attribute: ISP_BNR_ATTR_S
+    attribute_describe: Bayer降噪参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: PreFilterEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Pre filter BF 使能
+    - member: PreFilterModeSel
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Pre filter BF center mode sel when similar pixel cnt <= 2
+    - member: FilterKsize
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 去噪滤波核大小。
+    - member: PreFilterStdThr1
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: NR Weight TH1 in Pre filter BF。
+    - member: PreFilterStdThr2
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: NR Weight TH2 in Pre filter BF。
+    - member: GussianKernelWt
+      type: CVI_U8
+      range: 0,31
+      length: 10,BNR_WEIGHT_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31\n23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23\n17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17\n9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Spatial NR Weight LUT。
+    - member: NrBlendWt
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Blend Weight between NLMS&BF。
+  - api: BNRFilterAttr
+    api_note: 无
+    attribute: ISP_BNR_FILTER_ATTR_S
+    attribute_describe: Bayer降噪滤波器属性
+    attribute_note: 无
+    member:
+    - member: DebugMode
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 设置调试模式
+    - member: Filter1GaussianCurve
+      type: CVI_U16
+      range: 0,1023
+      length: 6,BNR_BASE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: NLMS base LUT, Gaussian。
+    - member: Filter1LumaOffset
+      type: CVI_U16
+      range: 0,1023
+      length: 17,BNR_LUMA_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9\n9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: NLMS Luma LUT, Signal independen。
+    - member: Filter2GaussianCurve
+      type: CVI_U16
+      range: 0,1023
+      length: 6,BNR_BASE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: BF base LUT, Gaussian。
+    - member: Filter2LumaOffset
+      type: CVI_U16
+      range: 0,1023
+      length: 17,BNR_LUMA_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5\n5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9\n9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: ' \nBF Luma LUT, Signal independen。'

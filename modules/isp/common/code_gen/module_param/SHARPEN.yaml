@@ -1,0 +1,337 @@
+- module_name: SHARPEN
+  module_describe: 此模块用于增强图像清晰度，位于3DNR之后，主要锐化图像中的大边缘。
+  apis:
+  - api: SharpenAttr
+    api_note: 无
+    attribute: ISP_SHARPEN_ATTR_S
+    attribute_describe: Sharpen 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: TuningMode
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 输出调试方案，辅助调节参数。0=normal；1=EdgeEnergy；2=EdgeWeight；3=Enhance；4=RegionClass；5=EdgeValue；6=EdgeNoRefine。仅调试用，正常出图必须保持
+        0。
+    - member: MotionEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据运动状态不同，调整锐化强度的使能开关
+    - member: SatShtCtrlEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 由饱和度调整边缘增强的使能
+    - member: enFilterType
+      type: ISP_EE_FILTER_SIZE_TYPE_E
+      range: OP_TYPE_3x3\nOP_TYPE_5x5
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: Filter SIZE 类型。OP_TYPE_3x3：3x3 核，主要增强细纹理；OP_TYPE_5x5：5x5 核，主要增强粗边缘。
+    - member: EE1SrcType
+      type: ISP_EE_WEIGHT_SRC_TYPE_E
+      range: OP_TYPE_Y\nOP_TYPE_DEGAMMA_Y
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: WEIGHT SRC 类型。OP_TYPE_Y：用原始 Y 计算 edge weight；OP_TYPE_DEGAMMA_Y：用 degamma
+        后的 Y。
+    - member: EE1CoringThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Edge weight 的 coring 值。Edge weight 小于 EE1CoringThr 的部分认为是噪声，锐化强度为
+        0。
+    - member: NoiseBase
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE2BalanceRatio
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE2SharpStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE2CoringThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: OverShootRatio
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 白边抑制。值越小，白边抑制程度越大。
+    - member: UnderShootRatio
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 黑边抑制。值越小，黑边抑制程度越大。
+    - member: EE1BlendWgt
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 'weighting between edge energy and contrast. 0: all energy; 8: all
+        contrast。仅影响区域分类的输入倾向（ee_con_eng_wt），不直接改变锐化强度。'
+    - member: EE1FlatThr
+      type: CVI_U16
+      range: 0,2047
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 平坦区判定阈值。
+    - member: EE1EdgeThr
+      type: CVI_U16
+      range: 0,2047
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 350,350,350,350,350,350,350,350,350,350,350,350,350,350,350,350,350
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE1FlatRegionStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE1EdgeRegionStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE1MotionStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127,127
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE1StaticStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: EE1TransStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: NoiseLut
+      type: CVI_U8
+      range: 0,255
+      length: 17,EE_NOISE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25,25\n28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35\n35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 噪声强度设定。根据亮度不同，设置不同的噪声强度。噪声强度越大，锐化强度越小。编译默认 [20,20,25,28,30,30,35,35,35,35,35,35,35,35,35,35,35]；旧版手册的降序曲线与实际不符。
+    - member: HueShtCtrl
+      type: CVI_U8
+      range: 0,63
+      length: 33,SHARPEN_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24\n28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38\n24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的色彩做边缘增强。
+    - member: SatShtGainIn
+      type: CVI_U8
+      range: 0,255
+      length: 4,EE_LUT_NODE
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的饱和度做边缘增强，此为输入节点，输入饱和度。
+    - member: SatShtGainOut
+      type: CVI_U8
+      range: 0,128
+      length: 4,EE_LUT_NODE
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的饱和度做边缘增强，此为输出节点，输出对应饱和度的边缘强度。

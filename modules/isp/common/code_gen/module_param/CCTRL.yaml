@@ -1,0 +1,164 @@
+- module_name: CCTRL
+  module_describe: Color Control 模块：基于 Hue/Chroma LUT 做色相映射、饱和度/亮度调制、边缘增益调制与 False
+    Color Suppression 控制。
+  apis:
+  - api: CCtrlAttr
+    api_note: 无
+    attribute: ISP_CCTRL_ATTR_S
+    attribute_describe: CCTRL 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_enable
+      describe: 模块总开关（0=bypass,1=enable）。
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: FalseColorSuppressionEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u1_false_color_suppression_enable
+      describe: 伪彩抑制（False Color Suppression）使能。
+    - member: EdgeGain
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '128'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_edge_gain
+      describe: 边缘强度增益,Q8 格式（128=1.0x,255≈2.0x）。
+    - member: EdgeThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: none
+      default:
+      - '32'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u10_edge_thr
+      describe: 边缘 coring 阈值；|edge| < thr 时视为无边缘（用于 FCS）。
+    - member: Hue2Hue
+      type: CVI_U8
+      range: 0,255
+      length: 24,CCTRL_HUE_LUT_NUM
+      auto_attr: none
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128, 128, 128, 128, 128, 128, 128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_hue2hue
+      describe: Hue 映射 LUT（24 entries, u8）。输入 hue [0~1535] 经 24 段线性插值后输出映射 hue。8bit
+        表值是色相增量 dhue：128 = 不改变色相（identity），<128 负向偏移，>128 正向偏移；默认全 128。
+    - member: Hue2Sat
+      type: CVI_U8
+      range: 0,255
+      length: 24,CCTRL_HUE_LUT_NUM
+      auto_attr: none
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128, 128, 128, 128, 128, 128, 128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_hue2sat
+      describe: Hue → Saturation 调整 LUT（24 entries,u8）。基于 hue 的饱和度增益,Q7 格式,与 chroma_factor
+        联合使用；默认 128=1.0x 不调整。
+    - member: Hue2Int
+      type: CVI_S8
+      range: -128,127
+      length: 24,CCTRL_HUE_LUT_NUM
+      auto_attr: none
+      default:
+      - 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_s8_hue2int
+      describe: Hue → Intensity 调整 LUT（24 entries,s8）。基于 hue 的亮度偏移,有符号；与 chroma_factor
+        相乘后 TRUNC_SHIFT；默认 0 不调整。
+    - member: Hue2Edg
+      type: CVI_U8
+      range: 0,255
+      length: 24,CCTRL_HUE_LUT_NUM
+      auto_attr: none
+      default:
+      - 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128,
+        128, 128, 128, 128, 128, 128, 128, 128, 128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_hue2edg
+      describe: Hue → Edge 增益 LUT（24 entries,u8）。基于 hue 的边缘增强强度,Q7 格式,与 chroma_factor
+        联合使用；128=1.0x,0=完全抑制边缘增强。
+    - member: FcsHue
+      type: CVI_U8
+      range: 0,255
+      length: 24,CCTRL_FCS_HUE_LUT_NUM
+      auto_attr: none
+      default:
+      - 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_fcs_hue
+      describe: FCS Hue Gating LUT（24 entries,u8）。伪彩抑制按 hue 区域加权；0=不抑制,255=最强抑制；默认全
+        0；需要 reg_u1_false_color_suppression_enable=1 且提供 in_edge。
+    - member: Chroma
+      type: CVI_U8
+      range: 0,255
+      length: 8,CCTRL_CHROMA_LUT_NUM
+      auto_attr: none
+      default:
+      - 32, 32, 32, 32, 32, 32, 32, 32
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: reg_u8_chroma
+      describe: Chroma 调整系数 LUT（8 entries,u8）。基于 chroma_range = rgb_max - rgb_min
+        的调整因子；Q5 格式,32=1.0x；8 段覆盖 chroma [0~255],每段 32 单位（index = chroma_range >>
+        5）；用于调制 Hue2Sat/Hue2Int/Hue2Edg 输出。

@@ -1,0 +1,697 @@
+- module_name: CNR
+  module_describe: 在 YUV Domain 针对色度噪声进行的空域去噪算法。 cv190x 系列 的 CNR 模块通过双边滤波处理对UV通道做整体的降噪处理。
+  apis:
+  - api: CNRAttr
+    api_note: 无
+    attribute: ISP_CNR_ATTR_S
+    attribute_describe: CNR 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: MedianFltEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: UV通道预滤波处理使能。Enable = 1时生效。
+    - member: CnrEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: CNR 模块使能
+    - member: CnrSatBldEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: enable sat blend
+    - member: SubSclSel
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 'Selection sub-image output flow:\n0: output sub image after LCA;\n1:
+        output sub image before CMF。'
+    - member: CnrDebugMode
+      type: CVI_U8
+      range: 0,6
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 'Register debug mode\n0: no debug, normal output; 1: debug output
+        wY, wUV, w; \n2: debug output abs distU, distV,distUV; 3: debug output sat
+        weight; 4: debug output SAT blend out; 5: debug output cnr motion; \n6: debug
+        output subimg sclupimg;'
+    - member: CnrBypass1
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Set 1 to bypass chra(LCA)
+    - member: CnrBypass2
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 【cv190x 芯片无该寄存器，写 1 在芯片上无效果；cmodel 仿真会映射到 reg_cnr_chra_in_bypass 调试位，可用于隔离
+        chra 通路】芯片上隔离请用 CnrBypass1。原意：根据亮度差、饱和度、色差、运动状态调整 CNR 强度的功能使能。
+    - member: SubImgSclFactor
+      type: ISP_CNR_SCALE_FACTOR_E
+      range: SCALE_FACTOR_8\nSCALE_FACTOR_16
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Sub image scaling factor
+    - member: MedianFltKsize
+      type: CVI_U8
+      range: 0,2
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: Filter size selection for CMF。
+    - member: CnrByMotion
+      type: CVI_U8
+      range: 0,31
+      length: 3,CNR_MOTION_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制不同运动状态下的CNR强度。CnrByMotion[0]~CnrByMotion[2]分别对应静止区、转换区、运动区。
+    - member: CnrRefYStr
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 在 Y 通道上的色度参考权重。
+    - member: CnrRefUVStr
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 在 UV 通道上的色度参考权重。
+    - member: CnrYRange
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 Y 通道上的亮度差阈值。值越大，高亮度差阈值越大，CnrYStrH对高亮度差区域的影响范围越大。
+    - member: CnrYThr
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 Y 通道上的亮度差阈值。亮度差低于CnrYThr的部分，CNR强度由CnrYStrH控制。
+    - member: CnrYPrcStr
+      type: CVI_U8
+      range: 0,2
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 'Chroma adaptation weighting precision for Y channel。\n0: 8; 1: 16;
+        2: 32;'
+    - member: CnrYStrH
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 Y 通道上控制亮度差异较小的区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrYStrT
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 Y 通道上控制亮度差异较大的区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrUVRange
+      type: CVI_U8
+      range: 0,4
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '在 UV 通道上控制高色差阈值。值越大，高色差阈值越大，CnrUVStrH对高色差区域的影响范围越大。\n0: 8; 1: 16;
+        2: 32; 3: 64; 4: 128; 7-5: Reserved;'
+    - member: CnrUVThr
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 UV 通道上控制高饱和阈值。值越大，高饱和阈值越大，CnrSatStrH对高饱和区域的影响范围越大。
+    - member: CnrUVPrcStr
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 'Chroma adaptation weighting precision for UV channels。\n0: 8; 1:
+        16; 2: 32; 3: 64;'
+    - member: CnrUVStrH
+      type: CVI_U8
+      range: 0,64
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 UV 通道上控制低色差区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrUVStrT
+      type: CVI_U8
+      range: 0,64
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 在 UV 通道上控制高色差区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrSatRange
+      type: CVI_U8
+      range: 0,3
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '控制高饱和阈值。值越大，高饱和阈值越大，CnrSatStrH对高饱和区域的影响范围越大。\n0: 8; 1: 16; 2: 32;
+        3: 64;'
+    - member: CnrSatPrtThr
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 低饱和度阈值。饱和度低于CnrSatPrtThr的部分，CNR强度由CnrSatStrH控制。
+    - member: CnrSatPrcStr
+      type: CVI_U8
+      range: 0,2
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 'Chroma adaptation weighting precision for Saturation。\n0: 8; 1: 16;
+        2: 32;'
+    - member: CnrSatStrH
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制低饱和度区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrSatStrT
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制高饱和度区域的CNR强度。值越大，去噪强度越大。
+    - member: CnrSatBldCoring
+      type: CVI_U8
+      range: 0,32
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Chroma adaptation weighting for Saturation blending。
+  - api: CNRFilterAttr
+    api_note: 无
+    attribute: ISP_CNR_FILTER_ATTR_S
+    attribute_describe: CNR FILTER 参数属性
+    attribute_note: 无
+    member:
+    - member: SubImgNrEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Set 1 to enable filter for ife2 sub image。
+    - member: YNrEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: IFE2 enable key for Y。
+    - member: EdgeDebugEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Debug key for Edge map in IFE2。
+    - member: RefCenterDebugEnable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Debug key for Ref center filter in IFE2。
+    - member: SubImgNrFltKsize
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 'Filter size selection for Y/UV channels\n0: 3x3; 1: 5x5'
+    - member: SubImgNrEdgeDirPN
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 正(负)45度方向判断阈值。值越大，越容易判断为无方向。值过大，容易造成边缘渗色问题。
+    - member: SubImgNrEdgeDirHV
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 水平/垂直方向判断阈值。值越大，越容易判断为无方向。值过大，容易造成边缘渗色问题。
+    - member: SubImgNrEdgeKsize
+      type: CVI_U8
+      range: 0,1
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 'Edge kernel size selection。\n0: 3x3; 1: 5x5;'
+    - member: SubImgNrYCRef
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center weighting for Y channel
+    - member: SubImgNrUVCRef
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center weighting for UV channel
+    - member: OutierThY
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center outlier threshold of Y channel
+    - member: OutierThUV
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center outlier threshold of UV channel
+    - member: YOutierDifTh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center outlier difference threshold for Y channel
+    - member: UOutierDifTh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center outlier difference threshold for U channel
+    - member: VOutierDifTh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Reference center outlier difference threshold for V channel
+    - member: SubImgNrRefCThrYDif
+      type: CVI_U8
+      range: 0,255
+      length: 3,CNR_REFCTHR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Range filter threshold for reference center of Y channel
+    - member: SubImgNrRefCStrY
+      type: CVI_U8
+      range: 0,8
+      length: 4,CNR_REFCSTR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Range filter weighting for 0x0] reference center of Y channel
+    - member: SubImgNrRefCThrUVDif
+      type: CVI_U8
+      range: 0,255
+      length: 3,CNR_REFCTHR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6\n10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Range filter threshold for reference center of UV channel
+    - member: SubImgNrRefCStrUV
+      type: CVI_U8
+      range: 0,8
+      length: 4,CNR_REFCSTR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Range filter weighting for 0x0] reference center of UV channel
+    - member: SubImgNrDirFltThrY
+      type: CVI_U8
+      range: 0,255
+      length: 5,CNR_FLTTHR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Filter threshold for Y channel
+    - member: SubImgNrDirFltStrY
+      type: CVI_U8
+      range: 0,16
+      length: 6,CNR_FLTSTR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Filter weighting for Y channel
+    - member: SubImgNrDirFltThrU
+      type: CVI_U8
+      range: 0,255
+      length: 5,CNR_FLTTHR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Filter threshold for U channel, 和SubImgNrDirFltStrU共同控制U通道的降噪强度
+    - member: SubImgNrDirFltStrU
+      type: CVI_U8
+      range: 0,16
+      length: 6,CNR_FLTSTR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Filter threshold for U channel, 和SubImgNrDirFltThrU共同控制U通道的降噪强度
+    - member: SubImgNrDirFltThrV
+      type: CVI_U8
+      range: 0,255
+      length: 5,CNR_FLTTHR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Filter threshold for V channel, 和SubImgNrDirFltStrV共同控制V通道的降噪强度
+    - member: SubImgNrDirFltStrV
+      type: CVI_U8
+      range: 0,16
+      length: 6,CNR_FLTSTR_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4\n2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2\n1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Filter threshold for V channel, 和SubImgNrDirFltThrV共同控制V通道的降噪强度

@@ -1,0 +1,965 @@
+- module_name: PRESHARPEN
+  module_describe: 此模块用于增强图像清晰度，位于3DNR之前，主要锐化图像中具方向性的边缘和细节纹理。
+  apis:
+  - api: PreSharpenAttr
+    api_note: 无
+    attribute: ISP_PRESHARPEN_ATTR_S
+    attribute_describe: PreSharpen 参数属性
+    attribute_note: 无
+    member:
+    - member: Enable
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 模块使能开关
+    - member: enOpType
+      type: ISP_OP_TYPE_E
+      range: OP_TYPE_AUTO\nOP_TYPE_MANUAL
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 工作类型\nOP_TYPE_AUTO：自动模式\nOP_TYPE_MANUAL：手动模式
+    - member: UpdateInterval
+      type: CVI_U8
+      range: 1,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 影响参数更新间隔,值越大画面变化越慢,效能越好。
+    - member: TuningMode
+      type: CVI_U8
+      range: 0,15
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: '调整模式，输出可视化辅助信息。\n0以及9~15: 不输出可视化辅助信息。\n1: Ultra HF滤波结果。\n2: HF滤波结果。\n3:
+        Subtle HF滤波结果。\n4: MF滤波结果。\n5: HF滤波结果。\n6: Subtle HF滤波结果。'
+    - member: GammaSelection
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: '0: ori lum; 1: gamma lum'
+    - member: ChnSelection
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 'Select use RGB to Y or G channel as the input. 0: G channel edge
+        extraction; 1: Y channel edge extraction'
+    - member: ParamAutoEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 'auto mode: auto determine thTexture, thEdge, thTexture_HLD, thEdge_HLD,
+        thLum_HLD, th_overshoot, th_undershoot_lum, th_undershoot_eng'
+    - member: SatShtCtrlEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 由饱和度调整边缘增强的使能。
+    - member: EdgeOutFormat
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: 'edge threshold format. 0: flag; 1, real 8bit'
+    - member: ReduceByEvRatioThr
+      type: CVI_U8
+      range: 64,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '80'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: ReduceByEvRatioStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 待完善
+    - member: FlatThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 平坦区判定阈值。
+    - member: EdgeThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 边缘区判定阈值。
+    - member: FlatThrHLD
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮区域的平坦区判定阈值。
+    - member: EdgeThrHLD
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮区域的边缘区判定阈值。
+    - member: LumaThrHLD
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600,600
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮区判定阈值，亮度大于LumaThrHLD的部分，认为是高亮区。
+    - member: ThinStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Thin filter强度调整。RegionStrEn = 1时，生效。值越大，强度越强；值越小，强度越小。
+    - member: RobustStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Robust filter强度调整。RegionStrEn = 1时，生效。值越大，强度越强；值越小，强度越小。
+    - member: FlatStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 限制平坦区锐化强度范围。当StrFlatSlope < 0时，决定平坦区锐化强度的最小值；当StrFlatSlope > 0时，决定平坦区锐化强度的最大值。
+    - member: EdgeStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 限制边缘区锐化强度范围。当StrEdgeSlope > 0时，决定边缘区锐化强度的最大值；当StrFlatSlope < 0时，决定边缘区锐化强度的最小值。
+    - member: StrFlatSlope
+      type: CVI_S16
+      range: -32768,32767
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制平坦区锐化强度。RegionStrEn = 1时，生效。值越小，平坦区锐化越弱。
+    - member: StrEdgeSlope
+      type: CVI_S16
+      range: -32768,32767
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制边缘区锐化强度。RegionStrEn = 1时，生效。值越大，边缘区锐化越强。
+    - member: ConEngBlendWt
+      type: CVI_U8
+      range: 0,15
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: 'weighting between edge energy and contrast. 0: all energy; 8: all
+        contrast'
+    - member: EdgeLowEndThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: edge intensity thres at low-end
+    - member: EdgeMidEndThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: edge intensity thres at mid-end
+    - member: EdgeHighEndThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: edge intensity thres at high-end
+    - member: HueShtCtrl
+      type: CVI_U8
+      range: 0,63
+      length: 33,SHARPEN_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24\n28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32\n30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30\n38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38\n24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24\n20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的色彩做边缘增强
+    - member: SatShtGainIn
+      type: CVI_U8
+      range: 0,255
+      length: 4,EE_LUT_NODE
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8\n16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16\n192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的饱和度做边缘增强，此为输入节点，输入饱和度
+    - member: SatShtGainOut
+      type: CVI_U8
+      range: 0,128
+      length: 4,EE_LUT_NODE
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128\n128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 基于指定的饱和度做边缘增强，此为输出节点，输出对应饱和度的边缘强度。(max = 128)
+  - api: PreSharpenRefineAttr
+    api_note: 无
+    attribute: ISP_PRESHARPEN_REFINE_ATTR_S
+    attribute_describe: PreSharpen Refine 参数属性
+    attribute_note: 无
+    member:
+    - member: OverUnderShootEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '1'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: OverShoot、UnderShoot调整的使能。
+    - member: RefineEdgeType
+      type: ISP_REFINE_TYPE_E
+      range: OP_TYPE_EDGE\nOP_TYPE_CONTRAST\nOP_TYPE_AVERAGE
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '1'
+      is_key_param: None
+      reg_name: None
+      describe: Refine 类型
+    - member: LumaLowThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度小于LumLowThr的部分，锐化强度为LumLowLut[0]。
+    - member: LumaHighThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度大于LumHighThr的部分，锐化强度按照LumHighLut[0]~LumHighLut[7]的设定逐渐变化。
+    - member: LumaLowStep
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐度随亮度变化时，亮度上的步幅。亮度大于LumLowThr且小于LumHighThr的部分，步幅由LumLowStep控制。
+    - member: LumaHighStep
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐度随亮度变化时，亮度上的步幅。亮度大于LumHighThr的部分，步幅由LumHighStep控制。
+    - member: LumaLowLut
+      type: CVI_U8
+      range: 0,255
+      length: 8,PRE_EE_REFINE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐度强度。亮度大于LumLowThr且小于LumHighThr的部分，随亮度增加，锐度强度按照LumLowLut[0]~LumLowLut[7]的设定逐渐变化。
+    - member: LumaHighLut
+      type: CVI_U8
+      range: 0,255
+      length: 8,PRE_EE_REFINE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64\n64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64,64
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐度强度。亮度大于LumHighThr的部分，锐化强度按照LumHighLut[0]~LumHighLut[7]的设定逐渐变化。
+    - member: EdgeLowThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 锐化幅度阈值。锐化幅度小于EdgeLowThr的部分，锐化强度为EdgeLowLut[0]。
+    - member: EdgeHighThr
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512,512
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 锐化幅度阈值。锐化幅度大于EdgeHighThr的部分，锐化强度按照EdgeHighLut[0]~EdgeHighLut[7]的设定逐渐变化。
+    - member: EdgeLowStep
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐化强度随锐化幅度变化时，锐化幅度上的步幅。锐化幅度大于EdgeLowThr且小于EdgeHighThr的部分，步幅由EdgeLowStep控制。
+    - member: EdgeHighStep
+      type: CVI_U8
+      range: 0,7
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐化强度随锐化幅度变化时，锐化幅度上的步幅。锐化幅度大于EdgeHighThr的部分，步幅由EdgeHighStep控制。
+    - member: EdgeLowLut
+      type: CVI_U8
+      range: 0,255
+      length: 8,PRE_EE_REFINE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210\n216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216\n224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224\n232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232\n240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240\n248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248\n254,254,254,254,254,254,254,254,254,254,254,254,254,254,254,254,254\n255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐化强度。锐化幅度大于EdgeLowThr且小于EdgeHighThr的部分，随锐化幅度增加，锐度强度按照EdgeLowLut[0]~EdgeLowLut[7]的设定逐渐变化。
+    - member: EdgeHighLut
+      type: CVI_U8
+      range: 0,255
+      length: 8,PRE_EE_REFINE_LUT_NUM
+      auto_attr: byISO
+      default:
+      - 255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255\n254,254,254,254,254,254,254,254,254,254,254,254,254,254,254,254,254\n248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248,248\n240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240,240\n232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232,232\n224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224\n216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216,216\n210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210,210
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制锐化强度。锐化幅度大于EdgeHighThr的部分，锐化强度按照EdgeHighLut[0]~EdgeHighLut[7]的设定逐渐变化。
+    - member: OvershootThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250,250
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度小于OvershootThr的部分，白边的强度由OshootWgtHigh决定。
+    - member: OshootSlope
+      type: CVI_U16
+      range: 0,32767
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定亮度大于OvershootThr部分的白边强度。值越大，随着亮度增加，白边强度降低越快。
+    - member: OshootWgtHigh
+      type: CVI_U16
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定亮度小于OvershootThr部分的白边强度。值越大，白边强度越强。
+    - member: UndershootThr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度大于UndershootThr的部分，黑边的强度由UshootWgtHigh决定。
+    - member: UshootSlope
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定亮度小于UndershootThr部分的黑边强度。值越大，随着亮度降低，黑边强度降低越快。
+    - member: UshootWgtHigh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定亮度大于UndershootThr部分的黑边强度。值越大，黑边强度越大。
+    - member: UshootLumThrLow
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128,128
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度小于UshootLumThrLow的部分，黑边对应的强度为0。
+    - member: UshootLumThrHigh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224,224
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮度阈值。亮度大于UshootLumThrHigh的部分，黑边对应的强度由UshootLumClampWgt决定。
+    - member: UshootLumClampWgt
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定亮度大于UshootLumThrHigh部分的黑边强度。值越大，黑边强度越强。
+    - member: UshootEngThrLow
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 特征值阈值。特征值小于UshootEngThrLow的部分，黑边的强度由UshootEngClampWgt决定。
+    - member: UshootEngThrHigh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 特征值阈值。特征值大于UshootEngThrHigh的部分，黑边的强度由UshootEngClampWgt决定。
+    - member: UshootEngClampWgt
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定特征值大于UshootEngThrHigh部分的黑边强度。值越大，黑边的强度于越强。
+    - member: UshootLumEngStr
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定黑边强度偏移量的放大倍数。值越大，放大倍数越大。
+    - member: UshootLumEngNorm
+      type: CVI_U8
+      range: 0,31
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 决定黑边强度偏移量的缩小倍数。值越大，缩小倍数越大。
+  - api: PreSharpenEdgeExtAttr
+    api_note: 无
+    attribute: ISP_PRESHARPEN_EDGE_EXT_ATTR_S
+    attribute_describe: PreSharpen Edge参数属性
+    attribute_note: 无
+    member:
+    - member: RegionStrEn
+      type: CVI_BOOL
+      range: 0,1
+      length: '1'
+      auto_attr: none
+      default:
+      - '0'
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 根据不同区域类型（平坦区、边缘区、纹理区）调整锐化强度功能使能。
+    - member: E5aEnhance
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: the enhanced item of the 5x5a edge kernel, 16=1x
+    - member: E5bEnhance
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: the enhanced item of the 5x5b edge kernel, 16=1x
+    - member: E5cEnhance
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: the enhanced item of the 5x5c edge kernel, 16=1x
+    - member: E7Enhance
+      type: CVI_U16
+      range: 0,1023
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
+      - null
+      ui_level: '2'
+      is_key_param: None
+      reg_name: None
+      describe: the enhanced item of the 7x7 edge kernel, 16=1x
+    - member: BlendThrLow
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 过Gamma的滤波结果和不过Gamma的滤波结果，根据亮度选择不同的组合比例。暗区划分阈值，亮度在BlendThrLow以内的部分，BlendingWeighting参考BlendWgtLow。
+    - member: BlendThrHigh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮区划分阈值，亮度大于BlendThrHigh的部分，BlendingWeighting参考BlendWgtHigh。
+    - member: BlendWgtLow
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220,220
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 暗区参考的BlendingWeighting。
+    - member: BlendWgtHigh
+      type: CVI_U8
+      range: 0,255
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 亮区参考的BlendingWeighting。
+    - member: ThinWgtFlat
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制平坦区Thin filter和Robust filter的融合比例。值越小，越偏向Robust filter，即平坦区的滤波结果越偏向Robust
+        filter的结果。
+    - member: ThinWgtEdge
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制边缘区Thin filter和Robust filter的融合比例。值越大，越偏向Thin filter，即边缘区的滤波结果越偏向Thin
+        filter的结果。
+    - member: ThinWgtUHF_HF
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Thin filter频率的第一轮融合调整。值越大，越偏向Ultra HF；值越小，越偏向HF。
+    - member: RobustWgtHF_SHF
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Robust filter频率的第一轮融合调整。值越大，越偏向HF；值越小，越偏向Subtle HF。
+    - member: ThinWgtAgainstSHF
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Thin filter频率的第二轮融合调整。值越大，越偏向第一轮融合调整的结果；值越小，越偏向Subtle HF。
+    - member: RobustWgtAgainstMF
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: Robust filter频率的第二轮融合调整。值越大，越偏向第一轮融合调整的结果；值越小，越偏向MF。
+    - member: ThinWgtFlatHLD
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制高亮区域平坦区Thin filter和Robust filter的融合比例。值越小，越偏向Robust filter，即平坦区的滤波结果越偏向Robust
+        filter的结果。
+    - member: ThinWgtEdgeHLD
+      type: CVI_U8
+      range: 0,16
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 控制高亮区域边缘区Thin filter和Robust filter的融合比例。值越大，越偏向Thin filter，即边缘区的滤波结果越偏向Thin
+        filter的结果。
+    - member: ThinWgtUHF_HF_HLD
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮纹理区Thin filter频率的第一轮融合调整。值越大，越偏向Ultra HF；值越小，越偏向HF。
+    - member: RobustWgtHF_SHF_HLD
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮纹理区Robust filter频率的第一轮融合调整。值越大，越偏向HF；值越小，越偏向Subtle HF。
+    - member: ThinWgtAgainstSHF_HLD
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮纹理区Thin filter频率的第二轮融合调整。值越大，越偏向第一轮融合调整的结果；值越小，越偏向Subtle HF。
+    - member: RobustWgtAgainstMF_HLD
+      type: CVI_U8
+      range: 0,8
+      length: '1'
+      auto_attr: byISO
+      default:
+      - 4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+      - null
+      ui_level: '0'
+      is_key_param: None
+      reg_name: None
+      describe: 高亮纹理区Robust filter频率的第二轮融合调整。值越大，越偏向第一轮融合调整的结果；值越小，越偏向MF。

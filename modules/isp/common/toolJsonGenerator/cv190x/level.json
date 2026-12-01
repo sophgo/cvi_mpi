@@ -1,0 +1,202 @@
+{
+	"ISP_WDR_EXPOSURE_ATTR_S": {
+		"u16SEHisThr": 1,
+		"u16SEHisCntRatio1": 1,
+		"u16SEHisCntRatio2": 1,
+		"u16SEHis255CntThr1": 1,
+		"u16SEHis255CntThr2": 1,
+		"u8AdjustTargetDetectFrmNum": 1,
+		"u32DiffPixelNum": 1,
+		"au8FrameAvgLumaMin": 1
+	},
+	"ISP_AE_CROP_S": {
+		"bEnable": 1,
+		"u16X": 1,
+		"u16Y": 1,
+		"u16W": 1,
+		"u16H": 1
+	},
+	"ISP_AWB_CROP_S": {
+		"bEnable": 1,
+		"u16X": 1,
+		"u16Y": 1,
+		"u16W": 1,
+		"u16H": 1
+	},
+	"ISP_AWB_ATTR_S": {
+		"enAlgType": 1,
+		"u16ZoneSel": 1,
+		"enWdrStsMode": 1,
+		"u8ZoneRadius": 1,
+		"as32CurvePara": 2
+	},
+	"ISP_WB_ATTR_S": {
+		"enWdrStsMode": 1
+	},
+	"ISP_AF_CROP_S": {
+		"bEnable": 1,
+		"u16X": 1,
+		"u16Y": 1,
+		"u16W": 1,
+		"u16H": 1
+	},
+	"ISP_AF_RAW_CFG_S": {
+		"PreGammaEn": 1
+	},
+	"ISP_AF_CFG_S": {
+		"u16Hwnd": 1,
+		"u16Vwnd": 1
+	},
+	"@ISP_DP_DYNAMIC_ATTR_S": {
+		"DefectCnt1": 2,
+		"DefectCnt2": 2
+	},
+	"@ISP_BNR_ATTR_S": {
+		"PreFilterStdThr1": 1,
+		"PreFilterStdThr2": 1,
+		"FilterKsize": 1,
+		"GussianKernelWt": 1
+	},
+	"ISP_RADIAL_SHADING_ATTR_S": {
+		"CenterX": 2,
+		"CenterY": 2,
+		"RadiusScaleRGB": 2
+	},
+	"@ISP_DRC_ATTR_S": {
+		"StrengthMin": 1,
+		"StrengthMax": 1
+	},
+	"ISP_DRC_ATTR_S": {
+		"SaturationLow": 1,
+		"SaturationHigh": 1,
+		"ContrastLow": 1,
+		"ContrastHigh": 1,
+		"DeFlareRatio": 2,
+		"DeFlareSlope": 2,
+		"ColorSuppStr": 2,
+		"DeFlareMode": 2,
+		"ColorSuppThr": 2,
+		"ColorSuppLow": 2,
+		"GainUB": 2,
+		"GainLB": 2,
+		"BlockNumW": 2,
+		"SubImgHeight": 2
+	},
+	"@ISP_DEMOSAIC_ATTR_S": {
+		"EdgeWgtStr": 1
+	},
+	"ISP_PRESHARPEN_ATTR_S": {
+		"ChnSelection": 1,
+		"GammaSelection": 1,
+		"RefineEdgeType": 1,
+		"ParamAutoEn": 2,
+		"EdgeOutFormat": 2
+	},
+	"@ISP_PRESHARPEN_ATTR_S": {
+		"ConEngBlendWt": 1,
+		"E5cEnhance": 2,
+		"E5aEnhance": 2,
+		"E5bEnhance": 2,
+		"E7Enhance": 2,
+		"EdgeLowEndThr": 2,
+		"EdgeMidEndThr": 2,
+		"EdgeHighEndThr": 2
+	},
+	"ISP_LDCI_ATTR_S": {
+		"BlockNum": 1
+	},
+	"@ISP_LDCI_ATTR_S": {
+		"LdciThres1": 1
+	},
+	"ISP_TNR_MD_ATTR_S":{
+		"L0YPSSBlur": 1,
+		"LumaJndTh": 2,
+		"LumaJndRatio": 2,
+		"JndSadWt": 2
+	},
+	"@ISP_TNR_MD_ATTR_S":{
+		"StableIntensity": 1,
+		"AbcdSadAdj": 1,
+		"AbcdEdgeAdj": 1,
+		"MotionFactorYLow": 2,
+		"MotionFactorYHigh": 2
+	},
+	"ISP_TNR_NR_ATTR_S":{
+		"L1PFTDamp": 1,
+		"L2UVMonoEN": 2
+	},
+	"@ISP_TNR_NR_ATTR_S":{
+		"L1FTFreAdj": 2,
+		"L1FTLumaStr": 2
+	},
+	"ISP_TNR_ATTR_S":{
+		"DyBlurJndTh": 1,
+		"DyBlurUVWt": 1
+	},
+	"@ISP_TNR_ATTR_S":{
+		"DyBlurYWt": 1
+	},
+	"ISP_CNR_ATTR_S": {
+		"CnrBypass1": 1,
+		"SubSclSel": 1,
+		"CnrEnable": 1,
+		"CnrSatBldEnable": 1,
+		"SubImgSclFactor": 1
+	},
+	"@ISP_CNR_ATTR_S": {
+		"CnrRefUVStr": 1,
+		"CnrRefYStr": 1,
+		"CnrSatBldCoring": 1,
+		"CnrUVPrcStr": 2,
+		"CnrYPrcStr": 2,
+		"CnrSatPrcStr": 2,
+		"MedianFltKsize": 2
+	},
+	"ISP_CNR_FILTER_ATTR_S": {
+		"SubImgNrEnable": 1,
+		"YNrEnable": 1,
+		"EdgeDebugEnable": 1,
+		"RefCenterDebugEnable": 1
+	},
+	"@ISP_CNR_FILTER_ATTR_S": {
+		"SubImgNrFltKsize": 1,
+		"SubImgNrEdgeDirPN": 1,
+		"SubImgNrEdgeDirHV": 1,
+		"SubImgNrEdgeKsize": 1,
+		"SubImgNrYCRef": 1,
+		"SubImgNrUVCRef": 1,
+		"OutierThY": 1,
+		"OutierThUV": 1,
+		"YOutierDifTh": 1,
+		"UOutierDifTh": 1,
+		"VOutierDifTh": 1,
+		"SubImgNrRefCThrYDif": 1,
+		"SubImgNrRefCStrY": 1,
+		"SubImgNrRefCThrUVDif": 1,
+		"SubImgNrRefCStrUV": 1,
+		"SubImgNrDirFltThrY": 1,
+		"SubImgNrDirFltStrY": 1
+	},
+	"ISP_YNR_ATTR_S": {
+		"FiltModeEnable": 2,
+		"FiltMode": 2
+	},
+	"@ISP_YNR_ATTR_S": {
+		"NoiseCoringMax": 2
+	},
+	"@ISP_YNR_MOTION_NR_ATTR_S": {
+		"MotionThr": 2,
+		"MotionNrPosGain": 2,
+		"MotionNrNegGain": 2
+	},
+	"@ISP_YNR_FILTER_ATTR_S": {
+		"LumaStr": 1
+	},
+	"ISP_SHARPEN_ATTR_S": {
+		"EE1SrcType": 1,
+		"enFilterType": 2
+	},
+	"@ISP_SHARPEN_ATTR_S": {
+		"EE1BlendWgt": 1
+	}
+}

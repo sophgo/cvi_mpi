@@ -5,7 +5,6 @@ endif
 
 .PHONY: all clean $(MODULES)
 
-MODULES = sys cif sensor vi vpss venc vdec gdc rgn cvi_bin efuse cipher
 
 
 all:

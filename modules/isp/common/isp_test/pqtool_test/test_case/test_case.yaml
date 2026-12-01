@@ -1,0 +1,95 @@
+pqtool:
+    connect:
+        sleep: 1
+        input: ip_address, {board_ip}
+        sleep: 1
+        click: get_template
+        sleep: 2
+        click: connect
+        sleep: 5
+        send_key: "ctrl+shift+s"
+        sleep_4: 4
+        click_2: level_two_ok
+        sleep_5: 3
+        click: readall
+        sleep: 2
+        check_error: connect_error
+        sleep: 2
+
+    readall:
+        click: readall
+        sleep: 5
+
+    writeall:
+        click: writeall
+        sleep: 5
+
+    preview:
+        click: preview
+        sleep: 2
+        click: get_single_image
+        sleep: 5
+
+    capture:
+        click: capture
+        sleep: 1
+        click: dump_all_capture
+        sleep: 5
+        click: capture_ok
+        sleep: 1
+        click: capture_ok
+        sleep: 1
+
+    continue_raw_capture:
+        click: extra_utilities
+        sleep: 2
+        click: continous_raw
+        sleep: 2
+        click: preview_capture
+        sleep: 5
+        click: dump_capture
+        sleep: 10
+        click: capture_ok
+        sleep: 5
+
+    bin_import:
+        click: bin_utility
+        sleep: 2
+        click: import_bin_file
+        sleep: 2
+        input: input_bin_file, {pq_bin_path}
+        sleep: 8
+        click: open_ok
+        sleep: 12
+        check_ok: check_import_ret
+        sleep: 3
+        click: import_ok
+        sleep: 3
+        click: bin_close
+        sleep: 3
+
+    raw_replay:
+        click: add_image
+        sleep: 2
+        input: input_raw_file_path, {input_raw_file_path}
+        sleep: 2
+        click: input_raw_file_path_ok
+        sleep: 2
+        click: select_raw
+        sleep: 2
+        click: send
+        sleep: 2
+        check_error: raw_replay_error
+
+vlc:
+    play:
+        sleep: 5
+        click: media
+        sleep: 3
+        click: web_stream_media
+        sleep: 5
+        input: vlc_url, {vlc_url}
+        sleep: 10
+        click: play
+        sleep: 20
+        check_error: vlc_error

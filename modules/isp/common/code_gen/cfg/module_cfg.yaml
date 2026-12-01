@@ -1,0 +1,188 @@
+module_cfg:
+  LSC:
+    shared_block_id: "ISP_IQ_BLOCK_MLSC"
+    rt: "mlsc_rt"
+    alias_module_name: "mlsc"
+
+  BLC:
+    shared_block_id: "ISP_IQ_BLOCK_BLC"
+    rt: "blc_rt"
+    alias_module_name: "blc"
+
+  WBG:
+    shared_block_id: "ISP_IQ_BLOCK_WBGAIN"
+    rt: "wb"
+    alias_module_name: "wb_rt"
+
+  DPC:
+    shared_block_id: "ISP_IQ_BLOCK_DPC"
+    rt: "dpc_rt"
+    alias_module_name: "dpc"
+
+  CROSSTALK:
+    shared_block_id: "ISP_IQ_BLOCK_CROSSTALK"
+    rt: "crosstalk_rt"
+    alias_module_name: "crosstalk"
+
+  BNR:
+    shared_block_id: "ISP_IQ_BLOCK_BNR"
+    rt: "bnr_rt"
+    alias_module_name: "bnr"
+
+  RLSC:
+    shared_block_id: "ISP_IQ_BLOCK_RLSC"
+    rt: "rlsc_rt"
+    alias_module_name: "rlsc"
+
+  DRC:
+    shared_block_id: "ISP_IQ_BLOCK_DRC"
+    rt: "drc_rt"
+    alias_module_name: "drc"
+    set_attr_post_hook: "runtime->drc_param_in.UpdateLut = CVI_TRUE;"
+
+  DEMOSAIC:
+    shared_block_id: "ISP_IQ_BLOCK_DEMOSAIC"
+    rt: "demosaic_rt"
+    alias_module_name: "demosaic"
+
+  PRESHARPEN:
+    shared_block_id: "ISP_IQ_BLOCK_PREYEE"
+    rt: "presharpen_rt"
+    alias_module_name: "presharpen"
+
+  CCM:
+    shared_block_id: "ISP_IQ_BLOCK_CCM"
+    rt: "ccm_rt"
+    alias_module_name: "ccm"
+
+  RGBGAMMA:
+    shared_block_id: "ISP_IQ_BLOCK_RGBGAMMA"
+    rt: "rgbgamma_rt"
+    alias_module_name: "rgbgamma"
+
+  CSC:
+    shared_block_id: "ISP_IQ_BLOCK_CSC"
+    rt: "csc_rt"
+    alias_module_name: "csc"
+
+  LDCI:
+    shared_block_id: "ISP_IQ_BLOCK_LDCI"
+    rt: "ldci_rt"
+    alias_module_name: "ldci"
+
+  DIC:
+    shared_block_id: "ISP_IQ_BLOCK_DCI"
+    rt: "dci"
+    alias_module_name: "dci_rt"
+
+  TNR:
+    shared_block_id: "ISP_IQ_BLOCK_TNR"
+    rt: "tnr_rt"
+    alias_module_name: "tnr"
+
+  CNR:
+    shared_block_id: "ISP_IQ_BLOCK_CNR"
+    rt: "cnr_rt"
+    alias_module_name: "cnr"
+
+  SHARPEN:
+    shared_block_id: "ISP_IQ_BLOCK_YEE"
+    rt: "sharpen_rt"
+    alias_module_name: "sharpen"
+
+  CA:
+    shared_block_id: "ISP_IQ_BLOCK_CA"
+    rt: "ca_rt"
+    alias_module_name: "ca"
+
+  CA2:
+    shared_block_id: "ISP_IQ_BLOCK_CA2"
+    rt: "ca2_rt"
+    alias_module_name: "ca2"
+
+  YCONTRAST:
+    shared_block_id: "ISP_IQ_BLOCK_YCONTRAST"
+    rt: "ycontrast_rt"
+    alias_module_name: "ycontrast"
+
+  MONO:
+    shared_block_id: "ISP_IQ_BLOCK_MONO"
+    rt: "mono_rt"
+    alias_module_name: "mono"
+
+  CCTRL:
+    shared_block_id: "ISP_IQ_BLOCK_CCTRL"
+    rt: "cctrl_rt"
+    alias_module_name: "cctrl"
+
+  CADJ:
+    shared_block_id: "ISP_IQ_BLOCK_CADJ"
+    rt: "cadj_rt"
+    alias_module_name: "cadj"
+
+struct_instance_map:
+  ISP_MESH_SHADING_ATTR_S: "mlsc"
+  ISP_MESH_SHADING_GAIN_LUT_ATTR_S: "mlscLUT"
+  ISP_RADIAL_SHADING_ATTR_S: "rlsc"
+  ISP_RADIAL_SHADING_GAIN_LUT_ATTR_S: "rlscLUT"
+  ISP_DP_DYNAMIC_ATTR_S: "stDPCDynamicAttr"
+  ISP_DEMOSAIC_ATTR_S: "stDemosaicAttr"
+  ISP_DEMOSAIC_DEMOIRE_ATTR_S: "stDemoireAttr"
+  ISP_DRC_ATTR_S: "stDRCAttr"
+  ISP_GAMMA_ATTR_S: "stGammaAttr"
+  ISP_LDCI_ATTR_S: "stLdciAttr"
+  ISP_DCI_ATTR_S: "stDciAttr"
+  ISP_DCI_AUTO_GAMMA_ATTR_S: "stAutoGammaAttr"
+  ISP_BNR_ATTR_S: "stBNRAttr"
+  ISP_BNR_FILTER_ATTR_S: "stBNRFilterAttr"
+  ISP_PRESHARPEN_ATTR_S: "stPreSharpenAttr"
+  ISP_PRESHARPEN_EDGE_EXT_ATTR_S: "stEdgeExtAttr"
+  ISP_PRESHARPEN_REFINE_ATTR_S: "stRefineAttr"
+  ISP_SHARPEN_ATTR_S: "stSharpenAttr"
+  ISP_BLACK_LEVEL_ATTR_S: "stBlackLevelAttr"
+  ISP_LOCAL_BLACK_LEVEL_ATTR_S: "stLOCALBLACKLEVELAttr"
+  ISP_CA_ATTR_S: "stCAAttr"
+  ISP_CSC_ATTR_S: "stCSCAttr"
+  ISP_CROSSTALK_ATTR_S: "stCrosstalkAttr"
+  ISP_CA2_ATTR_S: "stCA2Attr"
+  ISP_COLOR_TONE_ATTR_S: "stColorToneAttr"
+  ISP_CCM_ATTR_S: "stCCMAttr"
+  ISP_CCM_SATURATION_ATTR_S: "stCCMSaturationAttr"
+  ISP_SATURATION_ATTR_S: "stSaturationAttr"
+  ISP_CNR_ATTR_S: "stCNRAttr"
+  ISP_CNR_FILTER_ATTR_S: "stCNRFilterAttr"
+  ISP_TNR_ATTR_S: "stTNRAttr"
+  ISP_TNR_MV_ATTR_S: "stMVAttr"
+  ISP_TNR_PS_ATTR_S: "stPSAttr"
+  ISP_TNR_NR_ATTR_S: "stNRAttr"
+  ISP_YCONTRAST_ATTR_S: "stYContrastAttr"
+  ISP_MONO_ATTR_S: "stMonoAttr"
+  ISP_CCTRL_ATTR_S: "stCCTRLAttr"
+  ISP_CADJ_ATTR_S: "stCADJAttr"
+
+module_order:
+  - "LSC"
+  - "BLC"
+  - "WBG"
+  - "DPC"
+  - "Crosstalk"
+  - "BNR"
+  - "RLSC"
+  - "DRC"
+  - "DEMOSAIC"
+  - "PRESHARPEN"
+  - "CCM"
+  - "RGBGAMMA"
+  - "CCTRL"
+  - "DEHAZE"
+  - "CSC"
+  - "CADJ"
+  - "DCI"
+  - "LDCI"
+  - "TNR"
+  - "CNR"
+  - "SHARPEN"
+  - "CA"
+  - "CA2"
+  - "YCONTRAST"
+  - "MONO"
