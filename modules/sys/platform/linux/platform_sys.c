@@ -567,6 +567,43 @@ CVI_S32 platform_sys_getvivpssmode(VI_VPSS_MODE_S *pstVIVPSSMode)
 	return ioctl(fd, SYS_IOC_GET_VIVPSSMODE, pstVIVPSSMode);
 }
 
+CVI_S32 platform_sys_setaovmode(CVI_BOOL bMode)
+{
+	CVI_S32 fd = -1;
+	CVI_S32 ret;
+
+	if ((fd = get_base_fd()) == -1)
+		return CVI_ERR_SYS_NOTREADY;
+
+	//TODO:audio
+
+	ret = ioctl(fd, BASE_SET_AOV_MODE, &bMode);
+	if (ret) {
+		CVI_TRACE_SYS(CVI_DBG_ERR, "ioctl BASE_SET_AOV_MODE failed\n");
+		return ret;
+	}
+
+	return CVI_SUCCESS;
+}
+
+CVI_BOOL platform_sys_getaovmode(CVI_VOID)
+{
+	CVI_S32 fd = -1;
+	CVI_S32 ret;
+	CVI_BOOL bMode;
+
+	if ((fd = get_base_fd()) == -1)
+		return CVI_FALSE;
+
+	ret = ioctl(fd, BASE_GET_AOV_MODE, &bMode);
+	if (ret) {
+		CVI_TRACE_SYS(CVI_DBG_ERR, "ioctl BASE_GET_AOV_MODE failed\n");
+		return CVI_FALSE;
+	}
+
+	return bMode;
+}
+
 CVI_S32 platform_sys_setlevelconf(LOG_LEVEL_CONF_S *pstConf)
 {
 	MOD_CHECK_NULL_PTR(CVI_ID_SYS, pstConf);

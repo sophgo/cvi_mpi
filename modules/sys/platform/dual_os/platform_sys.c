@@ -567,6 +567,19 @@ CVI_S32 platform_sys_getvivpssmode(VI_VPSS_MODE_S *pstVIVPSSMode)
 	return CVI_SUCCESS;
 }
 
+
+CVI_S32 platform_sys_setaovmode(CVI_BOOL bMode)
+{
+	bMode = bMode;
+
+	return CVI_SUCCESS;
+}
+
+CVI_BOOL platform_sys_getaovmode(CVI_VOID)
+{
+	return CVI_FALSE;
+}
+
 CVI_S32 platform_sys_setlevelconf(LOG_LEVEL_CONF_S *pstConf)
 {
 	CVI_S32 s32Ret;

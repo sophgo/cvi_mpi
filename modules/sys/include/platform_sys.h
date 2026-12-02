@@ -46,6 +46,10 @@ CVI_S32 platform_sys_setvivpssmode(const VI_VPSS_MODE_S *pstVIVPSSMode);
 
 CVI_S32 platform_sys_getvivpssmode(VI_VPSS_MODE_S *pstVIVPSSMode);
 
+CVI_S32 platform_sys_setaovmode(CVI_BOOL bMode);
+
+CVI_BOOL platform_sys_getaovmode(CVI_VOID);
+
 CVI_S32 platform_sys_setlevelconf(LOG_LEVEL_CONF_S *pstConf);
 
 CVI_S32 platform_sys_getlevelconf(LOG_LEVEL_CONF_S *pstConf);

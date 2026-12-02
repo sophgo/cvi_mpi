@@ -91,11 +91,27 @@ CVI_S32 vo_bin_setparamtobuf(enum CVI_BIN_SECTION_ID id, CVI_U8 *buffer)
 {
 	CVI_U32 data_size = 0;
 	VO_BIN_INFO_S *pstVoBinInfo = vo_bin_info;
+	VO_GAMMA_INFO_S stGammaInfo;
+	CVI_U32 idx = id - CVI_BIN_ID_VO;
+	CVI_S32 ret = CVI_SUCCESS;
 
 	MOD_CHECK_NULL_PTR(CVI_ID_VO, buffer);
 
 	vo_bin_getbinsize(id, &data_size);
-	memcpy(buffer, &pstVoBinInfo[id - CVI_BIN_ID_VO], data_size);
+
+	// refresh shadow with live VO gamma; keep stale shadow if VO is not enabled
+	memset(&stGammaInfo, 0, sizeof(stGammaInfo));
+	stGammaInfo.s32VoDev = idx;
+	ret = CVI_VO_GetGammaInfo(&stGammaInfo);
+	if (ret == CVI_SUCCESS) {
+		memcpy(&pstVoBinInfo[idx].gamma_info, &stGammaInfo, sizeof(VO_GAMMA_INFO_S));
+		pstVoBinInfo[idx].guard_magic = get_vo_bin_guardmagic_code();
+	} else {
+		CVI_TRACE_VO(CVI_DBG_WARN, "CVI_VO_GetGammaInfo fail(0x%x), export stale VO bin\n", ret);
+		ret = CVI_SUCCESS;
+	}
+
+	memcpy(buffer, &pstVoBinInfo[idx], data_size);
 
 	return CVI_SUCCESS;
 }
@@ -157,9 +173,14 @@ CVI_S32 vo_index_bin_getparamfrombin(CVI_U8 *buffer, enum CVI_BIN_SECTION_ID id,
 			     param->vo_bin_data.guard_magic);
 	} else {
 		CVI_TRACE_VO(CVI_DBG_DEBUG, "get param from bin success\n");
-		memcpy(&vo_bin_info[param->vo_bin_data.gamma_info.s32VoDev],
-				&param->vo_bin_data, sizeof(VO_BIN_INFO_S));
 		ret = CVI_VO_SetGammaInfo(&(param->vo_bin_data.gamma_info));
+
+		if (ret == CVI_SUCCESS) {
+			memcpy(&vo_bin_info[param->vo_bin_data.gamma_info.s32VoDev],
+					&param->vo_bin_data, sizeof(VO_BIN_INFO_S));
+		} else {
+			CVI_TRACE_VO(CVI_DBG_WARN, "CVI_VO_SetGammaInfo fail(0x%x)\n", ret);
+		}
 	}
 	free(param);
 

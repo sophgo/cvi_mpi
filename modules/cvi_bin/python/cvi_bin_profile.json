@@ -210,6 +210,14 @@
                     {
                         "ID": 3,
                         "type":["unsigned", "char"], "name":"AvgMode", "dims":[], "children": []
+                    },
+                    {
+                        "ID": 4,
+                        "type":["unsigned", "short"], "name":"DarkDefectThresh", "dims":["5"], "children": []
+                    },
+                    {
+                        "ID": 5,
+                        "type":["unsigned", "short"], "name":"BrightDefectThresh", "dims":["5"], "children": []
                     }
                 ]
             },
@@ -231,6 +239,14 @@
                     {
                         "ID": 3,
                         "type":["unsigned", "char"], "name":"AvgMode", "dims":["16"], "children": []
+                    },
+                    {
+                        "ID": 4,
+                        "type":["unsigned", "short"], "name":"DarkDefectThresh", "dims":["5", "16"], "children": []
+                    },
+                    {
+                        "ID": 5,
+                        "type":["unsigned", "short"], "name":"BrightDefectThresh", "dims":["5", "16"], "children": []
                     }
                 ]
             }
@@ -1747,6 +1763,18 @@
                     {
                         "ID": 2,
                         "type":["unsigned", "char"], "name":"StrengthMax", "dims":["16"], "children": []
+                    },
+                    {
+                        "ID": 3,
+                        "type":["unsigned", "char"], "name":"Strength", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 4,
+                        "type":["unsigned", "char"], "name":"StrengthMin", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 5,
+                        "type":["unsigned", "char"], "name":"StrengthMax", "dims":["21"], "children": []
                     }
                 ]
             },
@@ -1777,6 +1805,18 @@
             {
                 "ID": 30,
                 "type":["unsigned", "short"], "name":"ColorProtThr", "dims":[], "children": []
+            },
+            {
+                "ID": 31,
+                "type":["unsigned", "char"], "name":"ColorSuppStr", "dims":[], "children": []
+            },
+            {
+                "ID": 32,
+                "type":["unsigned", "char"], "name":"ColorSuppThr", "dims":[], "children": []
+            },
+            {
+                "ID": 33,
+                "type":["unsigned", "char"], "name":"ColorSuppLow", "dims":[], "children": []
             }
         ]
     },
@@ -1990,6 +2030,18 @@
             {
                 "ID": 7,
                 "type":["unsigned", "char"], "name":"BlockNum", "dims":[], "children": []
+            },
+            {
+                "ID": 8,
+                "type":["unsigned", "char"], "name":"DRCLinkEnable", "dims":[], "children": []
+            },
+            {
+                "ID": 9,
+                "type":["unsigned", "char"], "name":"DRCLinkAtten", "dims":["17"], "children": []
+            },
+            {
+                "ID": 10,
+                "type":["unsigned", "char"], "name":"CurDRCStrength", "dims":[], "children": []
             }
         ]
     },
@@ -4007,6 +4059,26 @@
                     {
                         "ID": 38,
                         "type":["unsigned", "int"], "name":"au32Reserve", "dims":["4"], "children": []
+                    },
+                    {
+                        "ID": 39,
+                        "type":["unsigned", "char"], "name":"u8HighLightLumaThr", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 40,
+                        "type":["unsigned", "char"], "name":"u8HighLightBufLumaThr", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 41,
+                        "type":["unsigned", "char"], "name":"u8LowLightLumaThr", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 42,
+                        "type":["unsigned", "char"], "name":"u8LowLightBufLumaThr", "dims":["21"], "children": []
+                    },
+                    {
+                        "ID": 43,
+                        "type":["unsigned", "short"], "name":"u16AEStrategyThr", "dims":["21"], "children": []
                     }
                 ]
             },

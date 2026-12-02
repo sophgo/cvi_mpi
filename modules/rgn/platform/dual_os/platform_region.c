@@ -237,12 +237,14 @@ CVI_S32 platform_rgn_attachtochn(RGN_HANDLE Handle, const MMF_CHN_S *pstChn, con
 	memcpy(pvMsg, (CVI_VOID *)pstChn, sizeof(MMF_CHN_S));
 	memcpy(pvMsg +  sizeof(MMF_CHN_S), (CVI_VOID *)pstChnAttr, sizeof(RGN_CHN_ATTR_S));
 
-	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_ATTACH_TO_CHN,
-				pvMsg, u32Len, &stPrivData);
+	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_ATTACH_TO_CHN, pvMsg, u32Len,
+								&stPrivData);
 	if (s32Ret != CVI_SUCCESS) {
 		CVI_TRACE_RGN(CVI_DBG_ERR, "Attach RGN to channel fail.\n");
+		free(pvMsg);
 		return s32Ret;
 	}
+	free(pvMsg);
 	return CVI_SUCCESS;
 }
 
@@ -296,13 +298,15 @@ CVI_S32 platform_rgn_setdisplayattr(RGN_HANDLE Handle, const MMF_CHN_S *pstChn, 
 
 	// Driver control
 	fd = get_rgn_fd();
-	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_SET_DISP_ATTR,
-				pvMsg, u32Len, &stPrivData);
+	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_SET_DISP_ATTR, pvMsg, u32Len,
+								&stPrivData);
 	if (s32Ret != CVI_SUCCESS) {
 		CVI_TRACE_RGN(CVI_DBG_ERR, "Set display RGN attributes fail.\n");
+		free(pvMsg);
 		return s32Ret;
 	}
 
+	free(pvMsg);
 	return CVI_SUCCESS;
 }
 
@@ -738,10 +742,11 @@ CVI_S32 platform_rgn_setchnpalette(RGN_HANDLE Handle, const MMF_CHN_S *pstChn, R
 	memcpy(pvMsg +  sizeof(MMF_CHN_S), (CVI_VOID *)pstPalette, sizeof(RGN_PALETTE_S));
 	memcpy(pvMsg +  sizeof(MMF_CHN_S) + sizeof(RGN_PALETTE_S), (CVI_VOID *)pstPalette->pstPaletteTable,
 			sizeof(RGN_RGBQUARD_S) * pstPalette->lut_length);
-	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_SET_CHN_PALETTE,
-				pvMsg, u32Len, &stPrivData);
+	s32Ret = CVI_MSG_SendSync(fd, MSG_CMD_RGN_SET_CHN_PALETTE, pvMsg,
+								u32Len, &stPrivData);
 	if (s32Ret != CVI_SUCCESS) {
 		CVI_TRACE_RGN(CVI_DBG_ERR, "Set chn palette fail.\n");
+		free(pvMsg);
 		return s32Ret;
 	}
 
