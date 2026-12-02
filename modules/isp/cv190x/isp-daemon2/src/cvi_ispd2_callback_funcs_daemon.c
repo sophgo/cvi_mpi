@@ -285,14 +285,9 @@ CVI_S32 CVI_ISPD2_CBFunc_GetChipInfo(TJSONRpcContentIn *ptContentIn,
 	CVI_U32 u32ChipID;
 
 	if (CVI_SYS_GetChipId(&u32ChipID) != CVI_SUCCESS) {
-		ISP_DAEMON2_DEBUG_EX(LOG_ERR, "GetChipInfo: CVI_SYS_GetChipId failed");
 		CVI_ISPD2_Utils_ComposeAPIErrorMessage(ptContentOut);
 		return CVI_FAILURE;
 	}
-
-	/* All Phobos3 (cv190x) variants report as CV1900B to pqtool */
-	if (u32ChipID >= E_CHIPID_CV1900B && u32ChipID <= E_CHIPID_CV1904G)
-		u32ChipID = E_CHIPID_CV1900B;
 
 	JSONObject *pDataOut = ISPD2_json_object_new_object();
 

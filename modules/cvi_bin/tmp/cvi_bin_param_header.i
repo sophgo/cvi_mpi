@@ -1,12 +1,12 @@
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
 # 1 "<built-in>"
 # 1 "<command-line>"
 # 1 "/usr/include/stdc-predef.h" 1 3 4
 # 1 "<command-line>" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
-# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 1
-# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
+# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 1
+# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
 # 1 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stdint.h" 1 3 4
 # 9 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stdint.h" 3 4
 # 1 "/usr/include/stdint.h" 1 3 4
@@ -225,9 +225,9 @@ typedef unsigned long int uintptr_t;
 typedef __intmax_t intmax_t;
 typedef __uintmax_t uintmax_t;
 # 10 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stdint.h" 2 3 4
-# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 1
-# 18 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h"
+# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 1
+# 18 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h"
 # 1 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stddef.h" 1 3 4
 # 143 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stddef.h" 3 4
 typedef long int ptrdiff_t;
@@ -241,7 +241,7 @@ typedef struct {
   long double __max_align_ld __attribute__((__aligned__(__alignof__(long double))));
 # 426 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stddef.h" 3 4
 } max_align_t;
-# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
+# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
 
 # 1 "/usr/include/x86_64-linux-gnu/sys/time.h" 1 3 4
 # 24 "/usr/include/x86_64-linux-gnu/sys/time.h" 3 4
@@ -459,20 +459,20 @@ extern int lutimes (const char *__file, const struct timeval __tvp[2])
 extern int futimes (int __fd, const struct timeval __tvp[2]) __attribute__ ((__nothrow__ , __leaf__));
 # 187 "/usr/include/x86_64-linux-gnu/sys/time.h" 3 4
 
-# 21 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
+# 21 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
 
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h" 1
-# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h" 1
-# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h" 1
+# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h" 1
+# 11 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h"
 # 1 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stdbool.h" 1 3 4
-# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h" 2
+# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h" 2
 
 # 1 "/usr/lib/gcc/x86_64-linux-gnu/9/include/stddef.h" 1 3 4
-# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h" 2
-# 26 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h"
+# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h" 2
+# 26 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h"
 
-# 26 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_type.h"
+# 26 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_type.h"
 typedef unsigned char CVI_UCHAR;
 typedef unsigned char CVI_U8;
 typedef unsigned short CVI_U16;
@@ -497,9 +497,9 @@ typedef uint64_t CVI_U64;
 typedef int64_t CVI_S64;
 
 typedef size_t CVI_SIZE_T;
-# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_defines.h" 1
-# 36 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_defines.h"
+# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_defines.h" 1
+# 36 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_defines.h"
 enum ENUM_CHIP_ID {
  E_CHIPID_CV1822 = 0,
  E_CHIPID_CV1832,
@@ -540,8 +540,8 @@ enum ENUM_CHIP_ID {
  E_CHIPID_CV1904G,
  E_CHIPID_UNKOWN = 0xFFFFFFFF,
 };
-# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h" 2
-# 55 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h"
+# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h" 2
+# 55 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h"
 typedef CVI_S32 AI_CHN;
 typedef CVI_S32 AO_CHN;
 typedef CVI_S32 AENC_CHN;
@@ -566,7 +566,7 @@ typedef CVI_S32 VPSS_CHN;
 typedef CVI_S32 DPU_GRP;
 typedef CVI_S32 DPU_CHN;
 typedef CVI_S32 STITCH_SRC_IDX;
-# 140 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h"
+# 140 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h"
 typedef enum _MOD_ID_E { CVI_ID_BASE, CVI_ID_VB, CVI_ID_SYS, CVI_ID_RGN, CVI_ID_CHNL, CVI_ID_VDEC, CVI_ID_VPSS, CVI_ID_VENC, CVI_ID_H264E, CVI_ID_JPEGE, CVI_ID_MPEG4E, CVI_ID_H265E, CVI_ID_JPEGD, CVI_ID_VO, CVI_ID_VI, CVI_ID_DIS, CVI_ID_RC, CVI_ID_AIO, CVI_ID_AI, CVI_ID_AO, CVI_ID_AENC, CVI_ID_ADEC, CVI_ID_AUD, CVI_ID_VPU, CVI_ID_ISP, CVI_ID_IVE, CVI_ID_USER, CVI_ID_PROC, CVI_ID_LOG, CVI_ID_H264D, CVI_ID_GDC, CVI_ID_DWA, CVI_ID_PHOTO, CVI_ID_FB, CVI_ID_DPU, CVI_ID_STITCH, CVI_ID_HDMI, CVI_ID_TDE, CVI_ID_IPCMSG, CVI_ID_DATAFIFO, CVI_ID_SENSOR, CVI_ID_MIPI_TX, CVI_ID_BUTT, } MOD_ID_E;
 
 typedef struct _MMF_CHN_S {
@@ -661,9 +661,9 @@ typedef enum {
 typedef struct _MMF_VERSION_S {
  char version[128];
 } MMF_VERSION_S;
-# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h" 1
-# 56 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h" 1
+# 56 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef enum _OPERATION_MODE_E {
  OPERATION_MODE_AUTO = 0,
  OPERATION_MODE_MANUAL = 1,
@@ -832,7 +832,7 @@ typedef enum _VIDEO_FORMAT_E {
  VIDEO_FORMAT_LINEAR = 0,
  VIDEO_FORMAT_MAX
 } VIDEO_FORMAT_E;
-# 233 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 233 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef enum _COMPRESS_MODE_E {
  COMPRESS_MODE_NONE = 0,
  COMPRESS_MODE_TILE,
@@ -867,7 +867,7 @@ typedef enum _VIDEO_DISPLAY_MODE_E {
 
  VIDEO_DISPLAY_MODE_MAX
 } VIDEO_DISPLAY_MODE_E;
-# 277 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 277 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef struct _ISP_FRAME_INFO_S {
  CVI_U32 u32ISO;
  CVI_U32 u32ExposureTime;
@@ -969,7 +969,7 @@ typedef enum _DATA_BITWIDTH_E {
  DATA_BITWIDTH_16,
  DATA_BITWIDTH_MAX
 } DATA_BITWIDTH_E;
-# 390 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 390 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef struct _VIDEO_FRAME_S {
  CVI_U32 u32Width;
  CVI_U32 u32Height;
@@ -1017,12 +1017,12 @@ typedef struct _VIDEO_FRAME_S {
  CVI_U8 u8Endian;
  CVI_U32 u32SeqenceNo;
 } VIDEO_FRAME_S;
-# 446 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 446 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef struct _VIDEO_FRAME_INFO_S {
  VIDEO_FRAME_S stVFrame;
  CVI_U32 u32PoolId;
 } VIDEO_FRAME_INFO_S;
-# 461 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 461 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef struct _VB_CAL_CONFIG_S {
  CVI_U32 u32VBSize;
 
@@ -1048,7 +1048,7 @@ typedef struct _BITMAP_S {
 
  CVI_VOID * __attribute__((aligned(4))) pData;
 } BITMAP_S;
-# 496 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_video.h"
+# 496 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_video.h"
 typedef struct _HOMOGRAPH_REGION_S {
  char regionName[128];
  float matrix[9];
@@ -1139,9 +1139,9 @@ typedef enum {
  SEQ_DECODE_START,
  SEQ_DECODE_FINISH,
 }SEQ_STATUS;
-# 24 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
-# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
-# 82 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
+# 24 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_inc.h" 2
+# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
+# 82 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
 typedef enum _ISP_BAYER_FORMAT_E {
  BAYER_BGGR,
  BAYER_GBRG,
@@ -1982,7 +1982,7 @@ struct ST_ISP_AWB_CT_WGT_S {
  CVI_S8 s8ThrLv[(4)];
  CVI_U16 au16MultiCTWt[(4)][(8)];
 };
-# 931 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
+# 931 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h"
 typedef struct _ISP_AWB_ATTR_S {
  CVI_BOOL bEnable;
  CVI_U16 u16RefColorTemp;
@@ -2242,8 +2242,8 @@ typedef struct _ISP_COLOR_TONE_ATTR_S {
 
 
 
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h" 1
-# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h" 1
+# 12 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _MESH_MODE {
  MESH_CHROMA_MODE,
  MESH_CHROMA_LUMA_MODE,
@@ -2327,7 +2327,7 @@ typedef struct _ISP_LOCAL_BLACK_LEVEL_ATTR_S {
  ISP_LOCAL_BLACK_LEVEL_MANUAL_ATTR_S stManual;
  ISP_LOCAL_BLACK_LEVEL_AUTO_ATTR_S stAuto;
 } ISP_LOCAL_BLACK_LEVEL_ATTR_S;
-# 104 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 104 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_DP_DYNAMIC_MANUAL_ATTR_S {
  CVI_U16 DarkDefectThresh[(5)];
  CVI_U16 BrightDefectThresh[(5)];
@@ -2380,7 +2380,7 @@ typedef struct _ISP_CROSSTALK_ATTR_S {
  ISP_CROSSTALK_MANUAL_ATTR_S stManual;
  ISP_CROSSTALK_AUTO_ATTR_S stAuto;
 } ISP_CROSSTALK_ATTR_S;
-# 167 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 167 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_BNR_MANUAL_ATTR_S {
  CVI_U8 FilterKsize;
  CVI_U16 PreFilterStdThr1;
@@ -2426,7 +2426,7 @@ typedef struct _ISP_BNR_FILTER_ATTR_S {
  ISP_BNR_FILTER_MANUAL_ATTR_S stManual;
  ISP_BNR_FILTER_AUTO_ATTR_S stAuto;
 } ISP_BNR_FILTER_ATTR_S;
-# 221 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 221 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_RADIAL_SHADING_MANUAL_ATTR_S {
  CVI_U16 RadiusStr;
  CVI_U8 NDStr;
@@ -2520,7 +2520,7 @@ typedef struct _ISP_DEMOSAIC_ATTR_S {
  CVI_U8 CfaEth2;
  CVI_U8 CfaDth;
 } ISP_DEMOSAIC_ATTR_S;
-# 325 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 325 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_REFINE_TYPE_E {
  OP_TYPE_EDGE,
  OP_TYPE_CONTRAST,
@@ -2763,7 +2763,7 @@ typedef struct _ISP_SATURATION_ATTR_S {
  ISP_SATURATION_MANUAL_ATTR_S stManual;
  ISP_SATURATION_AUTO_ATTR_S stAuto;
 } ISP_SATURATION_ATTR_S;
-# 576 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 576 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_GAMMA_CURVE_TYPE_E {
  ISP_GAMMA_CURVE_DEFAULT,
  ISP_GAMMA_CURVE_SRGB,
@@ -2778,7 +2778,7 @@ typedef struct _ISP_GAMMA_ATTR_S {
  CVI_U16 Table[(256)];
  ISP_GAMMA_CURVE_TYPE_E enCurveType;
 } ISP_GAMMA_ATTR_S;
-# 601 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 601 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_CCTRL_ATTR_S {
  CVI_BOOL Enable;
  ISP_OP_TYPE_E enOpType;
@@ -2793,7 +2793,7 @@ typedef struct _ISP_CCTRL_ATTR_S {
  CVI_U8 FcsHue[(24)];
  CVI_U8 Chroma[(8)];
 } ISP_CCTRL_ATTR_S;
-# 625 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 625 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_CSC_COLORGAMUT {
  ISP_CSC_COLORGAMUT_BT601,
  ISP_CSC_COLORGAMUT_BT709,
@@ -2817,7 +2817,7 @@ typedef struct _ISP_CSC_ATTR_S {
  CVI_U8 Saturation;
  ISP_CSC_MATRX_S stUserMatrx;
 } ISP_CSC_ATTR_S;
-# 657 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 657 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_CADJ_ATTR_S {
  CVI_BOOL Enable;
  ISP_OP_TYPE_E enOpType;
@@ -2839,7 +2839,7 @@ typedef struct _ISP_CADJ_ATTR_S {
  CVI_BOOL ColorProtectEnable;
  CVI_U8 ColorProtectBlend;
 } ISP_CADJ_ATTR_S;
-# 689 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 689 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_DCI_CURVE_MODE_E {
  DCI_CURVE_AUTO,
  DCI_CURVE_AUTO_GAMMA,
@@ -2903,7 +2903,7 @@ typedef struct _ISP_LDCI_ATTR_S {
  ISP_LDCI_MANUAL_ATTR_S stManual;
  ISP_LDCI_AUTO_ATTR_S stAuto;
 } ISP_LDCI_ATTR_S;
-# 762 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 762 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_TNR_ATTR_S {
  CVI_BOOL Enable;
  CVI_U8 UpdateInterval;
@@ -3002,7 +3002,7 @@ typedef struct _ISP_TNR_NR_ATTR_S {
  ISP_TNR_NR_MANUAL_ATTR_S stManual;
  ISP_TNR_NR_AUTO_ATTR_S stAuto;
 } ISP_TNR_NR_ATTR_S;
-# 873 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 873 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_CNR_SCALE_FACTOR_E {
  SCALE_FACTOR_8,
  SCALE_FACTOR_16,
@@ -3126,7 +3126,7 @@ typedef struct _ISP_CNR_FILTER_ATTR_S {
  ISP_CNR_FILTER_MANUAL_ATTR_S stManual;
  ISP_CNR_FILTER_AUTO_ATTR_S stAuto;
 } ISP_CNR_FILTER_ATTR_S;
-# 1007 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 1007 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef enum _ISP_EE_FILTER_SIZE_TYPE_E {
  OP_TYPE_3x3,
  OP_TYPE_5x5,
@@ -3193,7 +3193,7 @@ typedef struct _ISP_SHARPEN_ATTR_S {
  ISP_SHARPEN_MANUAL_ATTR_S stManual;
  ISP_SHARPEN_AUTO_ATTR_S stAuto;
 } ISP_SHARPEN_ATTR_S;
-# 1082 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 1082 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_CA_MANUAL_ATTR_S {
  CVI_U16 ISORatio;
  CVI_U16 YRatioLut[(256)];
@@ -3215,7 +3215,7 @@ typedef struct _ISP_CA_ATTR_S {
  ISP_CA_MANUAL_ATTR_S stManual;
  ISP_CA_AUTO_ATTR_S stAuto;
 } ISP_CA_ATTR_S;
-# 1112 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
+# 1112 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp_module.h"
 typedef struct _ISP_CA2_MANUAL_ATTR_S {
  CVI_U8 Ca2In[(6)];
  CVI_U16 Ca2Out[(6)];
@@ -3270,7 +3270,7 @@ typedef struct _ISP_MONO_ATTR_S {
  CVI_BOOL Enable;
  CVI_U8 UpdateInterval;
 } ISP_MONO_ATTR_S;
-# 1191 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
+# 1191 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 2
 
 
 
@@ -3326,15 +3326,15 @@ typedef struct _ISP_ModuleEn_ATTR_S {
  CVI_BOOL YContrast;
  CVI_BOOL Mono;
 } ISP_ModuleEn_ATTR_S;
-# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 1
-# 18 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 1
-# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_sns.h" 1
-# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_sns.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h" 1
-# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h"
+# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 1
+# 18 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_isp.h" 1
+# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_sns.h" 1
+# 19 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_sns.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h" 1
+# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h"
 # 1 "/usr/include/stdio.h" 1 3 4
 # 27 "/usr/include/stdio.h" 3 4
 # 1 "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h" 1 3 4
@@ -3905,8 +3905,7 @@ extern int __uflow (FILE *);
 extern int __overflow (FILE *, int);
 # 873 "/usr/include/stdio.h" 3 4
 
-# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h" 2
-
+# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h" 2
 # 1 "/usr/include/syslog.h" 1 3 4
 # 1 "/usr/include/x86_64-linux-gnu/sys/syslog.h" 1 3 4
 # 37 "/usr/include/x86_64-linux-gnu/sys/syslog.h" 3 4
@@ -3946,8 +3945,7 @@ extern void vsyslog (int __pri, const char *__fmt, __gnuc_va_list __ap)
 # 213 "/usr/include/x86_64-linux-gnu/sys/syslog.h" 3 4
 
 # 1 "/usr/include/syslog.h" 2 3 4
-# 16 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h" 2
-
+# 15 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h" 2
 # 1 "/usr/include/string.h" 1 3 4
 # 26 "/usr/include/string.h" 3 4
 # 1 "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h" 1 3 4
@@ -4227,10 +4225,10 @@ extern char *stpncpy (char *__restrict __dest,
      __attribute__ ((__nothrow__ , __leaf__)) __attribute__ ((__nonnull__ (1, 2)));
 # 499 "/usr/include/string.h" 3 4
 
-# 18 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h" 2
-# 52 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h"
+# 16 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h" 2
+# 47 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h"
 
-# 52 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_debug.h"
+# 47 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_debug.h"
 typedef struct _LOG_LEVEL_CONF_S {
  MOD_ID_E enModId;
  CVI_S32 s32Level;
@@ -4243,15 +4241,18 @@ typedef struct _LOG_LEVEL_CONF_S {
 #pragma GCC diagnostic ignored "-Wunused-variable"
 
 
-extern CVI_S32 *log_levels;
+
+
+extern CVI_S32 * log_levels;
+
 extern CVI_CHAR const *log_name[8];
 
 #pragma GCC diagnostic pop
 
 
 static const char *const MOD_STRING[] = { ("BASE"), ("VB"), ("SYS"), ("RGN"), ("CHNL"), ("VDEC"), ("VPSS"), ("VENC"), ("H264E"), ("JPEGE"), ("MPEG4E"), ("H265E"), ("JPEGD"), ("VO"), ("VI"), ("DIS"), ("RC"), ("AIO"), ("AI"), ("AO"), ("AENC"), ("ADEC"), ("AUD"), ("VPU"), ("ISP"), ("IVE"), ("USER"), ("PROC"), ("LOG"), ("H264D"), ("GDC"), ("DWA"), ("PHOTO"), ("FB"), ("DPU"), ("STITCH"), ("HDMI"), ("TDE"), ("IPCMSG"), ("DATAFIFO"), ("SENSOR"), ("MIPI_TX"), ("BUTT"), };
-# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_sns.h" 2
-# 30 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_sns.h"
+# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_sns.h" 2
+# 30 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_sns.h"
 typedef struct _ISP_CMOS_SENSOR_IMAGE_MODE_S {
  CVI_U16 u16Width;
  CVI_U16 u16Height;
@@ -4310,8 +4311,8 @@ typedef struct _SNS_MCLK_S {
  CVI_U32 u8Cam;
  MCLK_FREQ_E enFreq;
 } SNS_MCLK_S;
-# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 2
-# 32 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
+# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 2
+# 32 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
 typedef enum _ISP_FSWDR_MODE_E {
  ISP_FSWDR_NORMAL_MODE = 0x0,
  ISP_FSWDR_LONG_FRAME_MODE = 0x1,
@@ -4607,9 +4608,9 @@ typedef struct _ISP_AWB_PARAM_S {
 
 typedef struct _ISP_AWB_RAW_STAT_ATTR_S {
  
-# 326 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 3 4
+# 326 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h" 3 4
 _Bool 
-# 326 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
+# 326 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/isp/include/cv190x/cvi_comm_3a.h"
      bStatCfgUpdate;
 
  CVI_U16 u16MeteringWhiteLevelAwb;
@@ -4875,16 +4876,16 @@ typedef struct _AWB_DBG_S {
  CVI_U16 u16OutdoorRatio[2];
  CVI_U8 u8OutdoorEnable[2];
 } s_AWB_DBG_S;
-# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h" 1
-# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vb.h" 1
-# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vb.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_errno.h" 1
-# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_errno.h"
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_common.h" 1
-# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_errno.h" 2
-# 25 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_errno.h"
+# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h" 1
+# 20 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vb.h" 1
+# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vb.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_errno.h" 1
+# 13 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_errno.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_common.h" 1
+# 14 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_errno.h" 2
+# 25 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_errno.h"
 typedef enum _ERR_LEVEL_E {
  EN_ERR_LEVEL_DEBUG = 0,
  EN_ERR_LEVEL_INFO,
@@ -4896,7 +4897,7 @@ typedef enum _ERR_LEVEL_E {
  EN_ERR_LEVEL_FATAL,
  EN_ERR_LEVEL_BUTT
 } ERR_LEVEL_E;
-# 51 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_errno.h"
+# 51 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_errno.h"
 typedef enum _EN_ERR_CODE_E {
  EN_ERR_INVALID_DEVID = 1,
  EN_ERR_INVALID_CHNID = 2,
@@ -4990,8 +4991,8 @@ typedef enum _EN_VOU_ERR_CODE_E {
 
  ERR_VO_BUTT
 } EN_VOU_ERR_CODE_E;
-# 15 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vb.h" 2
-# 33 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vb.h"
+# 15 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vb.h" 2
+# 33 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vb.h"
 typedef enum _VB_UID_E {
  VB_UID_VI = 0,
  VB_UID_VO = 1,
@@ -5072,11 +5073,11 @@ typedef struct _VB_CONFIG_S {
  CVI_U32 u32MaxPoolCnt;
  VB_POOL_CONFIG_S astCommPool[(16)];
 } VB_CONFIG_S;
-# 21 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h" 2
+# 21 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h" 2
 
-# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h" 1
-# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h" 2
-# 37 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h"
+# 1 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h" 1
+# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h" 2
+# 37 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h"
 typedef enum _VPSS_MODE_E {
  VPSS_MODE_SINGLE = 0,
  VPSS_MODE_DUAL,
@@ -5130,7 +5131,7 @@ typedef struct _VPSS_NORMALIZE_S {
  CVI_FLOAT mean[3];
  VPSS_ROUNDING_E rounding;
 } VPSS_NORMALIZE_S;
-# 98 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h"
+# 98 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h"
 typedef struct _VPSS_GRP_ATTR_S {
  CVI_U32 u32MaxW;
  CVI_U32 u32MaxH;
@@ -5138,7 +5139,7 @@ typedef struct _VPSS_GRP_ATTR_S {
  FRAME_RATE_CTRL_S stFrameRate;
  CVI_U8 u8VpssDev;
 } VPSS_GRP_ATTR_S;
-# 117 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h"
+# 117 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h"
 typedef struct _VPSS_CHN_ATTR_S {
  CVI_U32 u32Width;
  CVI_U32 u32Height;
@@ -5253,7 +5254,7 @@ typedef struct _CVI_STITCH_CHN_S {
  RECT_S stDstRect;
  CVI_U8 u8Priority;
 } CVI_STITCH_CHN_S;
-# 241 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/include/cvi_comm_vpss.h"
+# 241 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../components/cvi_mmf_sdk/cv190x/cvi_middleware/include/cvi_comm_vpss.h"
 typedef struct _CVI_STITCH_ATTR_S {
  CVI_U8 u8ChnNum;
  CVI_U8 VoChn;
@@ -5263,8 +5264,8 @@ typedef struct _CVI_STITCH_ATTR_S {
  VB_POOL hVbPool;
  CVI_STITCH_CHN_S astStitchChn[4];
 } CVI_STITCH_ATTR_S;
-# 15 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
-# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_gb4cc744e-1438/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
+# 15 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h" 2
+# 23 "/root/.jenkins/workspace/alios_master_cv190x_daily_build/alios_cvitek_sdk_g328f7ada-1430/solutions/smart_doorbell/../../../cvi_mpi/modules/cvi_bin/include/cvi_bin_param_header.h"
 typedef struct {
 
  ISP_PUB_ATTR_S pub_attr;

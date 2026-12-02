@@ -443,12 +443,6 @@ static CVI_S32 CVI_ISPD2_InitRAWFrameBuffer(TFrameData *ptFrameData, const TFram
 
 	CVI_ISP_GetAELogBufSize(0, &u32Temp);
 	u32AELogBufSize = MULTIPLE_4(u32Temp);
-	if (u32AELogBufSize == 0)
-		u32AELogBufSize = 4;
-	/*
-	 * Guard against calloc(0); real size is determined later when
-	 * AE_GetLogBuf lazily creates the buffer.
-	 */
 	ptFrameData->pu8AELogBuffer = (CVI_U8 *)calloc(u32AELogBufSize, sizeof(CVI_U8));
 	if (ptFrameData->pu8AELogBuffer == NULL) {
 		return CVI_FAILURE;
@@ -1936,41 +1930,11 @@ CVI_S32 CVI_ISPD2_CBFunc_GetMultipleYUVFrames(TJSONRpcContentIn *ptContentIn,
 	return CVI_SUCCESS;
 }
 
-#if RTOS_ALIOS
-/* AliOS: DumpFrameRawInfoToBuffer implemented in cvi_isp_alios.c. */
-extern CVI_S32 CVI_ISP_DumpFrameRawInfoToBuffer(VI_PIPE ViPipe, CVI_U8 *buf, CVI_S32 buf_size);
-#endif
-
 // -----------------------------------------------------------------------------
 static CVI_S32 CVI_ISPD2_UpdateRegDump(TFrameData *ptFrameData)
 {
-	const VI_PIPE	ViPipe = ptFrameData->stFrameInfo.ViPipe;
-
-#if RTOS_ALIOS
-	/*
-	 * AliOS: write directly into the pre-allocated buffer from
-	 * InitRAWFrameBuffer (no temp files).
-	 */
-	VI_DUMP_REGISTER_TABLE_S	stDumpRegTable;
-	ISP_INNER_STATE_INFO_S		stInnerStateInfo;
-
-	if (CVI_ISP_QueryInnerStateInfo(ViPipe, &stInnerStateInfo) != CVI_SUCCESS) {
-		ISP_DAEMON2_DEBUG(LOG_ERR, "CVI_ISP_QueryInnerStateInfo fail");
-		return CVI_FAILURE;
-	}
-
-	stDumpRegTable.MlscGainLut.RGain = stInnerStateInfo.mlscGainTable.RGain;
-	stDumpRegTable.MlscGainLut.GGain = stInnerStateInfo.mlscGainTable.GGain;
-	stDumpRegTable.MlscGainLut.BGain = stInnerStateInfo.mlscGainTable.BGain;
-
-	if (CVI_VI_DumpHwRegisterToFile(ViPipe, (FILE *)ptFrameData->pu8RegDump, &stDumpRegTable) != CVI_SUCCESS) {
-		ISP_DAEMON2_DEBUG(LOG_ERR, "CVI_VI_DumpHwRegisterToFile fail");
-		return CVI_FAILURE;
-	}
-
-#else
-	/* Linux: use temp file + fread back into buffer. */
 	FILE			*pfFile = NULL;
+	const VI_PIPE	ViPipe = ptFrameData->stFrameInfo.ViPipe;
 	long			lFileSize = 0;
 
 	VI_DUMP_REGISTER_TABLE_S	stDumpRegTable;
@@ -1993,7 +1957,8 @@ static CVI_S32 CVI_ISPD2_UpdateRegDump(TFrameData *ptFrameData)
 
 	if (CVI_VI_DumpHwRegisterToFile(ViPipe, pfFile, &stDumpRegTable) != CVI_SUCCESS) {
 		ISP_DAEMON2_DEBUG(LOG_ERR, "CVI_VI_DumpHwRegisterToFile fail");
-		fclose(pfFile);
+		fclose(pfFile); pfFile = NULL;
+
 		return CVI_FAILURE;
 	}
 
@@ -2001,18 +1966,19 @@ static CVI_S32 CVI_ISPD2_UpdateRegDump(TFrameData *ptFrameData)
 	lFileSize = ftell(pfFile);
 	fseek(pfFile, 0, SEEK_SET);
 
+	// InitRAWFrameBuffer already allocated the 240K scratch block; without
+	// releasing it here every dump_reg grab leaks one block
 	SAFE_FREE(ptFrameData->pu8RegDump);
 	ptFrameData->pu8RegDump = (CVI_U8 *)calloc(lFileSize + 1, sizeof(CVI_U8));
 	if (ptFrameData->pu8RegDump == NULL) {
-		fclose(pfFile);
+		fclose(pfFile); pfFile = NULL;
 		return CVI_FAILURE;
 	}
 
 	fread(ptFrameData->pu8RegDump, sizeof(char), lFileSize, pfFile);
-	fclose(pfFile);
+	fclose(pfFile); pfFile = NULL;
 
 	remove(REG_DUMP_TEMP_LOCATION);
-#endif
 
 	return CVI_SUCCESS;
 }
@@ -2020,16 +1986,8 @@ static CVI_S32 CVI_ISPD2_UpdateRegDump(TFrameData *ptFrameData)
 // -----------------------------------------------------------------------------
 static CVI_S32 CVI_ISPD2_UpdateRAWInfo(TFrameData *ptFrameData)
 {
-	const VI_PIPE	ViPipe = ptFrameData->stFrameInfo.ViPipe;
-
-#if RTOS_ALIOS
-	if (CVI_ISP_DumpFrameRawInfoToBuffer(ViPipe, ptFrameData->pu8RawInfo,
-			RAW_INFO_BUFFER_SIZE) != CVI_SUCCESS) {
-		ISP_DAEMON2_DEBUG(LOG_ERR, "CVI_ISP_DumpFrameRawInfoToBuffer fail");
-		return CVI_FAILURE;
-	}
-#else
 	FILE			*pfFile = NULL;
+	const VI_PIPE	ViPipe = ptFrameData->stFrameInfo.ViPipe;
 	long			lFileSize = 0;
 
 	pfFile = fopen(RAW_INFO_TEMP_LOCATION, "w+");
@@ -2040,7 +1998,8 @@ static CVI_S32 CVI_ISPD2_UpdateRAWInfo(TFrameData *ptFrameData)
 
 	if (CVI_ISP_DumpFrameRawInfoToFile(ViPipe, pfFile) != CVI_SUCCESS) {
 		ISP_DAEMON2_DEBUG(LOG_ERR, "CVI_ISP_DumpFrameRawInfoToFile fail");
-		fclose(pfFile);
+		fclose(pfFile); pfFile = NULL;
+
 		return CVI_FAILURE;
 	}
 
@@ -2048,10 +2007,9 @@ static CVI_S32 CVI_ISPD2_UpdateRAWInfo(TFrameData *ptFrameData)
 	lFileSize = ftell(pfFile);
 	fseek(pfFile, 0, SEEK_SET);
 	fread(ptFrameData->pu8RawInfo, sizeof(char), lFileSize, pfFile);
-	fclose(pfFile);
+	fclose(pfFile); pfFile = NULL;
 
 	remove(RAW_INFO_TEMP_LOCATION);
-#endif
 
 	return CVI_SUCCESS;
 }
